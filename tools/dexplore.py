@@ -12,6 +12,8 @@ an unknown prompt (altar, throne...), a step that did not move, a level change.
 Exit 0 when nothing reachable is left to explore. Uses only get_state.
 REFUSES to start below full SP (d5 seed 7014 died exploring at 0 SP after a fizzle); --anysp overrides.
 On a dark level you only see adjacent monsters, so the --near stop rarely fires before contact.
+--near is at least 2. --ignore NAME[,NAME]: don't stop for those monsters (a harmless follower),
+except when one is adjacent while another monster is visible.
 --radius R: only explore goals within Chebyshev distance R of where the run started (stand on the
 entrance first, or pass --home X,Y). Default 6 at CL <= 2 (d5 seed 7023 died 23 squares from the DL1 entrance at T90),
 otherwise unlimited.
@@ -67,6 +69,8 @@ def main(a):
     g = a[0]
     maxsteps = int(a[1]) if len(a) > 1 and a[1].isdigit() else 300
     near = int(a[a.index("--near") + 1]) if "--near" in a else 6
+    near = max(near, 2)  # --near 0 walked a d6 game into a pocket beside a hobgoblin (seed 8003)
+    ignore = set(a[a.index("--ignore") + 1].split(",")) if "--ignore" in a else set()  # e.g. a 0-damage follower
     s = state(g)
     lvl = s["dungeon_level"]
     if s["stats"]["spells"] < s["stats"]["spells_max"] and "--anysp" not in a:
@@ -84,7 +88,8 @@ def main(a):
         if s["input"]["kind"] != "command":
             print("prompt", s["messages"][-2:])
             return 2
-        bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= near]
+        bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= near
+               and (m["name"] not in ignore or m["distance"] <= 1 and len(s["monsters"]) > 1)]
         if bad:
             print("monster", [(m["name"], m["x"], m["y"], m["distance"]) for m in bad])
             return 2
