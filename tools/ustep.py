@@ -64,6 +64,16 @@ def path(s, goal, avoid=(), unknown=False):
     return "".join(reversed(keys))
 
 
+def new_messages(before, after):
+    """The lines of `after` that were not already on screen in `before` (the log scrolls)."""
+    if after == before:
+        return []
+    for k in range(min(len(before), len(after)), 0, -1):
+        if before[-k:] == after[:k]:
+            return after[k:]
+    return after
+
+
 def walk(game, keys):
     for k in keys:
         s = state(game)
@@ -77,10 +87,11 @@ def walk(game, keys):
         out = ugame.request(game, "send_keys", {"keys": k})
         s2 = state(game)
         now = (s2["position"]["x"], s2["position"]["y"])
-        msgs = " ".join(s2["messages"][-3:])
+        msgs = " ".join(new_messages(s["messages"], s2["messages"]))
         low = msgs.lower()
         print(k, now, "HP", s2["stats"]["hp"], s2["messages"][-1][:70] if s2["messages"] else "")
-        if not out["ok"] or "LOCK" in out["text"]:
+        # the bridge's lock also fires on stale screen text: stop only if this step met something
+        if not out["ok"] or ("LOCK" in out["text"] and (now != want or "demon" in low or "tickle" in low)):
             return "stopped: " + out["text"][:300]
         if now != want:
             return "stopped: did not reach %s (something unseen, a door, or a trap)" % (want,)

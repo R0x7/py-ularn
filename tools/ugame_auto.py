@@ -57,26 +57,29 @@ def skill(tool,args=None):
     if t.startswith('Skill result:'):
         j=t.index('{'); r,_=json.JSONDecoder().raw_decode(t[j:]); return r
     return {'result':'text','text':t[:800]}
-WEAK={'jackal','giant rat','bat','lemming','kobold','hornet','gnome'}
+WEAK={'jackal','giant rat','bat','lemming','kobold','hornet','gnome','hobgoblin'}
 def auto(n=10):
+    skipfight=False
     for i in range(n):
         d=state(); s=d['stats']
-        if d['monsters'] and min(m['distance'] for m in d['monsters'])<=6:
+        if not skipfight and d['monsters'] and min(m['distance'] for m in d['monsters'])<=6:
             near=[m for m in d['monsters'] if m['distance']<=6]
             if all(m['name'] in WEAK for m in near) and s['hp']>=0.5*s['hp_max']:
                 r=skill('fight',{'min_hp':0.4}); print('fight',r.get('result'),r.get('experience_gained'))
+                if r.get('result')=='unreachable': skipfight=True; continue  # e.g. behind a wall: explore on
                 if r.get('result')!='clear': break
                 continue
             print('monster near'); break
         if s['hp']<s['hp_max']:
             r=skill('rest',{}); print('rest',r.get('result'))
             if r.get('result') not in ('rested',): continue
+        skipfight=False
         r=skill('explore',{}); 
         r2={k:v for k,v in r.items() if k not in ('monsters','position','hp','hp_max','level')}
         print('explore',json.dumps(r2,separators=(',',':'))[:600])
         if r.get('result')=='explored':
             r=skill('pick_up',{}); print('pickup',json.dumps(r)[:400]); 
             if r.get('result')=='done': break
-        elif r.get('result') not in ('max_steps','monster_appeared','monster_adjacent','hurt'): break
+        elif r.get('result') not in ('max_steps','monster_appeared','monster_adjacent','hurt','attacked'): break
     print(summ())
 if __name__=='__main__' and sys.argv[1]=='auto': auto(int(sys.argv[2]) if len(sys.argv)>2 else 10)

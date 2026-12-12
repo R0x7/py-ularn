@@ -20,7 +20,7 @@ G = sys.argv[1]
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 30
 MD = int(sys.argv[3]) if len(sys.argv) > 3 else 8
 DIRS = {(-1, 0): 'h', (1, 0): 'l', (0, -1): 'k', (0, 1): 'j', (-1, -1): 'y', (1, -1): 'u', (-1, 1): 'b', (1, 1): 'n'}
-ITEM_PROMPTS = (['<esc>', 'i', 't'], ['<esc>', 'i', 'r', 't'], ['<esc>', 'd', 'i', 't'])
+ITEM_PROMPTS = (['<esc>', 'i', 't'], ['<esc>', 'i', 'r', 't'], ['<esc>', 'd', 'i', 't'], ['<esc>', 'e', 'i', 't'])
 
 
 def call(tool, args=None):
@@ -42,6 +42,18 @@ def danger(s):
     if s['stats']['hp'] < s['stats']['hp_max'] * 0.7:
         return 'hp low'
     return None
+
+
+BAD_OBJ = ('trap', 'pit', 'altar', 'elevator', 'teleport', 'door', 'stair', 'shaft', 'throne', 'statue', 'fountain')
+
+
+def standable(s, x, y):
+    """Floor, or a square holding a harmless item (cookie, gold, potion...): not a monster, wall or hazard."""
+    if s['map'][y][x] == '#' or any((m['x'], m['y']) == (x, y) for m in s['monsters']):
+        return False
+    if s['map'][y][x] == '.':
+        return True
+    return any((o['x'], o['y']) == (x, y) and not any(b in o['name'] for b in BAD_OBJ) for o in s['objects'])
 
 
 def main():
@@ -81,7 +93,7 @@ def main():
         for m in sorted((m for m in s['monsters'] if (m['x'], m['y']) not in skip and m['distance'] <= MD), key=lambda m: m['distance']):
             for dx, dy in DIRS:
                 tx, ty = m['x'] + dx, m['y'] + dy
-                if 0 <= ty < len(s['map']) and 0 <= tx < len(s['map'][0]) and s['map'][ty][tx] == '.':
+                if 0 <= ty < len(s['map']) and 0 <= tx < len(s['map'][0]) and standable(s, tx, ty):
                     call('travel_to', {'x': tx, 'y': ty, 'ignore_monsters': True})
                     s2 = st()
                     if danger(s2):

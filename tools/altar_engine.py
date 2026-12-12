@@ -65,7 +65,7 @@ def pray(n, a, adj):
         s = st(); m = ' '.join(s['messages'][-3:])
         if any(w in m for w in ('insult', 'Cheapskate', 'aggravat')):
             return 'BAD: ' + m
-        if s['stats']['hp'] < hp or s['input'].get('kind') != 'command' or [x for x in s['monsters'] if x['distance'] <= 2]:
+        if s['stats']['hp'] < hp or s['input'].get('kind') != 'command' or [x for x in s['monsters'] if x['distance'] <= 1]:  # adjacent only: dist-2 ones are often behind a wall
             break
     s = st()
     if pos(s) == a and s['input'].get('kind') == 'command':
@@ -81,7 +81,9 @@ def refill(pile, adj, keep=500):
     g = s['stats']['gold']
     if g > keep:
         call('send_keys', {'keys': 'd.'}); call('send_keys', {'keys': f'{g - keep}<enter>'})
-    for k in 'lhjkyubn':
+    # step off towards the altar side, so the walk back never crosses the pile again
+    dirs = {'h': (-1, 0), 'l': (1, 0), 'k': (0, -1), 'j': (0, 1), 'y': (-1, -1), 'u': (1, -1), 'b': (-1, 1), 'n': (1, 1)}
+    for k in sorted(dirs, key=lambda k: max(abs(pile[0] + dirs[k][0] - adj[0]), abs(pile[1] + dirs[k][1] - adj[1]))):
         call('send_keys', {'keys': k})
         if pos(st()) != pile:
             break
@@ -114,8 +116,9 @@ if __name__ == '__main__':
         print('round', r, res, 'gold', s['stats']['gold'], 'AC', s['stats']['ac'])
         if res not in ('ok', 'gold'):
             break
-        if s['stats']['gold'] >= 50:
+        if 50 <= s['stats']['gold'] <= 509:
             continue
+        # too little gold: refill from the pile; too much (e.g. picked up on the way): drop the surplus there
         res = refill(pile, adj)
         if res != 'ok':
             print(res); break
