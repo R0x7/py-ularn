@@ -3,9 +3,11 @@
     python tools/holdwalk.py GAME X Y [--maxsteps N] [--minhold N] [--known]
 
 Why: at d5+ one bump into a sleeping invisible demon prince on unvisited floor kills.
-A bump is a melee attack; a hit wakes the prince but also sets Hold Monst to 1, and
-monsters move BEFORE the hold counter runs out (action.py: movemonst then regen), so
-the prince stays frozen that turn. This walker recasts `hld` right after any
+A bump is a melee attack; a hit wakes the prince and sets Hold Monst to 1. CORRECTION (d7
+seed 9005): the main loop (ularn.py) runs regen after your action and movemonst at the top of
+the next turn, so the hold is already 0 when monsters next move: every hit gives awake
+monsters a free move before any recast. Never strike inside an awake demon's window.
+This walker recasts `hld` right after any
 "hit"/"demon"/"tickles" message (and whenever Hold Monst <= --minhold, default 4),
 so the woken prince stays held while you walk out of its window (5 cols / 3 rows).
 Needs the hld spell and SP (with a +9 energy ring at CL16, d5: 1 SP per ~16 turns,
