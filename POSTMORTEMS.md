@@ -18,6 +18,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 5 | 4 | 7031-7035 | 0 |
 | 5 | 5 | 7041-7045 | 1 (7042) |
 | 6 | 1 | 8001-8005 | 0 |
+| 6 | 2 | 8011-8015 | in progress |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 

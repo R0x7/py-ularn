@@ -33,7 +33,7 @@ def main(a):
     for i in range(n):
         x, y = s["position"]["x"], s["position"]["y"]
         tx, ty = x + D[d][0], y + D[d][1]
-        if any(o["name"].endswith("altar") and max(abs(o["x"] - x), abs(o["y"] - y)) <= 2 for o in s["objects"]):
+        if any(o["name"].endswith("altar") and max(abs(o["x"] - x), abs(o["y"] - y)) <= 1 for o in s["objects"]):
             print("STOP altar near"); break
         if any((m["x"], m["y"]) == (tx, ty) for m in s["monsters"]):
             print("STOP monster in path"); break
