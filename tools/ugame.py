@@ -89,6 +89,16 @@ def serve(name, record):
             if lock and req.get("tool") in LOCKED_TOOLS:
                 conn.sendall(json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
                 continue
+            if req.get("tool") in LOCKED_TOOLS:
+                try:
+                    st = json.loads("\n".join(c.get("text", "") for c in
+                                              rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
+                    why = hold_guard(st, req["tool"])
+                except Exception:
+                    why = None
+                if why:
+                    conn.sendall(json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
+                    continue
             try:
                 msg = rpc("tools/call", {"name": req["tool"], "arguments": req.get("args", {})})
                 if "error" in msg:
@@ -123,6 +133,23 @@ DEMON_SIGNS = [('"result": "blocked"', "a walk was blocked by something unseen")
                ('"unseen_attackers"', "an unseen attacker hit you"),
                ("missed the demon", "you swung at a demon"),
                ("tickle", "a demon shrugged off your hit")]
+
+
+def hold_guard(state, tool):
+    """Refuse the automatic skills where one hit loses the game: they can swing
+    at a held (or unseen) monster, and any hit ends Hold Monst at once.
+    Two cure-carrying games died this way."""
+    effects = state.get("effect_turns") or {}
+    held = any("hold" in k.lower() and v for k, v in effects.items())
+    level = str(state.get("dungeon_level", ""))
+    cure = "dianthroritis" in json.dumps(state.get("inventory", "")).lower()
+    if cure and level.upper().startswith("V"):
+        return ("you carry the cure in the volcano: walk only with single keys or "
+                "`tools/ustep.py goto/walk`, never %s." % tool)
+    if held and tool in ("fight", "explore"):
+        return ("Hold Monst is running and %s may hit a held monster, which ends the hold at once. "
+                "Walk with `tools/ustep.py`, which stops before any monster." % tool)
+    return None
 
 
 def demon_sign(text, previous=""):

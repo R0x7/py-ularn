@@ -24,7 +24,7 @@ import ugame  # noqa: E402
 KEYS = {(0, 1): "j", (1, 0): "l", (0, -1): "k", (-1, 0): "h",
         (1, -1): "u", (-1, -1): "y", (1, 1): "n", (-1, 1): "b"}
 DELTA = {k: d for d, k in KEYS.items()}
-AVOID_WORDS = ("altar", "trap", "pit", "door", "elevator", "teleport", "statue", "throne")
+AVOID_WORDS = ("altar", "trap", "pit", "door", "elevator", "teleport", "throne")
 
 
 def state(game):
