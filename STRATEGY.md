@@ -19,7 +19,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 | 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
 | 4 | 5 | 1 | 20261212-115913-s6002 (two DL1 altars, sunsword +12; Lucifer marked with polymorph, led away, teleport, cure taken unheld) |
-| 5 | 10 so far | 0 | (in progress: see POSTMORTEMS.md) |
+| 5 | 15 so far | 0 | (in progress: see POSTMORTEMS.md) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -109,6 +109,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   4. Keep fleeing early (at 9+ HP), with `retreat.py`.
   5. Swap armour (T, then W) in town before anything is within 3 squares.
   6. A nearby altar is worth 50-gold prayers: Protect +3 for 800 turns half the time. A 20-gold store dagger prayed to +9 sells for about 4.7k and bootstraps the engine.
+- **The town lemming plague at d5 comes from your own flights.** Never climb to town with a lemming adjacent. Sell gems at the bank at once (before T500), while town is clear: lemmings next to you shut the bank and the trading post. In one d5 game 70 lemmings held town by T600.
+- **Lemming fortress (seed 7022, CL1 → CL7 with no damage):** stand where all 8 neighbours are lemmings or wall. Nothing else can reach you, and a swing cannot breed without a free square. `tools/lemfarm.py --fortress --breedfill` farms it. It cost about 900 turns per level at CL5-7.
+- Hobgoblins hit for 4-7 at AC 3 at d5. At CL6+ a missile pierces a lemming and kills what stands behind it.
 - `mle` cast from 5 squares did nothing in one game. Cast from 1-3 squares.
 - **Every wait or rest loop must check HP after each call and stop on any drop.** A shell loop that sent `.....` while standing on an unknown arrow trap took a d5 Rogue from 12 HP to dead (seed 7024). Step back only onto squares you have already stood on, since random DL1 levels have hidden traps. Retreat with `tools/retreat.py GAME X Y`: it re-plans each step and never ends next to a non-lemming.
 - An adjacent lemming does not move off a 1-wide corridor. Wait for SP on a known safe square, not beside it. Plan for 3 fizzles in a row at INT 12. Chain mail (AC 6) from two found gems makes DL1 gnome and jackal blows do 0 at d5.

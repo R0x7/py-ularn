@@ -96,9 +96,11 @@ def serve(name, record):
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
                                               rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
-                    why = altar_guard(st, (req.get("args") or {}).get("keys", ""))
+                    why = altar_guard(st, (req.get("args") or {}).get("keys", "")) or \
+                        move_guard(st, req.get("args") or {})
                 except Exception:
                     why = None
+                (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flag
                 if why:
                     _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
                     continue
@@ -201,6 +203,24 @@ def altar_guard(state, keys):
     return ("an altar prompt (pray/desecrate/ignore) is pending and your keys would answer it "
             "with %r. Answer it with 'p' then 'm' and a gift of at least max(50, gold/10), "
             "then step off the altar." % first)
+
+
+def move_guard(state, args):
+    """Refuse a send_keys batch of 2+ movement keys while a visible non-lemming is
+    within 5 squares: a monster that steps into the planned route turns a step
+    into a swing or a wait, and two d5 games died in town sending fixed strings.
+    Pass "multi_ok": true to override."""
+    if args.get("multi_ok"):
+        return None
+    moves = sum(ch in "hjklyubnHJKLYUBN" for ch in args.get("keys", ""))
+    if moves < 2 or (state.get("input") or {}).get("kind") != "command":
+        return None
+    near = [m["name"] for m in state.get("monsters") or []
+            if m.get("name") != "lemming" and m.get("distance", 99) <= 5]
+    if not near:
+        return None
+    return ("%d movement keys in one call with %s within 5 squares. Send one key per call and "
+            "re-plan, or use tools/retreat.py; pass \"multi_ok\": true to override." % (moves, ", ".join(near)))
 
 
 def demon_sign(text, previous=""):

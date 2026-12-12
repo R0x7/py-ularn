@@ -14,6 +14,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 4 | 1 | 6001-6005 | 1 (6002) |
 | 5 | 1 | 7001-7005 | 0 |
 | 5 | 2 | 7011-7015 | 0 |
+| 5 | 3 | 7021-7025 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -123,3 +124,25 @@ What changed for the next batch:
   - The `drl` Lucifer lure.
 - The agent prompt forbids overwriting another agent's tool.
 - New tools: `cexplore.py`, `dexplore.py`, `lemfarm.py`, `holdwalk.py`.
+
+## Difficulty 5, batch 3 (seeds 7021-7025): no win
+
+Every game died at CL1-7 on DL1 or in town. The early game at d5 is now the wall: a CL1 Rogue has 12 HP, 1 SP, about a 50% fizzle rate, and a 5-10% melee to-hit.
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 7022 | died | 12,203 | town | 7 | Town overrun by about 70 lemmings by T600 (the plague came up with its own flights from DL1). The gem was never sold: lemmings blocked the bank. A lemming "fortress" (all 8 neighbours lemmings) farmed it safely to CL7. It died sending seven fixed `n` keys into a hobgoblin pack. |
+| 7021 | died | 5,160 | town | 1 | Camped on the DL1 entrance for about 6,000 turns per the new rule and saw two monsters (monsters outside their window never move). Town wanderers built up; a fixed-string flee stepped next to a hobgoblin. |
+| 7025 | died | 1,170 | DL1 | 1 | A jackal caught it 3 squares from the entrance after a fizzle; lemmings sat on the escape squares. |
+| 7024 | died | 534 | DL1 | 1 | Had chain mail (AC 6, DL1 blows 0). A wait loop that never checked HP stood on a hidden arrow trap. |
+| 7023 | died | 90 | DL1 | 1 | Explored 23 squares from the entrance on a dark level; one fizzle, a jackal. |
+
+What changed for the next batch:
+- `ugame.py` refuses a send_keys of 2+ movement keys while a non-lemming is within 5 squares (`multi_ok` to override). Two of these deaths came from fixed key strings.
+- `dexplore.py` stays within 6 squares of its start at CL1-2 (`--radius`) and walks through open doors. New `retreat.py`: one key per call, never ending a step next to a non-lemming.
+- STRATEGY.md:
+  - The entrance is a retreat point, not a camp.
+  - Sell the first gems and buy chain mail before T500, before any lemming reaches town.
+  - Never climb to town with a lemming adjacent.
+  - Wait loops must check HP after each call.
+  - The lemming-fortress XP farm.
