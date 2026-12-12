@@ -13,7 +13,7 @@ Exit 0 when nothing reachable is left to explore. Uses only get_state.
 REFUSES to start below full SP (d5 seed 7014 died exploring at 0 SP after a fizzle); --anysp overrides.
 On a dark level you only see adjacent monsters, so the --near stop rarely fires before contact.
 --radius R: only explore goals within Chebyshev distance R of where the run started (stand on the
-entrance first). Default 6 at CL <= 2 (d5 seed 7023 died 23 squares from the DL1 entrance at T90),
+entrance first, or pass --home X,Y). Default 6 at CL <= 2 (d5 seed 7023 died 23 squares from the DL1 entrance at T90),
 otherwise unlimited.
 """
 import json
@@ -73,6 +73,8 @@ def main(a):
         print("refused: SP %d/%d is not full (rest first, or --anysp)" % (s["stats"]["spells"], s["stats"]["spells_max"]))
         return 2
     home = (s["position"]["x"], s["position"]["y"])
+    if "--home" in a:  # measure --radius from X,Y (e.g. the entrance) instead of the start square
+        home = tuple(int(v) for v in a[a.index("--home") + 1].split(","))
     radius = int(a[a.index("--radius") + 1]) if "--radius" in a else (6 if s["stats"]["level"] <= 2 else 999)
 
     def inr(c):

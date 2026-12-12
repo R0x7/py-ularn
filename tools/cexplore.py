@@ -27,7 +27,9 @@ from cwalk import KEYS, plan, state  # noqa: E402
 def target(s, grid):
     """Nearest canned-floor square still unseen, by BFS through walkable squares."""
     start = (s["position"]["x"], s["position"]["y"])
-    doors = {(o["x"], o["y"]) for o in s["objects"] if "door" in o["name"].lower()}
+    # altars/traps too: plan() treats them as walls, so a target behind one was "no path" (d5j5)
+    doors = {(o["x"], o["y"]) for o in s["objects"]
+             if any(w in o["name"].lower() for w in ("door", "altar", "trap", "pit", "teleport", "elevator"))}
     seen = {start}
     q = deque([start])
     while q:

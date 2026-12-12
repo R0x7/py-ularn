@@ -10,6 +10,8 @@ before every prayer; step off/on between prayers), then a refill from the pile
 so no altar prompt is left pending (a pending prompt turns a later 'd' into
 'desecrate'). Monsters within 3 are fought with WEAPON (slot letter), then ITEM is
 re-wielded. Stops on any odd message, prompt or failed refill.
+Env ALTAR_DOORS_OK=1 passes doors_ok to travel_to (needed at max HP <= 20; only on random levels,
+whose doors are not trapped).
 To see the item's plus afterwards: wield something else, then ITEM again.
 """
 import json, os, sys
@@ -19,8 +21,14 @@ import ugame
 G = sys.argv[1]
 
 
+DOORS_OK = os.environ.get('ALTAR_DOORS_OK') == '1'  # random levels only: lets travel_to run at max HP <= 20
+
+
 def call(tool, args=None):
-    r = ugame.request(G, tool, args or {})
+    args = dict(args or {})
+    if DOORS_OK and tool == 'travel_to':
+        args['doors_ok'] = True
+    r = ugame.request(G, tool, args)
     return r.get('text', '') if isinstance(r, dict) else str(r)
 
 
