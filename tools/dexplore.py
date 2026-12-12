@@ -87,7 +87,8 @@ def main(a):
             print("monster", [(m["name"], m["x"], m["y"], m["distance"]) for m in bad])
             return 2
         blocked = {(m["x"], m["y"]) for m in s["monsters"] if m["name"] != "lemming"}
-        blocked |= {(o["x"], o["y"]) for o in s["objects"] if any(w in o["name"].lower() for w in AVOID)}
+        blocked |= {(o["x"], o["y"]) for o in s["objects"]
+                    if any(w in o["name"].lower() for w in AVOID) and "open door" not in o["name"].lower()}
         prev, order = bfs(s, blocked)
         items = set()
         if "--noitems" not in a:
