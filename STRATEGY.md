@@ -178,6 +178,11 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - Keep one mapping or enlightenment scroll for every climb level.
   - At d8, 2 xvarts did 28-45 a turn through AC 29. Any melee or step loop in a script must stop on the first HP loss. The bridge's HP guard resets on every `get_state`, so a script that polls state defeats it.
   - Send single keys in rooms with held or sleeping monsters: a failed diagonal shifts every later key in the batch.
+- **Lucifer and stealth expiry (10008 died 2 squares from the cure):** never let stealth run out within his reach (distance ≤ 2). On the first turn without stealth he closed the gap and hit for 83+ before hold could be read. Have hold already running, or stand 3+ squares away, when stealth ends.
+  - A magic missile at a suspected Lucifer square bounces back without waking him, a safe probe.
+  - The Eye of Larn exists only on DL15.
+  - V3 and V4 have only pits, no down stairs; save the mapping scrolls for V5's random up stairs.
+  - `d7g5_trapwalk` stops at open doors: open each door by hand, `^`-check, then step on.
 - **Volcano pits and rests (10001, died V4 at CL16):**
   - A pit fall does up to 3×level+3: V3 → V4 did 52 of 85. Cast `hld` before stepping on and again on landing.
   - Pressing `.` on a pit re-rolls the fall each turn.

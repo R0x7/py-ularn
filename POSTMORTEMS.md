@@ -21,6 +21,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 6 | 2 | 8011-8015 | 1 (8012) |
 | 7 | 1 | 9001-9005 | 2 (9001, 9003) |
 | 8 | 1 | 10001-10005 | 0 (10005 died holding the cure on V4) |
+| 8 | 2 | 10006-10010 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -277,3 +278,23 @@ What changed for batch 2:
   - the V5 trap-door rule and Lucifer's behaviour;
   - monster detection on V5 and how to lure Lucifer off the cure;
   - pits, `hld`, and script loops that must stop on HP loss.
+
+## Difficulty 8, batch 2 (seeds 10006-10010): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 10008 | died | 14,990 | V5 | 17 | DL2 altar engine (~1M). Lanced the cure room and confirmed Lucifer asleep on the cure with a reflected missile. It waited at distance 2 for stealth to end, and on the first turn without it he hit for 83+ before hold could be read. |
+| 10006 | died | 20,670 | V3 | 16 | Vorpal +12 sold for 657k; `per` made stealth, dex, str and charm permanent. It read an unknown in the volcano (aggravate), lanced a monster under hold, and two worms' free blows went through life protection. |
+| 10007 | died | 5,754 | DL1 | 3 | Bessman's hammer picked up silently set INT to 3, so 7 of 8 `mle` casts fizzled. It fled up an unexplored corridor into a hobgoblin. |
+| 10010 | died | 560 | DL1 | 1 | The sneak tool went into a one-cell gold pocket while an awake hobgoblin was out of sight on the dark DL1. |
+| 10009 | died | 135 | DL1 | 1 | Dark DL1: an awake kobold got the first blow, and the retreat ran into an unwalked corridor with a sleeping gnome. |
+
+What changed for batch 3:
+- `ugame.py` `unknown_guard` refuses reading or quaffing unidentified items in the volcano unless `unknown_ok`.
+- `ugame.py` `int_warning` flags an INT drop.
+- The agent prompt has a d8 MUST block (early-DL1 retreat, volcano rules).
+- STRATEGY.md:
+  - Lucifer and stealth expiry;
+  - the dark-DL1 rules;
+  - the hammer;
+  - pits, mapping and the Eye of Larn.
