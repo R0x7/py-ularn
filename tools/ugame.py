@@ -6,6 +6,7 @@ load the MCP server (a subagent, a script).
     python tools/ugame.py call G1 new_game '{"character_class":"rogue","difficulty":0,"seed":11}'
     python tools/ugame.py call G1 send_keys '{"keys":"i"}'
     python tools/ugame.py call G1 get_state
+    python tools/ugame.py cast G1 mle k     # cast; the direction is sent only if asked for
     python tools/ugame.py stop G1
 
 Each game has its own daemon (one MCP server process, so one game) and its
@@ -150,8 +151,25 @@ def main(argv):
         out = request(name, argv[2], args)
         print(out["text"])
         return 0 if out["ok"] else 1
+    if cmd == "cast":
+        out = cast(name, argv[2], argv[3] if len(argv) > 3 else None)
+        print(out["text"])
+        return 0 if out["ok"] else 1
     print(__doc__)
     return 2
+
+
+def cast(name, code, direction=None):
+    """Cast a spell; send the direction only if the game really asks for one,
+    so a fizzle never turns the direction key into a move or an attack."""
+    out = request(name, "send_keys", {"keys": "c" + code})
+    if not out["ok"] or direction is None:
+        return out
+    state = json.loads(request(name, "get_state")["text"])
+    if (state.get("input") or {}).get("answers") != list("hjklyubn"):
+        out["text"] = "NO DIRECTION PROMPT (spell fizzled or needs none); direction NOT sent.\n" + out["text"]
+        return out
+    return request(name, "send_keys", {"keys": direction})
 
 
 if __name__ == "__main__":
