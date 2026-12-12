@@ -92,6 +92,16 @@ def serve(name, record):
             if lock and req.get("tool") in LOCKED_TOOLS:
                 _reply(conn, json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
                 continue
+            if req.get("tool") == "send_keys":
+                try:
+                    st = json.loads("\n".join(c.get("text", "") for c in
+                                              rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
+                    why = altar_guard(st, (req.get("args") or {}).get("keys", ""))
+                except Exception:
+                    why = None
+                if why:
+                    _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
+                    continue
             if req.get("tool") in LOCKED_TOOLS:
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
@@ -153,6 +163,25 @@ def hold_guard(state, tool):
         return ("Hold Monst is running and %s may hit a held monster, which ends the hold at once. "
                 "Walk with `tools/ustep.py`, which stops before any monster." % tool)
     return None
+
+
+def altar_guard(state, keys):
+    """Refuse keys that would answer a pending altar prompt with anything but
+    'p' (pray). A stray 'd' (drop, or a slot letter) there desecrates: 2,500
+    turns of Aggravate plus a level+3 monster; this killed d2g2 on DL1 after a
+    fight on the altar square left the prompt up. 'i'/Esc can summon too."""
+    inp = state.get("input") or {}
+    if inp.get("kind") != "prompt" or "d" not in inp.get("answers", []):
+        return None
+    if not any("desecrate" in m for m in (state.get("messages") or [])[-3:]):
+        return None
+    k = keys.replace("<esc>", "\x1b")
+    first = next((ch for ch in k if ch in "pdi\x1b"), None)
+    if first in (None, "p"):
+        return None
+    return ("an altar prompt (pray/desecrate/ignore) is pending and your keys would answer it "
+            "with %r. Answer it with 'p' then 'm' and a gift of at least max(50, gold/10), "
+            "then step off the altar." % first)
 
 
 def demon_sign(text, previous=""):

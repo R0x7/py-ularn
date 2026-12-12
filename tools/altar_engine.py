@@ -74,7 +74,7 @@ def pray(n, a, adj):
 
 
 def refill(pile, adj, keep=500):
-    call('travel_to', {'x': pile[0], 'y': pile[1]})
+    call('travel_to', {'x': pile[0], 'y': pile[1], 'ignore_monsters': True})
     s = st()
     if pos(s) != pile:
         return 'did not reach pile'
@@ -87,7 +87,7 @@ def refill(pile, adj, keep=500):
         call('send_keys', {'keys': k})
         if pos(st()) != pile:
             break
-    call('travel_to', {'x': adj[0], 'y': adj[1]})
+    call('travel_to', {'x': adj[0], 'y': adj[1], 'ignore_monsters': True})
     s = st()
     return 'ok' if pos(s) == adj and 50 <= s['stats']['gold'] <= 509 else 'refill problem (pile empty?)'
 
@@ -98,7 +98,7 @@ def clear(item, weapon, adj):
         return False
     call('send_keys', {'keys': 'w' + weapon})
     call('fight', {'reach': 3, 'min_hp': 0.5, 'max_turns': 60})
-    call('travel_to', {'x': adj[0], 'y': adj[1]})
+    call('travel_to', {'x': adj[0], 'y': adj[1], 'ignore_monsters': True})
     call('send_keys', {'keys': 'w' + item})
     s = st()
     return pos(s) == adj and s['input'].get('kind') == 'command'
