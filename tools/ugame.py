@@ -76,6 +76,7 @@ def serve(name, record):
     lock = None   # why walking skills are refused, after a sign of an unseen monster
     last_text = ""  # the previous action's reply, so messages still on screen are not new signs
     rest_stop = None  # why the last `rest` stopped early: the next rest is refused once
+    last_int = None   # INT in the last reply that showed stats (int_warning)
     seen_hp = None    # HP when the client last looked (get_state) or last passed the HP check
     while True:
         conn, _ = srv.accept()
@@ -167,6 +168,15 @@ def serve(name, record):
                 if sign:
                     lock = sign
                     out["text"] = (LOCK_TEXT % sign) + "\n\n" + out["text"]
+            try:
+                cur = (json.loads(out["text"][out["text"].index("{"):]).get("stats") or {}).get("int")
+            except (ValueError, AttributeError, TypeError):
+                cur = None
+            warn = int_warning(last_int, cur)
+            if warn:
+                out["text"] = warn + "\n\n" + out["text"]
+            if cur is not None:
+                last_int = cur
             _reply(conn, json.dumps(out).encode())
     srv.close()
     os.unlink(path)
@@ -245,6 +255,17 @@ def altar_guard(state, keys):
     return ("an altar prompt (pray/desecrate/ignore) is pending and your keys would answer it "
             "with %r. Answer it with 'p' then 'm' and a gift of at least max(50, gold/10), "
             "then step off the altar." % first)
+
+
+def int_warning(before, now):
+    """Flag a sudden INT drop: carrying Bessman's flailing hammer sets INT to 3
+    (player.py:994), so spells fail ~85%; dexplore picked it up silently and d8 seed
+    10007 died casting into fizzles."""
+    if before is None or now is None or now > before - 3:
+        return None
+    return ("WARNING from the bridge: INT fell from %d to %d. If you just picked up Bessman's flailing "
+            "hammer, it sets INT to 3 and your spells now fail ~85%% of the time: drop or bank it "
+            "before relying on spells (it is also the best altar-engine item, +9 sells ~314k)." % (before, now))
 
 
 def hp_guard(state, seen_hp):

@@ -10,7 +10,7 @@ lemmings in the way are waited out (a '.' turn), up to 6 waits in a row.
 --take answers 't' (take) to an item prompt at the goal; on the way items are ignored ('i').
 --near R stops when within R squares of the goal (for a goal that is a wall cell).
 --avoid 'X,Y;X,Y' never steps on those squares (e.g. your dropped gold pile).
-STOPS (exit 2): a non-lemming monster within 2 squares (env CWALK_NEAR=N), any HP loss, an unexpected prompt,
+STOPS (exit 2): a non-lemming monster within 2 squares (env CWALK_NEAR=N; env CWALK_IGNORE=kobold,jackal skips names), any HP loss, an unexpected prompt,
 a step that did not move. Uses only get_state plus the game's own map file.
 """
 import json
@@ -81,7 +81,8 @@ def main(a):
         if s["input"]["kind"] != "command":
             print("prompt", s["messages"][-2:])
             return 2
-        bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= int(os.environ.get("CWALK_NEAR", "2"))]
+        ign = ["lemming"] + os.environ.get("CWALK_IGNORE", "").split(",")  # harmless at your AC, e.g. kobold,jackal
+        bad = [m for m in s["monsters"] if m["name"] not in ign and m["distance"] <= int(os.environ.get("CWALK_NEAR", "2"))]
         if bad:
             print("monster near", [(m["name"], m["x"], m["y"]) for m in bad])
             return 2
