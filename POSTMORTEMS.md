@@ -20,6 +20,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 6 | 1 | 8001-8005 | 0 |
 | 6 | 2 | 8011-8015 | 1 (8012) |
 | 7 | 1 | 9001-9005 | 2 (9001, 9003) |
+| 8 | 1 | 10001-10005 | 0 (10005 died holding the cure on V4) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -256,3 +257,23 @@ What changed for d8:
   - store stock runs out, so buy the volcano kit early;
   - enchant armour destroys +9 armour 90% of the time;
   - the College; heroism during level-ups; permanent stealth plus Slayer.
+
+## Difficulty 8, batch 1 (seeds 10001-10005): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 10005 | died **holding the cure** | 9,878 | V4 | 15 | Monster detection on V5 found Lucifer. It lured him off the cure and took it under a second hold. A mis-keyed step broke the hold, so it teleported away. On an unmapped random V4, a scripted `j` melee loop against 2 xvarts never checked HP: 103 → −3. |
+| 10001 | died | 16,778 | V4 | 16 | Slayer from V1. A V3 pit fall did 52 of 85 HP. It rested on V4 without hold or stealth, and a prince killed it in 1 turn. |
+| 10004 | died | 14,553 | V5 | 16 | DL1 altar engine (~1.2M). It reached the cure square with Lucifer asleep on it and waited `.` for the hold to end. A hidden trap door fired, which is instant death on V5. |
+| 10002 | died | 6,137 | DL2 | 6 | Its own pulverization bolt reflected off a mirror ('=' under a lemming), at 30/30 HP. |
+| 10003 | died | 765 | DL2 | 1 | An unlimited-radius DL1 loot run fell through a trap door. It then passed a sleeping snake without stealth. |
+
+What changed for batch 2:
+- `ugame.py` `bottom_guard` refuses `.` and `rest` on V5 and DL15 unless `bottom_ok`.
+- `ugame.py` `volcano_rest_guard` refuses `rest` in the volcano unless hold or stealth is running.
+- STRATEGY.md:
+  - DL1 lethality and keeping loot runs short;
+  - mirrors reflect your magic;
+  - the V5 trap-door rule and Lucifer's behaviour;
+  - monster detection on V5 and how to lure Lucifer off the cure;
+  - pits, `hld`, and script loops that must stop on HP loss.

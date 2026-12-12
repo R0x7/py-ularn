@@ -172,6 +172,12 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **A hit on any monster gives every awake monster a free move, even under hold.** The hit sets Hold to 1, regen runs after your action and clears it, and monsters move at the top of the next turn (ularn.py main loop) before any recast. Once Lucifer or a prince is awake, never strike anything inside his window. A d7 game died carrying the cure after lancing an xvart beside a moved Lucifer.
 - **The game's `^` key (identify traps) names hidden trap doors, teleporters and elevators in the 3×3 around you.** Pressing it before each unseen volcano step gave zero trap-door falls in about 600 V3-V5 cells (`tools/d7g5_trapwalk.py` does this with `hld` kept up and lightning door-blasting). Lightning-blasting a door never triggers its trap (spell.py:1355).
 - `per` needs CL ≥ 12; a V1 green urchin lair by the shaft gave CL10 → 12 in a few turns. Budget a mapping or enlightenment for V4 and V3 on the climb too: V4 map 1 (spiral) hides its up stairs behind pits.
+- **Monster detection on arrival at V5** (10005 took the cure with this, d8). Any cell it reveals with no visible monster holds an invisible demon; the one on '!' is Lucifer on the cure. It also tells canned maps apart (e.g. 8 vs 16). It costs 800; buy two.
+  - Getting Lucifer off the cure: wake or mark him, step to distance 2 so he follows you off the potion, read hold, then take the cure from the next square.
+  - Never melee him under hold: a hit gives him a turn at once (−28 HP and 2 levels drained).
+  - Keep one mapping or enlightenment scroll for every climb level.
+  - At d8, 2 xvarts did 28-45 a turn through AC 29. Any melee or step loop in a script must stop on the first HP loss. The bridge's HP guard resets on every `get_state`, so a script that polls state defeats it.
+  - Send single keys in rooms with held or sleeping monsters: a failed diagonal shifts every later key in the batch.
 - **Volcano pits and rests (10001, died V4 at CL16):**
   - A pit fall does up to 3×level+3: V3 → V4 did 52 of 85. Cast `hld` before stepping on and again on landing.
   - Pressing `.` on a pit re-rolls the fall each turn.
