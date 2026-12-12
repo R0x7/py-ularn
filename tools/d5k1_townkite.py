@@ -1,6 +1,9 @@
 """Kite chasers in open ground (town) away from map edges, one key per call, until SP/HP full.
 
-    python tools/d5k1_townkite.py GAME [MAXTURNS] [--hp] [--goal X,Y]
+    python tools/d5k1_townkite.py GAME [MAXTURNS] [--hp] [--goal X,Y] [--multi]
+
+--goal X,Y pulls toward X,Y (env KITE_GOALW, default 0.3/square); stepping onto it with a (g)o
+prompt answers 'g' (e.g. the dungeon entrance 43,7 in town) and exits 0. --multi kites several chasers.
 
 Each turn: candidate steps are the 8 neighbours that are known floor, not an object square
 (buildings, entrance) and not a monster; keep those at Chebyshev distance >= 2 from every
@@ -31,6 +34,7 @@ def main():
     if '--goal' in sys.argv:
         goal = tuple(int(v) for v in sys.argv[sys.argv.index('--goal') + 1].split(','))
     last = None
+    GW = float(os.environ.get('KITE_GOALW', '0.3'))
     s = st(g)
     for _ in range(maxt):
         p = s['position']; x, y = p['x'], p['y']; hp = s['stats']['hp']
@@ -39,7 +43,7 @@ def main():
             print('full'); return 0
         mons = [(m['x'], m['y']) for m in s['monsters'] if m['name'] != 'lemming']
         near = [m for m in mons if max(abs(m[0]-x), abs(m[1]-y)) <= 6]
-        if len(near) > 1:
+        if len(near) > 1 and '--multi' not in sys.argv:
             print('two chasers', near); return 2
         objs = {(o['x'], o['y']) for o in s.get('objects', [])}
         allm = {(m['x'], m['y']) for m in s['monsters']}
@@ -52,7 +56,7 @@ def main():
                 nx, ny = x+dx, y+dy
                 if not (0 <= ny < len(rows) and 0 <= nx < len(rows[0])) or rows[ny][nx] != '.':
                     continue
-                if (nx, ny) in objs or (nx, ny) in allm:
+                if ((nx, ny) in objs and (nx, ny) != goal) or (nx, ny) in allm:
                     continue
                 if any(max(abs(m[0]-nx), abs(m[1]-ny)) < 2 for m in mons):
                     continue
@@ -60,7 +64,9 @@ def main():
                 sc = edge + (0.3 if k == last else 0)
                 sc += min(max(abs(m[0]-nx), abs(m[1]-ny)) for m in mons) * 0.1
                 if goal:
-                    sc -= 0.05 * max(abs(goal[0]-nx), abs(goal[1]-ny))
+                    sc -= GW * max(abs(goal[0]-nx), abs(goal[1]-ny))
+                    if (nx, ny) == goal:
+                        sc += 100
                 if best is None or sc > best[0]:
                     best = (sc, k)
             if best is None:
@@ -70,6 +76,9 @@ def main():
         s2 = st(g)
         if s2['stats']['hp'] < hp:
             print('hurt', s2['stats']['hp'], s2['messages'][-2:]); return 2
+        if goal and (s2['position']['x'], s2['position']['y']) == goal and 'g' in s2['input'].get('answers', []):
+            ugame.request(g, 'send_keys', {'keys': 'g'})
+            print('entered goal'); return 0
         if s2['dungeon_level'] != lvl or s2['input']['kind'] != 'command':
             print('level/prompt', s2['input']); return 2
         s = s2
