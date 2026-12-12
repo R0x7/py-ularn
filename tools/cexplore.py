@@ -89,10 +89,12 @@ def main(a):
             return 2
         if s2["input"]["kind"] != "command":
             ans = s2["input"].get("answers", [])
-            if "t" in ans and "--notake" not in a:
+            if "s" in ans and "d" in ans and "t" not in ans:
+                ugame.request(g, "send_keys", {"keys": "s"})  # stairs on the way: stay
+            elif "t" in ans and "--notake" not in a:
                 ugame.request(g, "send_keys", {"keys": "t"})
                 print("took", state(g)["messages"][-1:])
-            elif "i" in ans and "t" in ans:
+            elif "i" in ans and "p" not in ans:  # item, fountain, throne...: ignore (never an altar)
                 ugame.request(g, "send_keys", {"keys": "i"})
             else:
                 print("prompt at", now, s2["messages"][-2:])

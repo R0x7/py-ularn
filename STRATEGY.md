@@ -100,6 +100,12 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **The DL1 entrance is a safe firing spot.** Monsters do not follow you off a level. Step down, cast `mle` at whatever waits by the entrance, and if it fizzles step straight back up to town; rest ~120 turns for the SP and repeat. A d5 game killed a gnome this way at CL1. Stay within reach of the entrance until AC 4+.
 - Dark canned DL1 levels show a monster only once it is adjacent: step into unseen ground only at full HP and full SP. Lemmings trailing you take the square behind you and break the straight-line retreat: missile their line or shed them before exploring.
 - d5 CL1 numbers: melee hits a jackal 5.6% of the time for 1; `mle` (5-8) one-shots a gnome, kobold or jackal but fizzles ~1 in 3; regen 1 HP / 31 turns, 1 SP / 116; a jackal blow (2-3) never misses at AC 2.
+- **A DL1 teleport trap is no escape at low CL:** it sends you to level rnd(5)−2 (40% town, 20% each DL1/DL2/DL3; dungeon_obj.py:512). A d5 game landed on DL3 at CL1 and died there.
+- **d5 zombies (DL3+) hit every time for 7-12 at AC 3** and outlast CL1-2 missiles. After one zombie hit, leave the level. Never flee down a long 1-wide canned corridor (map 1 spirals): a wanderer from the other side sandwiches you. Flee toward stairs.
+- Fleeing a same-speed chaser costs no blows; reading/quaffing next to it costs one. Gamble while you still have HP for one more worst-case blow.
+- A door whose open has already failed once has lost its trap.
+- Budget for half your missiles fizzling at INT 12 (4 of 7 in one d5 game).
+- `tools/cexplore.py GAME MAP` explores a canned level from its Umaps map and never steps onto a closed door.
 - `tools/dexplore.py` explores the dungeon without opening doors (refuses below full SP).
 - **Gold → armour first.** Pick up every gold pile, potion and scroll (`explore` ignores items: use `pick_up`). First town trip at 100+ gold: studded leather (100), then ring mail (400), chain (850), shield (1,500). Then lemming-farm.
 - **Never melee lemmings while your to-hit is low** (CL1-7, WC 0-3 at d4+): every swing that does not kill breeds one 41% of the time, so swinging makes a plague (two d5 games lost 10,000 turns this way). Missile straight lines of them; standing still is safe (adjacent lemmings do not move, so they do not breed). Never read unknown scrolls in town (aggravate drags every town lemming to you).
