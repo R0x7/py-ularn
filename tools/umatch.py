@@ -33,7 +33,7 @@ def load_maps():
 
 def score(known, cm):
     agree = disagree = 0
-    for y in range(17):
+    for y in range(16):  # skip the bottom border row: the DL1 exit cell (33,16) sits in it
         for x in range(67):
             k = known[y][x]
             if k == " ":

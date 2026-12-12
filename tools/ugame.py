@@ -100,7 +100,8 @@ def serve(name, record):
                         move_guard(st, req.get("args") or {})
                 except Exception:
                     why = None
-                (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flag
+                (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flags
+                (req.get("args") or {}).pop("doors_ok", None)
                 if why:
                     _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
                     continue
@@ -220,6 +221,18 @@ def move_guard(state, args):
         return ("%d wait keys in one call while hurt (%d/%d HP): an unseen arrival gets free blows (d5 seed "
                 "7035 died at CL14 from 21 HP inside one 5-key rest batch). Use the `rest` tool, which stops "
                 "the moment a monster shows or HP drops; or pass \"multi_ok\": true." % (keys.count("."), st.get("hp", 0), st.get("hp_max", 0)))
+    lvl = str(state.get("dungeon_level", ""))
+    if lvl.isdigit() and st.get("hp", 99) <= 20 and not args.get("doors_ok"):
+        px, py = (state.get("position") or {}).get("x"), (state.get("position") or {}).get("y")
+        doors = {(o["x"] - px, o["y"] - py) for o in state.get("objects") or []
+                 if "closed door" in o.get("name", "") and max(abs(o["x"] - px), abs(o["y"] - py)) == 1}
+        step = {"h": (-1, 0), "l": (1, 0), "k": (0, -1), "j": (0, 1),
+                "y": (-1, -1), "u": (1, -1), "b": (-1, 1), "n": (1, 1)}
+        first = next((ch for ch in keys if ch.lower() in step or ch in "oO"), None)
+        if doors and first and (first in "oO" or step.get(first.lower()) in doors):
+            return ("opening a closed door at %d HP: a trapped door shocks for rnd(20) (d5 seed 7044 died "
+                    "at 12/12 HP so on DL1, d5 seed 7003 too). Raise HP above 20 first, or pass "
+                    "\"doors_ok\": true." % st.get("hp", 0))
     moves = sum(ch in "hjklyubnHJKLYUBN" for ch in keys)
     if moves < 2:
         return None
