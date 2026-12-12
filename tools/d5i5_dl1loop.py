@@ -7,7 +7,8 @@ sent only on a real direction prompt). Then rest until HP and SP are full. Then 
 tools/dexplore.py (door-free, items taken) for up to 60 steps.
 STOPS (exit 2): any visible non-lemming monster, HP below max after a rest, a prompt,
 dexplore stopping for a reason other than a lemming, or a level change. Exit 0 when dexplore
-reports nothing left. Only uses get_state and normal game keys.
+reports nothing left.
+Env DEXPLORE_ARGS adds dexplore options, e.g. DEXPLORE_ARGS="--radius 99" once AC makes the level safe. Only uses get_state and normal game keys.
 """
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,7 +55,7 @@ def main(g, rounds):
                 print("monster after rest", s["monsters"]); return 2
             if res.get("result") != "rested":
                 continue
-        p = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "dexplore.py"), g, "60"],
+        p = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "dexplore.py"), g, "60"] + os.environ.get("DEXPLORE_ARGS", "").split(),
                            capture_output=True, text=True)
         tail = p.stdout.strip().splitlines()[-3:]
         print("dexplore", p.returncode, tail)

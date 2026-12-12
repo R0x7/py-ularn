@@ -189,6 +189,11 @@ def hold_guard(state, tool, args=None):
                 "a d4 game walked into an invisible prince and took 176 before it stopped. "
                 "Read stealth first, or walk 1-3 steps at a time with tools/ustep.py.")
     hp = (state.get("stats") or {}).get("hp", 99)
+    if level.isdigit() and (args or {}).get("ignore_monsters") and not stealth \
+            and (state.get("stats") or {}).get("hp_max", 99) < 40:
+        return ("ignore_monsters with %d max HP and no stealth walks on past a monster that comes into "
+                "view: a d6 game died at CL1 so (an orc, 3-10 a blow). Leave it off, and go back "
+                "to the stairs when a monster appears." % (state.get("stats") or {}).get("hp_max", 0))
     if level.isdigit() and hp <= 20 and tool in ("explore", "travel_to", "pick_up", "take_stairs") \
             and not (args or {}).get("doors_ok"):
         return ("%s opens closed doors by itself, and on a canned dungeon level a trapped door shocks "
