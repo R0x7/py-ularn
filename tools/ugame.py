@@ -212,8 +212,16 @@ def move_guard(state, args):
     Pass "multi_ok": true to override."""
     if args.get("multi_ok"):
         return None
-    moves = sum(ch in "hjklyubnHJKLYUBN" for ch in args.get("keys", ""))
-    if moves < 2 or (state.get("input") or {}).get("kind") != "command":
+    if (state.get("input") or {}).get("kind") != "command":
+        return None
+    keys = args.get("keys", "")
+    st = state.get("stats") or {}
+    if keys.count(".") >= 2 and st.get("hp", 0) < st.get("hp_max", 0):
+        return ("%d wait keys in one call while hurt (%d/%d HP): an unseen arrival gets free blows (d5 seed "
+                "7035 died at CL14 from 21 HP inside one 5-key rest batch). Use the `rest` tool, which stops "
+                "the moment a monster shows or HP drops; or pass \"multi_ok\": true." % (keys.count("."), st.get("hp", 0), st.get("hp_max", 0)))
+    moves = sum(ch in "hjklyubnHJKLYUBN" for ch in keys)
+    if moves < 2:
         return None
     near = [m["name"] for m in state.get("monsters") or []
             if m.get("name") != "lemming" and m.get("distance", 99) <= 5]

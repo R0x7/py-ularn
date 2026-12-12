@@ -38,6 +38,10 @@ for i in range(n):
     near=[m for m in d['monsters'] if m['distance']<=2]
     if near:
         bad=[m for m in near if m['name'] in AVOID]
+        if not any(k.startswith('cld') for k in d.get('known_spells',[])):  # no cone of cold (d5j5): lance thieves, stop for rusters
+            bad=[m for m in bad if m['name'] not in ('nymph','leprechaun')]
+            if os.environ.get('LANCE_RUST'): bad=[]  # one lance kill costs the lance only -1 (disintegrates at -10)
+            if bad: print('AVOID (no cld)',bad); break
         if bad:
             b=bad[0]; dx=b['x']-d['position']['x']; dy=b['y']-d['position']['y']
             DIRS={(-1,0):'h',(1,0):'l',(0,-1):'k',(0,1):'j',(-1,-1):'y',(1,-1):'u',(-1,1):'b',(1,1):'n'}
