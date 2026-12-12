@@ -9,6 +9,9 @@ non-lemming monster is >= 2, preferring the largest such distance, then keeping 
 previous direction, then staying away from the map edge. If no monster is within 3,
 it waits ('.') instead. With no 2+ step and HP > 5 it takes the best 1-distance step (one blow). Stops (exit 2) on any HP loss, no safe step, a prompt, a level
 change; exit 0 when SP (and HP with --hp) are full, then you can missile the chaser.
+Never steps into a dead end when it has another choice: a candidate square must reach 15+ known
+floor squares without passing the player's square or a monster (d5 seed 7032 was kited into a
+1-wide dead end with a hobgoblin on the only exit).
 Only uses get_state.
 """
 import json
@@ -25,6 +28,22 @@ DIRS = {'h': (-1, 0), 'l': (1, 0), 'k': (0, -1), 'j': (0, 1),
 def state(g):
     t = ugame.request(g, 'get_state', {})['text']
     return json.loads(t[t.index('{'):])
+
+
+def reach(m, start, blocked, cap=15):
+    """How many known floor squares start reaches (up to cap) without crossing blocked."""
+    seen = {start}
+    todo = [start]
+    while todo and len(seen) < cap:
+        x, y = todo.pop()
+        for dx, dy in DIRS.values():
+            c = (x+dx, y+dy)
+            if c in seen or c in blocked or not (0 <= c[1] < len(m) and 0 <= c[0] < len(m[0])):
+                continue
+            if m[c[1]][c[0]] == '.':
+                seen.add(c)
+                todo.append(c)
+    return len(seen)
 
 
 def main():
@@ -68,7 +87,8 @@ def main():
                            if 0 <= y+ey < len(m) and 0 <= x+ex < len(m[0]) and m[y+ey][x+ex] == '.'
                            and (x+ex, y+ey) not in occ)
                 # stay off edges and out of lemming pockets: both trap you; a d=1 step (one blow) beats a trap
-                score = (min(d, 3), min(free, 5), min(edge, 4), k == last)
+                openn = reach(m, (x, y), set(mons) | {(px, py)}) >= 15
+                score = (openn, min(d, 3), min(free, 5), min(edge, 4), k == last)
                 if best is None or score > best[0]:
                     best = (score, k)
             if best is None:
@@ -86,5 +106,15 @@ def main():
     return 0
 
 
+def _selftest():
+    m = ["#####", "#...#", "#####"]
+    assert reach(m, (1, 1), set()) == 3
+    assert reach(m, (1, 1), {(2, 1)}) == 1
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--selftest']:
+        _selftest()
+        print('ok')
+        sys.exit(0)
     sys.exit(main())
