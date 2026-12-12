@@ -10,6 +10,12 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 3 | 7 | won on the 5th ladder game | 20261112-134712-s1807377592 |
 | 4 | 1 | stopped on DL2 at turn 6,624 | — |
 
+**Second ladder (December 2026, five games at a time, see `POSTMORTEMS.md`):**
+
+| Difficulty | Games | Wins | Winning run |
+|---|---|---|---|
+| 0 | 5 | 1 | 20261212-090846-s2001 (permanent hold via `per`, Umaps cure match) |
+
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
 - Early game on DL1-3: 4 games. Explored without healing, used `fight` among lemmings, cornered by gnomes or kobolds.
@@ -44,6 +50,15 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 
 ---
 
+## 0. Tools (use them; they encode rules that agents broke)
+
+- `tools/ugame.py`: play from the shell. `cast GAME mle k` sends the direction only if the game asks for one. After a blocked walk, an unseen attacker, "missed the demon" or "tickles", it **locks** explore/travel_to/pick_up/take_stairs/fight until `unlock GAME`. When locked, the next action is hold monsters / time stop / Slayer / heal / teleport, never another walk.
+- `tools/ustep.py`: BFS path over known squares round monsters, altars, traps, doors; `walk` one key per call, stopping on any surprise. Use it for every volcano step with the cure.
+- `tools/umatch.py GAME`: match the known map against the canned Umaps levels; on V5 it gives the cure (`!`) square. Won d0 on its first try.
+- `tools/altar_engine.py`, `tools/lance_sweep.py`, `tools/ustat.py`, `tools/ugame_auto.py`: see their docstrings.
+- Keep your scratch files in your own subfolder: parallel agents overwrote each other's `g.py` and sent keys to the wrong game.
+- Call `summarize_run` and check it succeeded **before** `ugame.py stop` (the takeaway is at most 200 characters).
+
 ## 3. Early game, DL1-DL3 (where most deaths happen)
 
 **MUST: hard rules until you have healing and AC 6+**
@@ -55,15 +70,19 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 4. Rest to full before every `explore` call, and call `explore` with `ignore_monsters=false`.
 5. Hit the monster that is actually hurting you, with its direction key. Never call `fight` when lemmings and a real attacker are both adjacent: it swings at the lemmings.
 6. If you are cornered and have a straight line to the attacker, read unknown scrolls before drinking unknown potions. Pulverization and teleport are common.
+7. **Trapped doors (killed a d0 game on DL1).** On canned-map levels each closed door has a trap value rnd(30); a failed open (7 in 11) with value 7-8 shocks for rnd(20), 6 adds rnd(400) Aggravate, 9 costs 1 STR. Each fires once. The walking skills open doors themselves, so below 21 max HP route round closed doors by hand (`ustep.py`). Doors on random levels are not trapped.
+8. An unknown teleport trap on DL1-2 can drop a CL1 character to DL3. If it happens, find the up stairs at once; do not explore. A quasit there hits for ~5 of your 12 HP.
+9. The Rogue's starting scroll is always **stealth**. Keep it for the volcano; never read it as an unknown.
 
 **Other early-game knowledge**
+- **Brass lamp:** step on it and rub (`r`). ~20% per rub a genie teaches any spell by code; ask for `per` (permanence). ~10% of rubs cost half your HP and the lamp vanishes 15% of the time, so rub at full HP. Two of five d0 games found one on DL1; the winner used its `per` to make hold permanent for the climb.
 - **Magic missile is the early weapon.** At INT 12 it fails about 1 cast in 3, so never count on it as a rescue.
 - **Lemmings** never hurt you, and farming them with `fight` reach 2 gets you to CL6-7.
   - Every melee hit breeds another 40% of the time.
   - Farm in an open room, never in a corridor (lemmings plug it permanently) and never near the stairs (they follow you into town, and shops won't open while a monster is adjacent).
   - One magic missile kills a whole line of them without breeding.
 - **Giant ants and centipedes** drain STR permanently. Kill them at range. A potion of strength resets STR to 12.
-- **Rust monsters** (DL3+ at d3), **disenchantresses** and **gelatinous cubes** dull your weapon each time you hit them: any weapon with a plus above 0 (a sword of slashing or sunsword too) loses 1. Rust monsters took a sunsword from +4 to +2 during one prayer session. Kill them with missiles or cone of cold, or unwield first, or walk away.
+- **Rust monsters** (DL3+ at d3), **disenchantresses** and **gelatinous cubes** dull your weapon each time you hit them: any weapon, even at +0 (a +0 hammer went to -2; -10 disintegrates), and their hits rust armour (chain mail to -5). Rust monsters took a sunsword from +4 to +2 during one prayer session. Kill them with missiles or cone of cold, or unwield first, or walk away.
 - **Nymphs** steal carried items, but not worn or wielded ones; AC 15+ makes them miss. **Leprechauns** steal gold: bank it before DL3+.
 - **White dragons** can appear by DL3-6: leave the level. **Wraiths and vampires** drain levels: leave the level, or read undead protection.
 - **Arrow and dart traps** hit you every turn you stand on them. After a "hurt" result, step off before resting.
@@ -84,6 +103,8 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - 1 in 8: worn armour or shield +2;
   - often: +3 AC for 800 turns.
 - Armour stops at +9 and is never destroyed. A wielded item past +9 still gains about 2.4% per prayer.
+- **Never send keys while an altar prompt may be up**: a stray `d` desecrates (2,500 turns of Aggravate in one d0 game). Confirm `input.kind == command` before anything else.
+- At d0 a store sunsword went +4 → +11 in ~70 prayers (414k) and +23 in another game (the trading post caps a sale near 580k). Rings reach +9 in 15-25 prayers.
 - Never pray free (`j`) at d3+: it brings centipedes and rust monsters. Never answer "ignore", and never press Esc (that also counts as ignore): it summons a monster 30% of the time and adds up to 450 turns of Aggravate. The prompt takes only `p`, `d`, `i` or Esc, so arriving with too much gold still means giving at least a tenth of it.
 - Armour blessings pick the shield or the body armour at random. Once the shield is +9, take it off, so every blessing lands on the armour; take the armour off once it is +9 too.
 - End every prayer batch by stepping off the altar, so no prompt is left pending for the next call.
@@ -140,6 +161,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 
 Read stealth at the top of the shaft in town. The landing square is random and can be next to an awake dragon.
 
+- **Keep the strength ring on until you are down the shaft**: selling it dropped STR to 11 and the slip cost 34 HP.
+- You can buy the whole store at once and drop the surplus on town floor squares as a stash; a V1 shaft-up round trip to fetch it cost about 50 turns of stealth.
+
 **Time warp** extends every running effect by 100 turns per mobul it goes back. But 25% of reads go forward instead, which cuts 100 turns per mobul (and ends a running hold at once). Read stealth, then warp, in town, never while hold is what protects you.
 
 ---
@@ -169,6 +193,7 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 ## 7. Descending V2 → V5
 
 - **Volcano levels** are canned maps from `pyularn/data/Umaps` about half the time. Match the cells round you (or a magic-mapped level) against the file to get the layout, the sealed pockets and, on V5, the cure square (`!`). Stairs and items are placed at random.
+- **Wield Slayer, not the lance, on V2 and below** whenever you are not striking a visible non-demon. A lance hit on a sleeping prince only "tickles" and wakes it. Two d0 games died exactly so on V2 (CL17-19, AC 40, with hold, healing and teleports unused) when a script re-ran `explore` after "blocked" / "You missed the demon prince".
 - **Use stairs where they exist** (V1→V2→V3). V3 and V4 drop by pit. A pit drops you when pack weight is above 9 × DEX − 70 (below that, only about 4% of the time), on about 80% of the steps onto it. To fall, take the DEX ring off; to cross a pit safely (a heavy pack on DL1-15 can make one impassable), put it on. A volcano pit fall does up to 3×level+3 damage, so cross at full HP.
 - **A carried wand of wonder stops every pit and trap door fall.** Drop it beside the V3/V4 pit before stepping in, and pick up another later if you can.
 - Vaporize rock and wall-crumbling spells work only on V1 and V2.
@@ -221,7 +246,7 @@ Read stealth at the top of the shaft in town. The landing square is random and c
   - **Method C:** from 2+ squares away inside a wall, read aggravate monsters. He steps once; hold, take the potion. The scroll adds 800 turns of Aggravate, which is still running for the whole climb (one game had about 1,480 turns of it left on V4): everything awake hunts you, so the hold must never break. Prefer A or B when you have the time.
   - **Never step toward him unheld,** and never wait at distance 2.
 - **Right after taking the potion:**
-  - If you know permanence, cast it with hold + stealth + wtw + globe all running (check effects first: Aggravate would become permanent too). Then walk home inside walls; nothing moves unless you hit it.
+  - If you know permanence, cast it with hold + stealth + wtw + globe all running (the d0 winner did this: the hold carried over to every level climbed, and monsters made on new levels stood still too) (check effects first: Aggravate would become permanent too). Then walk home inside walls; nothing moves unless you hit it.
   - Otherwise, cast globe, keep hold running, and start the climb.
 
 ---
@@ -238,6 +263,8 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 4. On each arrival, read enlightenment, then walk the planned route to the up stairs.
 
 **Tactics:**
+- **Under a permanent hold, a held monster in a 1-wide corridor is a wall** (hitting it breaks the hold). Carry 2+ teleport scrolls for this; a volcano teleport can also lift you a level (V2 → V1 in the d0 win).
+- On canned volcano maps a `D` is often a closed door, not a dragon: check `monsters` before treating it as blocked.
 - **Hold is a heal window.** When an awake monster hits hard (platinum psionics 54), read hold, drink instant healing, then strike at full HP.
 - **Two or more awake attackers adjacent:** heal or hold first, then fight from a 1-wide corridor.
 - **Blocked by a sleeper** on the route while under a permanent hold: kill it, take one round (with AC 30+ dragons do 0-13), then re-read a hold scroll. Never Z around it.
