@@ -22,7 +22,7 @@ import ugame  # noqa: E402
 
 KEYS = {(0, 1): "j", (1, 0): "l", (0, -1): "k", (-1, 0): "h",
         (1, -1): "u", (-1, -1): "y", (1, 1): "n", (-1, 1): "b"}
-AVOID = ("altar", "trap", "pit", "door", "elevator", "teleport", "throne")
+AVOID = ("altar", "trap", "pit", "closed door", "elevator", "teleport", "throne")
 
 
 def state(g):
@@ -45,8 +45,9 @@ def plan(s, goal, grid, block_lemmings=True):
             n = (c[0] + d[0], c[1] + d[1])
             if n in prev or n in blocked or not (0 <= n[0] < 67 and 0 <= n[1] < 17):
                 continue
-            ch = grid[n[1]][n[0]] if grid else s["map"][n[1]][n[0]]
-            if s["map"][n[1]][n[0]] in "#D" or ch in "#D" or (not grid and ch == " "):
+            known = s["map"][n[1]][n[0]]
+            ch = grid[n[1]][n[0]] if grid and known == " " else known
+            if ch in "#D" or ch == " " and not grid:
                 continue
             prev[n] = c
             q.append(n)
