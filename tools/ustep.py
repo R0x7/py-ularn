@@ -10,6 +10,13 @@
         prompt, or showed a hit/attack message.
     python tools/ustep.py goto GAME X Y [--avoid ...] [--unknown]
         path, then walk it.
+    --canned N   (with path/goto) plan over canned Umaps map N (see umatch.py)
+        instead of only the cells you have seen: its walls are walls, the rest
+        is floor. Use once umatch has matched the level.
+    python tools/ustep.py slay GAME DIR [MAX]
+        Swing at what is in direction DIR (a sleeping invisible demon, with
+        Slayer wielded) up to MAX times; stop on a kill, an HP loss, a prompt
+        or a move.
 
 Uses only what get_state shows (the map as the player knows it).
 """
@@ -32,8 +39,8 @@ def state(game):
     return json.loads(out["text"])
 
 
-def path(s, goal, avoid=(), unknown=False):
-    grid = s["map"]
+def path(s, goal, avoid=(), unknown=False, grid=None):
+    grid = grid or s["map"]
     start = (s["position"]["x"], s["position"]["y"])
     blocked = {(m["x"], m["y"]) for m in s["monsters"]} | set(avoid)
     blocked |= {(o["x"], o["y"]) for o in s["objects"]
@@ -101,13 +108,38 @@ def walk(game, keys):
     return "done"
 
 
+def slay(game, k, most):
+    s = state(game)
+    pos = (s["position"]["x"], s["position"]["y"])
+    for i in range(most):
+        hp = s["stats"]["hp"]
+        ugame.request(game, "send_keys", {"keys": k})
+        s2 = state(game)
+        msgs = " ".join(new_messages(s["messages"], s2["messages"]))
+        s = s2
+        if "dies" in msgs or "died" in msgs or "destroyed" in msgs:
+            return "killed after %d swings: %s" % (i + 1, msgs)
+        if s["stats"]["hp"] < hp or s["input"]["kind"] != "command" \
+                or (s["position"]["x"], s["position"]["y"]) != pos:
+            return "stopped after %d swings: %s (HP %s)" % (i + 1, msgs, s["stats"]["hp"])
+    return "no kill after %d swings" % most
+
+
 def main(argv):
     cmd, game = argv[0], argv[1]
     avoid = [tuple(map(int, a.split(","))) for a in argv[argv.index("--avoid") + 1:]
              if "," in a] if "--avoid" in argv else []
     unknown = "--unknown" in argv
+    if cmd == "slay":
+        print(slay(game, argv[2], int(argv[3]) if len(argv) > 3 else 60))
+        return 0
     if cmd in ("path", "goto"):
-        p = path(state(game), (int(argv[2]), int(argv[3])), avoid, unknown)
+        grid = None
+        if "--canned" in argv:
+            import umatch
+            grid = ["".join("#" if ch == "#" else "." for ch in row)
+                    for row in umatch.load_maps()[int(argv[argv.index("--canned") + 1])]]
+        p = path(state(game), (int(argv[2]), int(argv[3])), avoid, unknown, grid)
         if p is None:
             print("no known path")
             return 1
