@@ -99,6 +99,16 @@ def serve(name, record):
                     "monster_adjacent and hurt. Pass \"again_ok\": true if you have checked." % why)}).encode())
                 continue
             (req.get("args") or {}).pop("again_ok", None)
+            if req.get("tool") == "rest" and not (req.get("args") or {}).pop("bottom_ok", None):
+                try:
+                    st = json.loads("\n".join(c.get("text", "") for c in
+                                              rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
+                    why = bottom_guard(st, ".")
+                except Exception:
+                    why = None
+                if why:
+                    _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
+                    continue
             if lock and req.get("tool") in LOCKED_TOOLS:
                 _reply(conn, json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
                 continue
@@ -249,6 +259,18 @@ def hp_guard(state, seen_hp):
             "missile), then act; this refusal clears once you have called get_state." % (seen_hp, hp))
 
 
+def bottom_guard(state, keys):
+    """Refuse waiting on V5 or DL15: a hidden trap door re-rolls 4 in 17 every turn you stand
+    on it (object.py:694, called each loop in ularn.py), and on the bottom level it is instant
+    death. d8 seed 10004 died so at CL16 with 100/100 HP, waiting 3 turns for a hold to end."""
+    lvl = str(state.get("dungeon_level", "")).upper()
+    if lvl in ("V5", "15") and "." in keys:
+        return ("waiting on %s: every turn on an unseen trap door has a 4/17 chance to drop you to "
+                "instant death. Pass turns by stepping between squares you have already crossed; "
+                "pass \"bottom_ok\": true to override." % lvl)
+    return None
+
+
 def move_guard(state, args):
     """Refuse a send_keys batch of 2+ movement keys while a visible non-lemming is
     within 5 squares: a monster that steps into the planned route turns a step
@@ -259,6 +281,9 @@ def move_guard(state, args):
     if (state.get("input") or {}).get("kind") != "command":
         return None
     keys = args.get("keys", "")
+    why = None if args.pop("bottom_ok", None) else bottom_guard(state, keys)
+    if why:
+        return why
     if keys[:4] == "cply" and not args.get("ply_ok"):
         return ("polymorph turns the target into a uniformly random monster, about 1 in 8 a demon lord or "
                 "prince, awake and next to you (a d7 game died so at CL7, 125 in one blow through AC 45). "
