@@ -11,6 +11,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 1 | 1 | 3001-3005 | 2 (3003, 3005) |
 | 2 | 1 | 4001-4005 | 1 (4001) |
 | 3 | 1 | 5001-5005 | 1 (5004) |
+| 4 | 1 | 6001-6005 | 1 (6002) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -69,3 +70,17 @@ What changed for the next batch:
 What changed for the next batch:
 - `ugame_auto.py` fights only lemmings at d3+ and stops at 70% HP; `vexplore.py` swaps lance and Slayer.
 - STRATEGY.md: a d3+ opening (no melee but lemmings, full HP and SP before exploring, fizzle handling, town is not a camp, no corridor farms, DL4 gate), Lucifer method E, the volcano up elevator, Slayer vs non-demons.
+
+## Difficulty 4, batch 1 (seeds 6001-6005): 1 win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 6002 | **won** | 14,234 | home | 17 | Two DL1 altars, sunsword +12; V1 lairs and chest; pits to V5 map 16; a missile did not mark Lucifer (two holds wasted), polymorph did; led him away, teleported, took the cure unheld; stairs, a pit crossed light, a V2 teleport trap to V1, the shaft home. |
+| 6004 | died | 24,422 | V2 | 16 | **Held the cure.** Amulet of invisibility +34 sold for 617k; Slayer killed a V3 prince; Z from V3 to V5; method D on map 7. Passed inside Lucifer's box leaving (drained 2 levels); on V2 `vexplore` kept exploring after stealth ran out with a stealth scroll unread. |
+| 6001 | died | 14,730 | V2 | 16 | Vorpal Blade +11 sold for 657k; walked `travel_to ignore_monsters` on V2 after stealth ended: a prince did 176 in ~3 steps. |
+| 6003 | died | 4,362 | DL1 | 6 | Never bought armour (AC 2); explored with ignore_monsters into three hobgoblins and a jackal, hemmed in by its own lemmings. |
+| 6005 | died | 781 | DL1 | 1 | A kobold at AC 2: missile fizzled, melee misses, fled into a dead-end room. |
+
+What changed for the next batch:
+- `ugame.py` refuses volcano walking skills when stealth is under 40 turns, and `ignore_monsters` walks in the volcano without stealth (both d4 volcano deaths). `vexplore.py` stops at low stealth; new `lemwalk.py`.
+- STRATEGY.md: the d4 opening (armour first, wall-gap farm, rest behind pits), a reflected missile does not mark Lucifer, method F, the exit from the cure square, the amulet past +9.
