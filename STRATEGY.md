@@ -97,6 +97,10 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 
 **d4+ opening (two d4 games died on DL1 at CL1 and CL6, at AC 2):**
 - At d4 a monster blow does damage + rnd(damage) + level − AC and always lands, so **AC is everything early**: a hobgoblin does 4-7 and a jackal 2-3 to AC 2, almost nothing to AC 8-10. Melee is ~45% for 2 at STR 8. Never stand next to any non-lemming, kobolds included.
+- **The DL1 entrance is a safe firing spot.** Monsters do not follow you off a level. Step down, cast `mle` at whatever waits by the entrance, and if it fizzles step straight back up to town; rest ~120 turns for the SP and repeat. A d5 game killed a gnome this way at CL1. Stay within reach of the entrance until AC 4+.
+- Dark canned DL1 levels show a monster only once it is adjacent: step into unseen ground only at full HP and full SP. Lemmings trailing you take the square behind you and break the straight-line retreat: missile their line or shed them before exploring.
+- d5 CL1 numbers: melee hits a jackal 5.6% of the time for 1; `mle` (5-8) one-shots a gnome, kobold or jackal but fizzles ~1 in 3; regen 1 HP / 31 turns, 1 SP / 116; a jackal blow (2-3) never misses at AC 2.
+- `tools/dexplore.py` explores the dungeon without opening doors (refuses below full SP).
 - **Gold → armour first.** Pick up every gold pile, potion and scroll (`explore` ignores items: use `pick_up`). First town trip at 100+ gold: studded leather (100), then ring mail (400), chain (850), shield (1,500). Then lemming-farm.
 - **Never melee lemmings while your to-hit is low** (CL1-7, WC 0-3 at d4+): every swing that does not kill breeds one 41% of the time, so swinging makes a plague (two d5 games lost 10,000 turns this way). Missile straight lines of them; standing still is safe (adjacent lemmings do not move, so they do not breed). Never read unknown scrolls in town (aggravate drags every town lemming to you).
 - Sell found chests at once (a +1 chest is 1,745, a +2 is 2,536): that is the d5 armour money. A potion of strength (1,500) sets STR to 12; giant ants and centipedes take it away again.
