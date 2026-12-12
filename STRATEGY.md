@@ -18,6 +18,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 1 | 5 | 2 | 20261212-094418-s3005 (Slayer on sleeping princes, stairs climb), 20261212-094418-s3003 (`per` on hold at V5) |
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 | 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
+| 4 | 5 | 1 | 20261212-115913-s6002 (two DL1 altars, sunsword +12; Lucifer marked with polymorph, led away, teleport, cure taken unheld) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -86,6 +87,8 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - Lemmings, and anything that follows you up, come into town with you; `travel_to` onto the DL1 exit square leaves the level.
 - Monster "AC" in the data is how easy a monster is to hit (higher = easier): a jackal (7) is hard to hit but dies in one hit; a kobold (15) is easy; a gnome took a CL2 from 18 to 2. Never melee with two non-lemmings adjacent; stop any melee loop at 60% HP or 2× the biggest blow taken, never at a fixed number.
 - Retreat in a straight line so each step ends 2 squares from the chaser (a same-speed monster then never attacks); check the line is not a dead end first. Read unknown scrolls at ~12 HP, not 5.
+- **Never farm lemmings in town** at d4: the plague blocks shop doors for the rest of the game (shops won't open with a monster adjacent).
+- **d4 altar money:** a Vorpal Blade +0 → +11 in ~90 prayers sold for 657,151; a sunsword +12 ~580k. A potion of treasure finding shows altars. Nymphs steal through AC below ~18; spirit nagas did 28-49 a turn through AC 30.
 - **Never farm lemmings in a corridor or on a route** (one d3 game's swarm filled a maze DL1 and cost 12,000 of the 40,000-turn limit). Farm in an open room, stop at CL4-5, and missile the rest. Gate DL4 behind AC 8+ and 2+ healing (thieves steal one); bank gold before DL3 (leprechauns took 2.7k).
 - Go to town at 150+ gold for ring mail (400) and a healing potion (900) before anything else, even with an altar on DL1.
 
@@ -240,6 +243,9 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 - **Aggravate in the volcano = leave that same turn** (teleport scroll, or stairs if you stand on them), even with hold running. It moves every monster within ±10 columns / ±5 rows, asleep or not. A d2 game opened a V2 door, got a trap-6 Aggravate, stayed to lance dragons in the doorway, and an unseen second prince did 127 in one blow.
 - **Never open a volcano door by hand.** Blast it: lightning (`lit`), cone of cold or a pulverization scroll (6,100) does it in one cast with no trap.
 - **An awake prince next to you follows you down or up stairs**: stairs are no escape. Read hold, then teleport. A scroll of life protection revived one d2 game once; the prince followed it down and killed it again.
+- With the DEX ring on you are still not safe on a pit: at DEX 24 and ~84 lb a d4 game fell ~12% per turn standing on one. Drop gold (1 lb per 1,000) before crossing a pit you must not fall through.
+- Every spell costs 1 SP; a fireball (40+ damage) blasts a volcano door.
+- In the volcano, `travel_to`/`explore` with `ignore_monsters=true` is refused by the bridge unless stealth is running (a d4 game took 176 from an invisible prince in about 3 steps that way).
 - To drop through a pit with the DEX ring on, raise pack weight (pick up a longsword, +20) and step on and off until you fall; drop it below.
 - **Pit falls:** you fall if rnd(70) > 9×DEX − pack weight, plus 4% always. Stainless plate weighs 40, gold 1 lb per 1,000. At DEX 14 and ~92 lb you fall ~40% of steps. Keep the dexterity ring (DEX 25) on for V5, where pits kill; take it off only to drop through the V3/V4 pit. Carry the wand of wonder for V5 if you can (a d2 game had to strip AC 45 armour to cross a V5 pit and then died to one prince blow at AC 24).
 - **V5 map 1 is a single-file spiral** whose routes step on pits (55,13 arrival→stairs, 5,7 stairs→cure). Pits are not in Umaps (they are random): check `objects` and plan pit-free routes on arrival; if none exists you need the wand or wtw.
@@ -296,7 +302,8 @@ Read stealth at the top of the shaft in town. The landing square is random and c
   - **Method B:** wait 6+ columns from him on his row until stealth ends, then step to distance 3-5. Every monster in the window moves once, so he steps off. Read hold at once, probe, and take the potion.
   - **Method C:** from 2+ squares away inside a wall, read aggravate monsters. He steps once; hold, take the potion. The scroll adds 800 turns of Aggravate, which is still running for the whole climb (one game had about 1,480 turns of it left on V4): everything awake hunts you, so the hold must never break. Prefer A or B when you have the time.
   - **Method D (both d1 wins):** wait outside his window (±5 columns, ±3 rows, e.g. 4 rows away) until stealth runs out, then take one step into the window: he steps toward you and off the potion. Read hold at once (scroll 30 turns; the `hld` spell lasts rnd(10)+CL turns for 1 SP but fails ~4%), probe each square with web or drain life ("There wasn't anything there!"; drain life costs half your HP), take the potion, and cast `per` with the hold running if you know it (CL12+).
-  - Lucifer reflects magic missile (-13 HP to you) without waking or breaking hold; he is immune to magic fire, drain life and cloud kill, and casting one at him marks him "last monster hit" without breaking hold.
+  - Lucifer reflects bolt spells (magic missile, fireball, lightning: "returns your puny missile", -13 HP to you), and a reflected bolt does **not** mark him (spell.py returns before setting the marker; a d4 game wasted two holds this way). Mark him with `sle`, `web`, `ply` (polymorph) or teleport-other: "resists" / "doesn't sleep" / "isn't affected" means he is marked. Magic fire, drain life and cloud kill also mark him without breaking hold.
+  - **Method F (d4 win, no hold needed):** a marked Lucifer moves only while he is inside your x−6..x+7, y−4..y+5 box. Lead him 6+ squares away along a corridor, read a teleport, and come back to the cure on squares whose box leaves him out: he stays frozen.
   - The last monster hit moves from a slightly larger window (-6..+7 x, -4..+5 y). Princes and Lucifer walk through walls and pick their step deterministically, so you can plan loops that leave a chasing prince behind you; one that trails directly behind you never attacks while you keep moving.
   - V5 holds about 5 invisible princes at random plus Lucifer; at d1 a prince still hit for 17-43 through Slayer and AC 55, and drained levels. Scout the exit or keep a teleport before taking the cure.
   - **Method E (d3 win, no wtw):** stand next to him, read hold, cast `sle` at him ("doesn't sleep" marks him as last monster hit; the last monster hit moves every unheld turn even under stealth). Back off to distance 3 on his row; when Hold leaves `effect_turns`, take one turn (he steps once), read hold #2, probe the square, take the potion.
