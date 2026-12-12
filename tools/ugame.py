@@ -1,0 +1,158 @@
+"""Play pyularn from a shell, one tool call per command, with the game kept
+alive between commands. For agents that can run shell commands but cannot
+load the MCP server (a subagent, a script).
+
+    python tools/ugame.py start G1 --record runs/d0     # starts a daemon for game G1
+    python tools/ugame.py call G1 new_game '{"character_class":"rogue","difficulty":0,"seed":11}'
+    python tools/ugame.py call G1 send_keys '{"keys":"i"}'
+    python tools/ugame.py call G1 get_state
+    python tools/ugame.py stop G1
+
+Each game has its own daemon (one MCP server process, so one game) and its
+own PYULARN_HOME, so games running side by side never share a scoreboard.
+Tools and arguments are exactly the MCP server's (see README). The reply is
+the tool's text; a refused call prints the error and exits 1.
+"""
+
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = os.environ.get("UGAME_DIR", os.path.join(ROOT, ".ugame"))
+
+
+def _sock(name):
+    return os.path.join(BASE, name + ".sock")
+
+
+def _recv_all(conn):
+    chunks = []
+    while True:
+        b = conn.recv(65536)
+        if not b:
+            return b"".join(chunks)
+        chunks.append(b)
+
+
+def serve(name, record):
+    """Daemon: own one MCP server, answer one request per connection."""
+    home = os.path.join(BASE, name + ".home")
+    os.makedirs(home, exist_ok=True)
+    env = dict(os.environ, PYTHONPATH=ROOT, PYULARN_HOME=home)
+    cmd = [sys.executable, "-m", "pyularn.mcp_server"]
+    if record:
+        cmd += ["--record", os.path.abspath(record)]
+    proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE, stderr=open(os.path.join(BASE, name + ".log"), "a"),
+                            text=True, encoding="utf-8")
+    n = [0]
+
+    def rpc(method, params):
+        n[0] += 1
+        proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": n[0], "method": method, "params": params}) + "\n")
+        proc.stdin.flush()
+        while True:
+            line = proc.stdout.readline()
+            if not line:
+                raise RuntimeError("MCP server exited")
+            msg = json.loads(line)
+            if msg.get("id") == n[0]:
+                return msg
+
+    rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                       "clientInfo": {"name": "ugame", "version": "1"}})
+    path = _sock(name)
+    if os.path.exists(path):
+        os.unlink(path)
+    srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    srv.bind(path)
+    srv.listen(4)
+    while True:
+        conn, _ = srv.accept()
+        with conn:
+            req = json.loads(_recv_all_req(conn))
+            if req.get("tool") == "__stop__":
+                conn.sendall(json.dumps({"ok": True, "text": "stopped"}).encode())
+                break
+            try:
+                msg = rpc("tools/call", {"name": req["tool"], "arguments": req.get("args", {})})
+                if "error" in msg:
+                    out = {"ok": False, "text": msg["error"].get("message", str(msg["error"]))}
+                else:
+                    r = msg["result"]
+                    out = {"ok": not r.get("isError"), "text": "\n".join(c.get("text", "") for c in r["content"])}
+            except Exception as e:  # keep the daemon alive for the next call
+                out = {"ok": False, "text": "bridge error: %r" % e}
+            conn.sendall(json.dumps(out).encode())
+    srv.close()
+    os.unlink(path)
+    proc.stdin.close()
+    proc.wait(10)
+
+
+def _recv_all_req(conn):
+    # requests end with a newline; the client keeps the socket open for the reply
+    buf = b""
+    while not buf.endswith(b"\n"):
+        b = conn.recv(65536)
+        if not b:
+            break
+        buf += b
+    return buf
+
+
+def request(name, tool, args=None, timeout=900):
+    s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    s.settimeout(timeout)
+    s.connect(_sock(name))
+    s.sendall((json.dumps({"tool": tool, "args": args or {}}) + "\n").encode())
+    out = json.loads(_recv_all(s))
+    s.close()
+    return out
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    cmd, name = argv[0], argv[1]
+    os.makedirs(BASE, exist_ok=True)
+    if cmd == "start":
+        record = argv[argv.index("--record") + 1] if "--record" in argv else None
+        if os.path.exists(_sock(name)):
+            try:
+                request(name, "get_state", timeout=10)
+                print("already running")
+                return 0
+            except OSError:
+                os.unlink(_sock(name))
+        subprocess.Popen([sys.executable, os.path.abspath(__file__), "_serve", name, record or ""],
+                         start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(100):
+            if os.path.exists(_sock(name)):
+                print("started", name)
+                return 0
+            time.sleep(0.1)
+        print("daemon did not start; see", os.path.join(BASE, name + ".log"))
+        return 1
+    if cmd == "_serve":
+        serve(name, argv[2] if len(argv) > 2 else "")
+        return 0
+    if cmd == "stop":
+        print(request(name, "__stop__")["text"])
+        return 0
+    if cmd == "call":
+        args = json.loads(argv[3]) if len(argv) > 3 else {}
+        out = request(name, argv[2], args)
+        print(out["text"])
+        return 0 if out["ok"] else 1
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
