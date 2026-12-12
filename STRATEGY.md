@@ -89,6 +89,15 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **Never farm lemmings in a corridor or on a route** (one d3 game's swarm filled a maze DL1 and cost 12,000 of the 40,000-turn limit). Farm in an open room, stop at CL4-5, and missile the rest. Gate DL4 behind AC 8+ and 2+ healing (thieves steal one); bank gold before DL3 (leprechauns took 2.7k).
 - Go to town at 150+ gold for ring mail (400) and a healing potion (900) before anything else, even with an altar on DL1.
 
+**d4+ opening (two d4 games died on DL1 at CL1 and CL6, at AC 2):**
+- At d4 a monster blow does damage + rnd(damage) + level − AC and always lands, so **AC is everything early**: a hobgoblin does 4-7 and a jackal 2-3 to AC 2, almost nothing to AC 8-10. Melee is ~45% for 2 at STR 8. Never stand next to any non-lemming, kobolds included.
+- **Gold → armour first.** Pick up every gold pile, potion and scroll (`explore` ignores items: use `pick_up`). First town trip at 100+ gold: studded leather (100), then ring mail (400), chain (850), shield (1,500). Then lemming-farm.
+- **Farm lemmings from a wall gap** (a doorway with walls on both sides, so only lemmings reach you): CL1 → CL6 with no damage in ~3,000 turns. Lemming XP is ~1: stop at CL5-6. Before leaving, missile the lemmings along lines to open a way out, and leave only at full SP.
+- **Smart non-flying monsters never step on a known pit or trap door.** A pit in a 1-wide corridor is the safest place to rest and cast from (the DEX 14 fall chance with a light pack is ~3%).
+- Regeneration at CL1: 1 SP per ~112 turns, 1 HP per ~29. Cast only from 2+ squares away; keep 4+ SP before stepping into unknown ground. Hobgoblins act only every other turn: step away on their off turn.
+- Never `explore` with `ignore_monsters=true` at d4: it walked one game into three hobgoblins.
+- At HP ≤ a monster's biggest blow, read unknown scrolls and drink unknown potions before swinging.
+
 **Other early-game knowledge**
 - **Brass lamp:** step on it and rub (`r`). ~20% per rub a genie teaches any spell by code; ask for `per` (permanence). ~10% of rubs cost half your HP and the lamp vanishes 15% of the time, so rub at full HP. Two of five d0 games found one on DL1; the winner used its `per` to make hold permanent for the climb.
 - **Magic missile is the early weapon.** At INT 12 it fails about 1 cast in 3, so never count on it as a rescue.
