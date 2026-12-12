@@ -13,6 +13,7 @@ adjacent (it must be one whose blows do 0 at your AC). Stops (exit 2) on any HP 
 other non-lemming within 3 squares, a prompt; exit 0 at CL N or MAXTURNS.
 --fortress: keep farming while a non-lemming is near as long as every open neighbour holds a
 lemming (a map corner in town, 3 neighbours, is such a fortress). Map edges count as walls.
+--breedfill: also swing with 1-2 open neighbours while no non-lemming is within 3 (breeding refills them).
 Only uses get_state.
 """
 import json
@@ -37,6 +38,7 @@ def main(a):
     strike = a[a.index("--strike") + 1].split(",") if "--strike" in a else []
     cl = int(a[a.index("--cl") + 1]) if "--cl" in a else 99
     fortress = "--fortress" in a
+    breedfill = "--breedfill" in a
     s = state(g)
     t0 = s["turns"]
     while s["turns"] - t0 < n:
@@ -64,7 +66,9 @@ def main(a):
             k = KEYS[(m["x"] - x, m["y"] - y)]
         else:
             lem = [c for c in opn if c in mons and mons[c]["name"] == "lemming"]
-            if lem and len(lem) == len(opn):
+            # --breedfill: with only lemmings near, swing even with a gap: a bred lemming fills the gap
+            # (lemmings next to you never move, so a gap behind them can stay open for ever)
+            if lem and (len(lem) == len(opn) or (breedfill and len(opn) - len(lem) <= 2 and not bad)):
                 c = lem[0]
                 k = KEYS[(c[0] - x, c[1] - y)]
             else:
