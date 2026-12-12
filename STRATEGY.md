@@ -19,7 +19,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 | 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
 | 4 | 5 | 1 | 20261212-115913-s6002 (two DL1 altars, sunsword +12; Lucifer marked with polymorph, led away, teleport, cure taken unheld) |
-| 7 | 5 (batch 1, in progress) | 1 | 20261212-193659-s9001 (DL3 altar by the arrival stairs, sunsword +11 sold for 414k; the College for STR/INT/DEX; heroism during V1 lance sweeps CL7 → 16, HP 37 → 123; `wtw` book on V1; Z under `wtw` V2 → V5 in 2 presses; `tel` marks Lucifer; hold + spell extension) |
+| 7 | 5 (batch 1, in progress) | 2 | 20261212-193706-s9003 (best score yet, 2,928,585 at T8,744: DL2 altar ~655k; `per` from a genie lamp made stealth and heroism permanent; Slayer killed 5 sleeping princes after bump misses, CL14 → 20; lightning blasts doors and V1/V2 walls; Method E), 20261212-193659-s9001 (DL3 altar by the arrival stairs, sunsword +11 sold for 414k; the College for STR/INT/DEX; heroism during V1 lance sweeps CL7 → 16, HP 37 → 123; `wtw` book on V1; Z under `wtw` V2 → V5 in 2 presses; `tel` marks Lucifer; hold + spell extension) |
 | 6 | 10 | 1 | 20261212-183259-s8012 (DL1 altar 887k, lance, AC 45; `vpr` tunnels through V1/V2 rock; Z-hops to a V5 landing 12 steps from the cure; web-marked Lucifer, 3 holds + spell extension) |
 | 5 | 25 | 1 | 20261212-165815-s7042 (DL2 altar, Vorpal +9 sold for 335k, lance; ~25 V1 sleepers lanced under stealth; pulverization detour round a V2 prince; pits V3-V5 with mapping; V5 sleepers cleared, Method D + spell extension) |
 
@@ -166,6 +166,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - At d7 CL16, 1 SP comes back every 56 turns, so reach V5 with 8+ SP or an enlightenment for each level of the climb.
   - Volcano doors and dragons are both 'D' in the map: check the monster list.
   - `tools/d7g1_wallroute.py` plans wall-preferring routes for `wallwalk.py`.
+- **Permanent stealth + Slayer (d7 win, score 2.9M):** a bump hits a prince only about 4/71 at d7. A miss leaves him asleep, and Slayer does 10,000 to demons, so after "You missed the demon prince", `ustep.py slay` with Slayer killed each one in 2-18 swings, for ~500k XP each (CL14 → 20). Keep Slayer wielded in the volcano, and use the lance only to strike visible monsters (`tools/d7g3_vsweep.py`, LANCE=/SLAYER= env). `per` fails below CL12.
+- **Stairs, pits and trap doors keep your x,y between levels:** plan the climb from what you found on the way down. Lightning (rnd(25)+20+2·CL) always blasts a door (40 needed) and crumbles V1/V2 walls (57+); `mle` blasts a door only ~27% of the time at CL14. V5 map 18: the cure (51,6) and up stairs (40,3) share a pocket behind door 38,2. Waiting at 47,5 makes Lucifer step west into the wall.
+- `rest` under permanent stealth refuses at full HP; press `.` to wait for SP. The store's instant healing appears not to run out.
 - **The town lemming plague at d5 comes from your own flights.** Never climb to town with a lemming adjacent. Sell gems at the bank at once (before T500), while town is clear: lemmings next to you shut the bank and the trading post. In one d5 game 70 lemmings held town by T600.
 - **Lemming fortress (seed 7022, CL1 → CL7 with no damage):** stand where all 8 neighbours are lemmings or wall. Nothing else can reach you, and a swing cannot breed without a free square. `tools/lemfarm.py --fortress --breedfill` farms it. It cost about 900 turns per level at CL5-7.
 - Hobgoblins hit for 4-7 at AC 3 at d5. At CL6+ a missile pierces a lemming and kills what stands behind it.
