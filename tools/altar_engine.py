@@ -109,7 +109,7 @@ if __name__ == '__main__':
     a, adj, pile = tuple(map(int, sys.argv[4:6])), tuple(map(int, sys.argv[6:8])), tuple(map(int, sys.argv[8:10]))
     weapon = sys.argv[10] if len(sys.argv) > 10 else 'b'
     for r in range(rounds):
-        if [m for m in st()['monsters'] if m['distance'] <= 3] and not clear(item, weapon, adj):
+        if [m for m in st()['monsters'] if m['distance'] <= 3 and m['name'] != 'lemming'] and not clear(item, weapon, adj):  # never swing at lemmings: misses breed them
             print('could not clear monsters'); break
         res = pray(10, a, adj)
         s = st()

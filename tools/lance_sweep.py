@@ -39,7 +39,7 @@ def danger(s):
         return 'demon sign: ' + m
     if any(not a.get('seen', True) and a.get('turns_ago', 9) <= 1 for a in s.get('attacked_by', [])):
         return 'unseen attacker'
-    if s['stats']['hp'] < s['stats']['hp_max'] * 0.7:
+    if s['stats']['hp'] < s['stats']['hp_max'] * float(os.environ.get('SWEEP_MIN_HP', '0.7')):  # env SWEEP_MIN_HP=0.4 to sweep sleepers at lower HP
         return 'hp low'
     return None
 
