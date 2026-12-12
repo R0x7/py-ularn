@@ -139,10 +139,10 @@ def main(argv):
                             s = st(G)
                             if s["input"]["kind"] != "command":
                                 ugame.request(G, "send_keys", {"keys": "<esc>"}); s = st(G)
-                            if "blasted apart" in s["messages"][-1]:
+                            if "blasted apart" in (s["messages"] or [""])[-1]:
                                 break
-                        print("blast door at", step[1], "->", s["messages"][-1])
-                        if "blasted apart" not in s["messages"][-1]:
+                        print("blast door at", step[1], "->", (s["messages"] or [""])[-1])
+                        if "blasted apart" not in (s["messages"] or [""])[-1]:
                             print("STOP: door not blasted"); return 2
                         continue
             if (not step or blast) and kill and not (step and s["map"][step[1][1]][step[1][0]] != "D"):
@@ -156,7 +156,7 @@ def main(argv):
                     s = st(G)
                     if s["input"]["kind"] != "command":
                         ugame.request(G, "send_keys", {"keys": "i"}); s = st(G)
-                    print("struck", m["name"], "at", step[1], "->", s["messages"][-1])
+                    print("struck", m["name"], "at", step[1], "->", (s["messages"] or [""])[-1])
                     if s["stats"]["hp"] < hp:
                         print("STOP: HP loss while striking"); return 2
                     continue
@@ -168,7 +168,7 @@ def main(argv):
                     ugame.request(G, "send_keys", {"keys": "i"})
                 ugame.request(G, "send_keys", {"keys": "^"})
                 s = st(G)
-                res = s["messages"][-1]
+                res = (s["messages"] or [""])[-1]
                 if s["input"]["kind"] != "command":  # the item prompt comes back after every action
                     res = " ".join(s["messages"][-3:])
                     ugame.request(G, "send_keys", {"keys": "i"}); s = st(G)
@@ -190,7 +190,7 @@ def main(argv):
             msgs = " ".join(s["messages"][-4:])
             if s["dungeon_level"] != lvl:
                 print("STOP: level changed to", s["dungeon_level"], msgs); return 2
-            new = s["messages"][-1]
+            new = (s["messages"] or [""])[-1]
             q = (s["position"]["x"], s["position"]["y"])
             if q == p and any(w in new for w in ("You hit", "You missed", "demon", "tickles", "died")):
                 if not nohold and any(w in new for w in ("You hit", "tickles", "died")):

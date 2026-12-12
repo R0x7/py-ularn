@@ -19,7 +19,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 5 | 5 | 7041-7045 | 1 (7042) |
 | 6 | 1 | 8001-8005 | 0 |
 | 6 | 2 | 8011-8015 | 1 (8012) |
-| 7 | 1 | 9001-9005 | 2 (9001, 9003), in progress |
+| 7 | 1 | 9001-9005 | 2 (9001, 9003) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -236,3 +236,23 @@ What changed:
   - `vpr` tunnelling;
   - Lucifer can move 2 squares, so budget 3 holds plus spell extension;
   - Z-hopping to a V5 landing.
+
+## Difficulty 7, batch 1 (seeds 9001-9005): 2 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 9003 | **won** | 8,744 | home | 20 | Score 2,928,585, the best of the ladder. DL2 altar ~655k. A genie lamp gave `per`, which made stealth, heroism and seven more effects permanent. Slayer killed 5 sleeping princes found by bump misses (CL14 → 20). Lightning blasted doors and walls. Method E. |
+| 9001 | **won** | 15,863 | home | 16 | DL3 altar beside the arrival stairs (sunsword +11 sold for 414k). College courses; heroism during V1 lance sweeps (HP 37 → 123). A `wtw` book on V1, so Z under `wtw` V2 → V5. `tel` marks Lucifer; hold + spell extension. |
+| 9004 | died | 21,571 | V4 | 17 | Held the cure. AC 52 but 106 max HP; both store holds went on Lucifer. On V4 it bumped an unseen prince with no hold left: 152 in one blow. |
+| 9005 | died | 16,065 | V5 | 16 | Held the cure. `per` at CL12, Method E. On the climb it lanced monsters inside the moved Lucifer's window; each hit gave him a free move despite hold. |
+| 9002 | died | 6,786 | DL6 | 7 | About 1.5M from the DL1 altar. It polymorphed an adjacent gelatinous cube into an invisible type IV demon lord: 125 through AC 45. |
+
+What changed for d8:
+- `ugame.py` refuses `cply` without `ply_ok`.
+- `holdwalk.py` docstring corrected: a hit gives awake monsters a free move even under hold.
+- `d7g5_trapwalk.py`: `^` trap checks; its crash on an empty message list is fixed.
+- STRATEGY.md:
+  - the d7 prince formula and the max-HP target (~230);
+  - store stock runs out, so buy the volcano kit early;
+  - enchant armour destroys +9 armour 90% of the time;
+  - the College; heroism during level-ups; permanent stealth plus Slayer.
