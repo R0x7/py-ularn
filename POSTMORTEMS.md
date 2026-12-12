@@ -22,6 +22,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 7 | 1 | 9001-9005 | 2 (9001, 9003) |
 | 8 | 1 | 10001-10005 | 0 (10005 died holding the cure on V4) |
 | 8 | 2 | 10006-10010 | 0 |
+| 8 | 3 | 10011-10015 | 1 (10011), in progress |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 

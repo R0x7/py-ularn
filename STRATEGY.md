@@ -19,9 +19,10 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 | 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
 | 4 | 5 | 1 | 20261212-115913-s6002 (two DL1 altars, sunsword +12; Lucifer marked with polymorph, led away, teleport, cure taken unheld) |
-| 7 | 5 | 2 | 20261212-193706-s9003 (best score yet, 2,928,585 at T8,744: DL2 altar ~655k; `per` from a genie lamp made stealth and heroism permanent; Slayer killed 5 sleeping princes after bump misses, CL14 → 20; lightning blasts doors and V1/V2 walls; Method E), 20261212-193659-s9001 (DL3 altar by the arrival stairs, sunsword +11 sold for 414k; the College for STR/INT/DEX; heroism during V1 lance sweeps CL7 → 16, HP 37 → 123; `wtw` book on V1; Z under `wtw` V2 → V5 in 2 presses; `tel` marks Lucifer; hold + spell extension) |
-| 6 | 10 | 1 | 20261212-183259-s8012 (DL1 altar 887k, lance, AC 45; `vpr` tunnels through V1/V2 rock; Z-hops to a V5 landing 12 steps from the cure; web-marked Lucifer, 3 holds + spell extension) |
 | 5 | 25 | 1 | 20261212-165815-s7042 (DL2 altar, Vorpal +9 sold for 335k, lance; ~25 V1 sleepers lanced under stealth; pulverization detour round a V2 prince; pits V3-V5 with mapping; V5 sleepers cleared, Method D + spell extension) |
+| 6 | 10 | 1 | 20261212-183259-s8012 (DL1 altar 887k, lance, AC 45; `vpr` tunnels through V1/V2 rock; Z-hops to a V5 landing 12 steps from the cure; web-marked Lucifer, 3 holds + spell extension) |
+| 7 | 5 | 2 | 20261212-193706-s9003 (best score yet, 2,928,585 at T8,744: DL2 altar ~655k; `per` from a genie lamp made stealth and heroism permanent; Slayer killed 5 sleeping princes after bump misses, CL14 → 20; lightning blasts doors and V1/V2 walls; Method E), 20261212-193659-s9001 (DL3 altar by the arrival stairs, sunsword +11 sold for 414k; the College for STR/INT/DEX; heroism during V1 lance sweeps CL7 → 16, HP 37 → 123; `wtw` book on V1; Z under `wtw` V2 → V5 in 2 presses; `tel` marks Lucifer; hold + spell extension) |
+| 8 | 15 | 1 | 20261212-225920-s10011 (score 2,376,706 at T14,682: DL1+DL3 altars, Bessman's hammer +12 sold at the 616k cap, lance, AC 45, College; Slayer killed 4 bump-missed sleeping princes on V2/V3, CL19; `per` book on V3 made stealth permanent; dropped the wand of wonder to fall through V3/V4 pits; monster detection + Method E at V5 map 18 (cure 51,6 next to up stairs 51,5); `bal` blasts doors trap-free) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -190,6 +191,12 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - `cld` blasts closed doors open (88% at CL16) for 1 SP without rolling the door trap; failed hand opens can roll aggravate.
   - V5 map 0's cure room is reached only via door 63,6, then 63,3, then the row 1-2 strip, which joins the rest only at door 3,3.
   - `mle` passes through xvarts but still marks them as the last monster hit.
+- **Going down below V2:** only V1 and V2 have down stairs (dungeon.py:577), so V3→V4→V5 needs pits, trap doors or teleports.
+  - A wand of wonder in the pack makes you float over pits (dungeon_obj.py:547); drop it first.
+  - Pits on V5 and DL15 are bottomless (instant death): never stand on one there.
+  - `bal` does rnd(25+CL)+25+CL, which is always ≥ 40 by CL15, so it blasts any closed door without a trap roll.
+  - Walk with Slayer and strike only with the lance; Slayer swings woke an xvart (~35 a blow through AC 45).
+  - Check `input.kind` before each key: silently closed prompts swallow keys.
 - **Volcano pits and rests (10001, died V4 at CL16):**
   - A pit fall does up to 3×level+3: V3 → V4 did 52 of 85. Cast `hld` before stepping on and again on landing.
   - Pressing `.` on a pit re-rolls the fall each turn.
