@@ -75,6 +75,7 @@ def serve(name, record):
     srv.listen(4)
     lock = None   # why walking skills are refused, after a sign of an unseen monster
     last_text = ""  # the previous action's reply, so messages still on screen are not new signs
+    rest_stop = None  # why the last `rest` stopped early: the next rest is refused once
     while True:
         conn, _ = srv.accept()
         with conn:
@@ -89,6 +90,14 @@ def serve(name, record):
                 lock = None
                 _reply(conn, json.dumps({"ok": True, "text": "unlocked"}).encode())
                 continue
+            if req.get("tool") == "rest" and rest_stop and not (req.get("args") or {}).pop("again_ok", None):
+                why, rest_stop = rest_stop, None
+                _reply(conn, json.dumps({"ok": False, "text": (
+                    "REFUSED by the bridge: your last rest stopped with %s. Look at the monsters and act "
+                    "(flee, missile, quaff) before resting again; a d5 game died resting through "
+                    "monster_adjacent and hurt. Pass \"again_ok\": true if you have checked." % why)}).encode())
+                continue
+            (req.get("args") or {}).pop("again_ok", None)
             if lock and req.get("tool") in LOCKED_TOOLS:
                 _reply(conn, json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
                 continue
@@ -125,6 +134,11 @@ def serve(name, record):
                     out = {"ok": not r.get("isError"), "text": "\n".join(c.get("text", "") for c in r["content"])}
             except Exception as e:  # keep the daemon alive for the next call
                 out = {"ok": False, "text": "bridge error: %r" % e}
+            if req.get("tool") == "rest":
+                rest_stop = next((w for w in ("monster_adjacent", "monster_appeared", "hurt", "attacked")
+                                  if '"%s"' % w in out["text"]), None)
+            elif req.get("tool") not in ("get_state", "get_screen", "key_reference"):
+                rest_stop = None
             if req.get("tool") not in ("get_state", "get_screen", "key_reference"):
                 sign = demon_sign(out["text"], last_text)
                 last_text = out["text"]
