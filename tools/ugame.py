@@ -106,7 +106,7 @@ def serve(name, record):
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
                                               rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
-                    why = hold_guard(st, req["tool"])
+                    why = hold_guard(st, req["tool"], req.get("args") or {})
                 except Exception:
                     why = None
                 if why:
@@ -148,7 +148,7 @@ DEMON_SIGNS = [('"result": "blocked"', "a walk was blocked by something unseen")
                ("tickle", "a demon shrugged off your hit")]
 
 
-def hold_guard(state, tool):
+def hold_guard(state, tool, args=None):
     """Refuse the automatic skills where one hit loses the game: they can swing
     at a held (or unseen) monster, and any hit ends Hold Monst at once.
     Two cure-carrying games died this way."""
@@ -159,6 +159,11 @@ def hold_guard(state, tool):
     if cure and level.upper().startswith("V"):
         return ("you carry the cure in the volcano: walk only with single keys or "
                 "`tools/ustep.py goto/walk`, never %s." % tool)
+    stealth = any("stealth" in k.lower() and v for k, v in effects.items())
+    if level.upper().startswith("V") and (args or {}).get("ignore_monsters") and not stealth:
+        return ("ignore_monsters walks on past anything in the volcano and stealth is not running: "
+                "a d4 game walked into an invisible prince and took 176 before it stopped. "
+                "Read stealth first, or walk 1-3 steps at a time with tools/ustep.py.")
     if held and tool in ("fight", "explore"):
         return ("Hold Monst is running and %s may hit a held monster, which ends the hold at once. "
                 "Walk with `tools/ustep.py`, which stops before any monster." % tool)
