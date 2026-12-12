@@ -103,7 +103,7 @@ def serve(name, record):
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
                                               rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
-                    why = bottom_guard(st, ".")
+                    why = bottom_guard(st, ".") or volcano_rest_guard(st)
                 except Exception:
                     why = None
                 if why:
@@ -257,6 +257,19 @@ def hp_guard(state, seen_hp):
         return None
     return ("HP fell from %d to %d since you last looked. Call get_state, decide (flee, heal, "
             "missile), then act; this refusal clears once you have called get_state." % (seen_hp, hp))
+
+
+def volcano_rest_guard(state):
+    """Refuse `rest` in the volcano with neither hold nor stealth running: d8 seed 10001
+    rested on arrival at V4 (dark, no enlightenment) and an unseen prince killed it in 1 turn."""
+    if not str(state.get("dungeon_level", "")).upper().startswith("V"):
+        return None
+    eff = state.get("effect_turns") or {}
+    if any(("hold" in k.lower() or "stealth" in k.lower()) and v for k, v in eff.items()):
+        return None
+    return ("rest in the volcano with no hold or stealth running: an unseen prince gets free blows "
+            "(d8 seed 10001 died so on V4 in 1 turn). Cast hld or read stealth first, or leave; "
+            "pass \"bottom_ok\": true to override.")
 
 
 def bottom_guard(state, keys):
