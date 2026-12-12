@@ -102,7 +102,7 @@ def serve(name, record):
             if lock and req.get("tool") in LOCKED_TOOLS:
                 _reply(conn, json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
                 continue
-            if req.get("tool") in ("send_keys", "fight", "move"):
+            if req.get("tool") in ("send_keys", "fight", "move", "explore", "travel_to", "pick_up", "take_stairs"):
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
                                               rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
