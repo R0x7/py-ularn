@@ -131,10 +131,18 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **Hell hound breath ignores fire resistance** (only the message changes: monster.py:466-473). Every attack is rnd(15)+8−AC, and a d6 hound has about 40 HP. Do not melee one below AC 23 or without healing: missile it from range or leave. A d6 game at CL6 / AC 15 died to one on DL4.
 - **At d6, do not run explore loops on dark DL2-3:** two trap doors in a row dropped a CL6 character from DL2 to DL4. Go down by stairs when you mean to, carrying 2+ healing. Check the inventory after every multi-step script: one game's bought healing potion was gone and it never noticed.
 - The DL1 altar engine works on almost no gold at d6: 18 prayers of 50 took a found belt of striking +1 → +7 (WC 30) and chain mail to +2, plus 7,000 turns of Protect 3 (AC 15 at CL6 by T4,700).
+- **d6 DL1 armour thresholds** (blow = d + rnd(d) + level − AC):
+  - jackals, kobolds and gnomes do 4-5, so 0 at AC 5 (ring mail);
+  - hobgoblins do 7-11, so 0-2 at AC 9;
+  - orcs and quasits do 10-17;
+  - quasits have 28 HP: leave when one appears below CL7.
+- Never take armour off next to a rust monster; leave instead.
+- The stair prompt comes back after every action on the stair square and swallows cast keys (send `s` first).
+- No altar on DL1-3 means no engine: two treasure-finding potions (800 each) confirm it cheaply.
 - **The town lemming plague at d5 comes from your own flights.** Never climb to town with a lemming adjacent. Sell gems at the bank at once (before T500), while town is clear: lemmings next to you shut the bank and the trading post. In one d5 game 70 lemmings held town by T600.
 - **Lemming fortress (seed 7022, CL1 → CL7 with no damage):** stand where all 8 neighbours are lemmings or wall. Nothing else can reach you, and a swing cannot breed without a free square. `tools/lemfarm.py --fortress --breedfill` farms it. It cost about 900 turns per level at CL5-7.
 - Hobgoblins hit for 4-7 at AC 3 at d5. At CL6+ a missile pierces a lemming and kills what stands behind it.
-- `mle` cast from 5 squares did nothing in one game. Cast from 1-3 squares.
+- **Directed missile spells lose 3 + k/2 damage per square travelled** (spell.py:1392): 5 a square at d5, 6 at d6. At CL1-3 cast `mle` only at an adjacent target. Kill lemmings only with missiles or from a no-breed corner.
 - **Every wait or rest loop must check HP after each call and stop on any drop.** A shell loop that sent `.....` while standing on an unknown arrow trap took a d5 Rogue from 12 HP to dead (seed 7024). Step back only onto squares you have already stood on, since random DL1 levels have hidden traps. Retreat with `tools/retreat.py GAME X Y`: it re-plans each step and never ends next to a non-lemming.
 - An adjacent lemming does not move off a 1-wide corridor. Wait for SP on a known safe square, not beside it. Plan for 3 fizzles in a row at INT 12. Chain mail (AC 6) from two found gems makes DL1 gnome and jackal blows do 0 at d5.
 - **A DL1 teleport trap is no escape at low CL:** it sends you to level rnd(5)−2 (40% town, 20% each DL1/DL2/DL3; dungeon_obj.py:512). A d5 game landed on DL3 at CL1 and died there.

@@ -76,6 +76,7 @@ def serve(name, record):
     lock = None   # why walking skills are refused, after a sign of an unseen monster
     last_text = ""  # the previous action's reply, so messages still on screen are not new signs
     rest_stop = None  # why the last `rest` stopped early: the next rest is refused once
+    seen_hp = None    # HP when the client last looked (get_state) or last passed the HP check
     while True:
         conn, _ = srv.accept()
         with conn:
@@ -101,12 +102,16 @@ def serve(name, record):
             if lock and req.get("tool") in LOCKED_TOOLS:
                 _reply(conn, json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
                 continue
-            if req.get("tool") == "send_keys":
+            if req.get("tool") in ("send_keys", "fight", "move"):
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
                                               rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
-                    why = altar_guard(st, (req.get("args") or {}).get("keys", "")) or \
-                        move_guard(st, req.get("args") or {})
+                    why = hp_guard(st, seen_hp)
+                    if not why and req.get("tool") == "send_keys":
+                        why = altar_guard(st, (req.get("args") or {}).get("keys", "")) or \
+                            move_guard(st, req.get("args") or {})
+                    if not why:
+                        seen_hp = (st.get("stats") or {}).get("hp")
                 except Exception:
                     why = None
                 (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flags
@@ -134,6 +139,11 @@ def serve(name, record):
                     out = {"ok": not r.get("isError"), "text": "\n".join(c.get("text", "") for c in r["content"])}
             except Exception as e:  # keep the daemon alive for the next call
                 out = {"ok": False, "text": "bridge error: %r" % e}
+            if req.get("tool") == "get_state" and out.get("ok"):
+                try:
+                    seen_hp = (json.loads(out["text"][out["text"].index("{"):]).get("stats") or {}).get("hp")
+                except (ValueError, AttributeError):
+                    pass
             if req.get("tool") == "rest":
                 rest_stop = next((w for w in ("monster_adjacent", "monster_appeared", "hurt", "attacked")
                                   if '"%s"' % w in out["text"]), None)
@@ -223,6 +233,18 @@ def altar_guard(state, keys):
     return ("an altar prompt (pray/desecrate/ignore) is pending and your keys would answer it "
             "with %r. Answer it with 'p' then 'm' and a gift of at least max(50, gold/10), "
             "then step off the altar." % first)
+
+
+def hp_guard(state, seen_hp):
+    """Refuse an action when HP fell since the client last looked (get_state) or since the
+    previous action: a script that keeps sending keys while being hit never sees it. Four d5/d6
+    games died in fixed swing, wait or walk loops that never checked HP. Any get_state call
+    clears it."""
+    hp = (state.get("stats") or {}).get("hp")
+    if seen_hp is None or hp is None or hp >= seen_hp:
+        return None
+    return ("HP fell from %d to %d since you last looked. Call get_state, decide (flee, heal, "
+            "missile), then act; this refusal clears once you have called get_state." % (seen_hp, hp))
 
 
 def move_guard(state, args):

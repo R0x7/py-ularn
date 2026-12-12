@@ -17,6 +17,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 5 | 3 | 7021-7025 | 0 |
 | 5 | 4 | 7031-7035 | 0 |
 | 5 | 5 | 7041-7045 | 1 (7042) |
+| 6 | 1 | 8001-8005 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -192,3 +193,23 @@ What changed:
   - a miss never wakes a sleeper;
   - pulverization detours; healing potions at full HP;
   - the winning line.
+
+## Difficulty 6, batch 1 (seeds 8001-8005): no win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 8001 | died | 9,315 | DL3 | 5 | No altar on DL1-3 (two treasure-finding potions confirmed it), so no engine. A rust monster cornered it; it took its armour off (AC 2) and swung in a fixed 40-key loop that never checked HP. |
+| 8002 | died | 6,177 | DL4 | 6 | DL1 altar engine on 50-gold prayers (AC 15). An explore loop on dark DL2-3 fell through two trap doors to DL4. A hell hound's breath killed it; fire resistance does not stop it. |
+| 8005 | died | 2,982 | DL2 | 3 | A prayer script gave gold÷11 + 2: it passed the insult check and failed the summons check. A centaur. |
+| 8003 | died | 2,430 | DL1 | 2 | `dexplore --near 0` walked it into a pocket beside a hobgoblin; an unknown potion blinded it. |
+| 8004 | died | 774 | DL2 | 1 | Starting stealth looted DL1-2 to AC 8 by T500. After stealth ended, an `ignore_monsters` loop met an orc (3-10 a blow). |
+
+What changed for the next batch:
+- `ugame.py`:
+  - **refuses any send_keys/fight/move after HP fell, until the client calls get_state** (four d5/d6 deaths came from loops that never looked);
+  - refuses `ignore_monsters` in the dungeon without stealth below 40 max HP.
+- `dexplore.py`: `--near` is at least 2, and `--ignore NAME` skips a harmless follower.
+- STRATEGY.md:
+  - **The altar gift rule now covers both checks:** gift = max(50, gold before paying ÷ 10).
+  - Missiles lose 3 + k/2 a square (cast adjacent at low CL); hell hound breath ignores fire resistance.
+  - The starting-stealth opening; slow-monster alternation (`d6g5_slowalt.py`); the d6 armour thresholds.
