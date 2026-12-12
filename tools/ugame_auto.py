@@ -64,7 +64,9 @@ def auto(n=10):
         d=state(); s=d['stats']
         if not skipfight and d['monsters'] and min(m['distance'] for m in d['monsters'])<=6:
             near=[m for m in d['monsters'] if m['distance']<=6]
-            if all(m['name'] in WEAK for m in near) and s['hp']>=0.5*s['hp_max']:
+            # at d3+ a jackal or kobold does 2-5 a blow to a CL3 Rogue: only lemmings are safe there
+            weak = WEAK if d.get('difficulty', 0) < 3 else {'lemming'}
+            if all(m['name'] in weak for m in near) and s['hp']>=0.7*s['hp_max']:
                 r=skill('fight',{'min_hp':0.4}); print('fight',r.get('result'),r.get('experience_gained'))
                 if r.get('result')=='unreachable': skipfight=True; continue  # e.g. behind a wall: explore on
                 if r.get('result')!='clear': break
