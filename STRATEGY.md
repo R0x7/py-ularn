@@ -19,6 +19,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 | 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
 | 4 | 5 | 1 | 20261212-115913-s6002 (two DL1 altars, sunsword +12; Lucifer marked with polymorph, led away, teleport, cure taken unheld) |
+| 7 | 5 (batch 1, in progress) | 1 | 20261212-193659-s9001 (DL3 altar by the arrival stairs, sunsword +11 sold for 414k; the College for STR/INT/DEX; heroism during V1 lance sweeps CL7 → 16, HP 37 → 123; `wtw` book on V1; Z under `wtw` V2 → V5 in 2 presses; `tel` marks Lucifer; hold + spell extension) |
 | 6 | 10 | 1 | 20261212-183259-s8012 (DL1 altar 887k, lance, AC 45; `vpr` tunnels through V1/V2 rock; Z-hops to a V5 landing 12 steps from the cure; web-marked Lucifer, 3 holds + spell extension) |
 | 5 | 25 | 1 | 20261212-165815-s7042 (DL2 altar, Vorpal +9 sold for 335k, lance; ~25 V1 sleepers lanced under stealth; pulverization detour round a V2 prince; pits V3-V5 with mapping; V5 sleepers cleared, Method D + spell extension) |
 
@@ -155,6 +156,16 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **Never cast polymorph (`ply`) at an adjacent monster.** It becomes a uniformly random monster, about 1 in 8 a demon lord or prince, awake and next to you. A d7 game at CL7 / AC 45 died so: a gelatinous cube became a type IV demon lord, 125 in one blow. Walk away from cubes (0 damage at AC 45). The bridge refuses `cply` unless `ply_ok` is passed (for marking Lucifer only).
 - **d7 HP:** each level gives rnd(3) + rnd((CON−7)>>1). Level up while heroism runs (CON +11) for about 3× the HP: save heroism and raise level for the V1 lancing. The college's Fighter's Training I and II give +3 CON. Max HP is the d7 bottleneck.
 - At d7 the DL1 altar engine made about 1.5M by T3,700 from a found chest. Put the gold pile on the altar's other neighbour, so each refill is 2 steps. Pump the cleverness ring first: lemmings in the altar pocket must be missiled out. Keep unknown scrolls for identify; they were hold and stealth.
+- **Enchant armour on armour at +9 or more destroys it 90% of the time** (player.py:1165). Take armour off before reading enchant armour or an unknown scroll. A d7 game lost stainless plate +9 this way (AC 34 → 13).
+- **d7 win line (seed 9001):**
+  - The College's 5 courses (1,250 gold, 65 mobuls) gave STR +4, INT +7 and DEX +3, and the time was free.
+  - Two heroism potions during V1 lance sweeps under stealth took CL7 → 16 and HP 37 → 123.
+  - Z under `wtw` went V2 → V5 in 2 presses with no rock risk (`tools/d7g1_zdown.py`).
+  - `tel` cast at Lucifer marks him ("resists") without breaking hold, and probes the cure square.
+  - Hold keeps running through Z.
+  - At d7 CL16, 1 SP comes back every 56 turns, so reach V5 with 8+ SP or an enlightenment for each level of the climb.
+  - Volcano doors and dragons are both 'D' in the map: check the monster list.
+  - `tools/d7g1_wallroute.py` plans wall-preferring routes for `wallwalk.py`.
 - **The town lemming plague at d5 comes from your own flights.** Never climb to town with a lemming adjacent. Sell gems at the bank at once (before T500), while town is clear: lemmings next to you shut the bank and the trading post. In one d5 game 70 lemmings held town by T600.
 - **Lemming fortress (seed 7022, CL1 → CL7 with no damage):** stand where all 8 neighbours are lemmings or wall. Nothing else can reach you, and a swing cannot breed without a free square. `tools/lemfarm.py --fortress --breedfill` farms it. It cost about 900 turns per level at CL5-7.
 - Hobgoblins hit for 4-7 at AC 3 at d5. At CL6+ a missile pierces a lemming and kills what stands behind it.

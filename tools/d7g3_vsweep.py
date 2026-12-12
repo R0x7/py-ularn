@@ -136,6 +136,9 @@ def main():
             return 'no path to %s' % (best[1],)
         print('to', best[2], best[1], keys)
         r = ustep.walk(G, keys)
+        s2 = st()
+        if item_prompt(s2) and s2['stats']['hp'] >= s['stats']['hp']:
+            call('i'); continue  # an item on the walked square: leave it
         if r != 'done' and 'monster is on the next square' not in r:
             return 'STOP walk ' + r
     return 'done'

@@ -33,7 +33,7 @@ import ugame  # noqa: E402
 KEYS = {(0, 1): "j", (1, 0): "l", (0, -1): "k", (-1, 0): "h",
         (1, -1): "u", (-1, -1): "y", (1, 1): "n", (-1, 1): "b"}
 DELTA = {k: d for d, k in KEYS.items()}
-AVOID_WORDS = ("altar", "trap", "pit", "door", "elevator", "teleport", "throne")
+AVOID_WORDS = ("altar", "trap", "pit", "door", "elevator", "teleport", "throne", "fountain", "statue")
 
 
 def state(game):
@@ -143,8 +143,11 @@ def main(argv):
         grid = None
         if "--canned" in argv:
             import umatch
-            grid = ["".join("#" if ch == "#" else "." for ch in row)
-                    for row in umatch.load_maps()[int(argv[argv.index("--canned") + 1])]]
+            s0 = state(game)
+            # canned doors stay doors (blocked) unless you have seen the cell open (blasted)
+            grid = ["".join("#" if ch == "#" else ("D" if ch == "D" and s0["map"][y][x] in " D" else ".")
+                            for x, ch in enumerate(row))
+                    for y, row in enumerate(umatch.load_maps()[int(argv[argv.index("--canned") + 1])])]
         p = path(state(game), (int(argv[2]), int(argv[3])), avoid, unknown, grid, "--through" in argv)
         if p is None:
             print("no known path")
