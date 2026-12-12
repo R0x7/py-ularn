@@ -1,61 +1,121 @@
-"""Altar money engine (STRATEGY section 4) for an altar with a straight floor
-row to a gold pile east of it on the same row (pile 4+ squares away).
+"""Altar money engine driver (follows the STRATEGY.md altar invariant).
 
-    python tools/altar_engine.py GAME AX AY PX BATCHES
+    python tools/altar_engine.py GAME ROUNDS ITEM AX AY ADJX ADJY PILEX PILEY [WEAPON]
 
-Start on the pile square (PX,AY) holding all spare gold, or on/next to the
-altar. Each batch is: walk to pile (picks it up), drop all but 450, step off,
-walk back to the altar (separate send_keys calls), check gold <= 509 and
-position, then up to 9 prayers of 50 gold (step east and back between them).
-Stops on a monster within 4, any HP drop, or a missing altar prompt, and
-prints every glow message. Edit the walk keys for other layouts."""
-import sys
-import json, os
+Stand next to the altar at ADJX,ADJY (one step from AX,AY) wielding ITEM, with a
+gold pile dropped at PILEX,PILEY (4+ squares away, not routed over the altar).
+Each round: up to 10 prayers of 50 gold (gold checked <= 509 and position checked
+before every prayer; step off/on between prayers), then a refill from the pile
+(walk there, drop all but 500, step off, walk back). It always ends OFF the altar,
+so no altar prompt is left pending (a pending prompt turns a later 'd' into
+'desecrate'). Monsters within 3 are fought with WEAPON (slot letter), then ITEM is
+re-wielded. Stops on any odd message, prompt or failed refill.
+To see the item's plus afterwards: wield something else, then ITEM again.
+"""
+import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ugame
-GAME=sys.argv[1]; AX,AY,PX=int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); PY=AY
-def call(tool,args=None): return ugame.request(GAME,tool,args or {})
+
+G = sys.argv[1]
+
+
+def call(tool, args=None):
+    r = ugame.request(G, tool, args or {})
+    return r.get('text', '') if isinstance(r, dict) else str(r)
+
+
 def st():
-    t=call('get_state')['text']; return json.loads(t[t.find('{'):])
-def refill():
-    s=st()
-    if (s['position']['x'],s['position']['y'])==(AX,AY):
-        call('send_keys',{'keys':'l'*(PX-AX)})
-    elif (s['position']['x'],s['position']['y'])==(AX+1,AY): call('send_keys',{'keys':'l'*(PX-AX-1)})
-    s=st()
-    if (s['position']['x'],s['position']['y'])!=(PX,PY): print('refill: not at pile',s['position']); return False
-    if s['input']['kind']!='command': call('send_keys',{'keys':'<esc>'})
-    g=st()['stats']['gold']
-    if g<50: print('no gold'); return False
-    if g>450: call('send_keys',{'keys':f'd.{g-450}<enter>'})
-    call('send_keys',{'keys':'h'})
-    s=st()
-    if s['stats']['gold']>509: print('gold too high',s['stats']['gold']); return False
-    call('send_keys',{'keys':'h'*(PX-AX-1)})
-    s=st()
-    ok=(s['position']['x'],s['position']['y'])==(AX,AY) and s['stats']['gold']<=509
-    if not ok: print('refill fail',s['position'],s['stats']['gold'])
-    return ok
-def pray(n=9):
-    s=st(); hp0=s['stats']['hp']; msgs=[]
-    for i in range(n):
-        s=st(); S=s['stats']
-        if S['gold']>509 or S['gold']<50: break
-        if s['monsters'] and min(m['distance'] for m in s['monsters'])<=4: print('MON',[(m['name'],m['distance']) for m in s['monsters']]); return False
-        if S['hp']<hp0: print('HP drop'); return False
-        if s['input']['kind']=='command': call('send_keys',{'keys':'lh'})
-        s=st()
-        if (s['position']['x'],s['position']['y'])!=(AX,AY) or s['input'].get('answers')!=['p','d','i','<esc>']:
-            print('not at altar prompt', s['position'], s['input']); return False
-        call('send_keys',{'keys':'p'}); call('send_keys',{'keys':'m50<enter>'})
-        m=st()['messages'][-1]
-        if 'glows' in m or 'eyes' in m.lower() or 'demon' in m.lower() or 'heard' not in m and 'Thank' not in m: msgs.append(m)
-    # step off altar so no prompt pending
-    call('send_keys',{'keys':'l'})
-    print(' ', msgs)
-    return True
-if __name__=='__main__':
-    for b in range(int(sys.argv[5])):
-        if not refill(): break
-        if not pray(): break
-    s=st(); print(s['position'], s['stats']['gold'], s['inventory'])
+    t = call('get_state')
+    return json.loads(t[t.find('{'):])
+
+
+def pos(s):
+    return s['position']['x'], s['position']['y']
+
+
+def pray(n, a, adj):
+    s = st()
+    off = {(-1, 0): 'h', (1, 0): 'l', (0, -1): 'k', (0, 1): 'j', (-1, -1): 'y', (1, -1): 'u', (-1, 1): 'b', (1, 1): 'n'}[(adj[0] - a[0], adj[1] - a[1])]
+    back = {'h': 'l', 'l': 'h', 'k': 'j', 'j': 'k', 'y': 'n', 'n': 'y', 'u': 'b', 'b': 'u'}[off]
+    if not 50 <= s['stats']['gold'] <= 509:
+        return 'gold'
+    if s['input'].get('kind') == 'command' and pos(s) != a:
+        call('send_keys', {'keys': back})
+    for _ in range(n):
+        s = st()
+        if pos(s) != a:
+            return 'not on altar'
+        g = s['stats']['gold']
+        if s['input'].get('kind') == 'command':
+            call('send_keys', {'keys': off})
+            if st()['input'].get('kind') != 'command':
+                return 'prompt after step off'
+            call('send_keys', {'keys': back})
+            s = st()
+        if 'p' not in s['input'].get('answers', []):
+            return 'no altar prompt'
+        if not 50 <= g <= 509:  # prompt is up: a free prayer clears it without insulting anyone
+            call('send_keys', {'keys': 'p'}); call('send_keys', {'keys': 'j'})
+            break
+        hp = s['stats']['hp']
+        call('send_keys', {'keys': 'p'})
+        if 'm' not in st()['input'].get('answers', []):
+            return 'unexpected prompt'
+        call('send_keys', {'keys': 'm'}); call('send_keys', {'keys': '50<enter>'})
+        s = st(); m = ' '.join(s['messages'][-3:])
+        if any(w in m for w in ('insult', 'Cheapskate', 'aggravat')):
+            return 'BAD: ' + m
+        if s['stats']['hp'] < hp or s['input'].get('kind') != 'command' or [x for x in s['monsters'] if x['distance'] <= 2]:
+            break
+    s = st()
+    if pos(s) == a and s['input'].get('kind') == 'command':
+        call('send_keys', {'keys': off})
+    return 'ok' if st()['input'].get('kind') == 'command' else 'WARNING prompt pending'
+
+
+def refill(pile, adj, keep=500):
+    call('travel_to', {'x': pile[0], 'y': pile[1]})
+    s = st()
+    if pos(s) != pile:
+        return 'did not reach pile'
+    g = s['stats']['gold']
+    if g > keep:
+        call('send_keys', {'keys': 'd.'}); call('send_keys', {'keys': f'{g - keep}<enter>'})
+    for k in 'lhjkyubn':
+        call('send_keys', {'keys': k})
+        if pos(st()) != pile:
+            break
+    call('travel_to', {'x': adj[0], 'y': adj[1]})
+    s = st()
+    return 'ok' if pos(s) == adj and 50 <= s['stats']['gold'] <= 509 else 'refill problem (pile empty?)'
+
+
+def clear(item, weapon, adj):
+    s = st()
+    if s['stats']['hp'] < s['stats']['hp_max'] * 0.6 or s['input'].get('kind') != 'command':
+        return False
+    call('send_keys', {'keys': 'w' + weapon})
+    call('fight', {'reach': 3, 'min_hp': 0.5, 'max_turns': 60})
+    call('travel_to', {'x': adj[0], 'y': adj[1]})
+    call('send_keys', {'keys': 'w' + item})
+    s = st()
+    return pos(s) == adj and s['input'].get('kind') == 'command'
+
+
+if __name__ == '__main__':
+    rounds, item = int(sys.argv[2]), sys.argv[3]
+    a, adj, pile = tuple(map(int, sys.argv[4:6])), tuple(map(int, sys.argv[6:8])), tuple(map(int, sys.argv[8:10]))
+    weapon = sys.argv[10] if len(sys.argv) > 10 else 'b'
+    for r in range(rounds):
+        if [m for m in st()['monsters'] if m['distance'] <= 3] and not clear(item, weapon, adj):
+            print('could not clear monsters'); break
+        res = pray(10, a, adj)
+        s = st()
+        print('round', r, res, 'gold', s['stats']['gold'], 'AC', s['stats']['ac'])
+        if res not in ('ok', 'gold'):
+            break
+        if s['stats']['gold'] >= 50:
+            continue
+        res = refill(pile, adj)
+        if res != 'ok':
+            print(res); break

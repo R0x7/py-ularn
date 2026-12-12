@@ -1,15 +1,13 @@
-"""Match the known map of the current level against the canned levels in
-pyularn/data/Umaps (21 maps; volcano V5 and DL15 always use one, other levels
-about half the time).
+"""Match the known map of the current level against the canned maps in
+pyularn/data/Umaps (allowed: reading the game's data file), and print the
+best match with the positions of its special cells ('!' cure on V5,
+'~' Eye of Larn on DL15, 'D' doors).
 
-    python tools/umatch.py GAME            # rank maps for game GAME's current level
-    python tools/umatch.py GAME --show N   # print canned map N with you (@) and its '!'/'~' squares
+    python tools/umatch.py GAME            # uses get_state of that game
+    python tools/umatch.py GAME --show     # also print the matched map
 
-Uses only what the player sees: the `map` from get_state ('#' wall, '.' floor,
-other symbols = something standing on floor, blank = unknown).  A known wall
-must be '#' in the canned map; a known non-wall must not be '#'.  Prints each
-map's index, mismatches and matched cells, best first; for the best map it
-lists the '!' (cure, V5) and '~' (Eye, DL15) squares.
+Only wall/non-wall cells the player has seen are compared ('#' vs other),
+so it uses nothing the player could not see.
 """
 import json
 import os
@@ -18,52 +16,59 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ugame  # noqa: E402
 
-UMAPS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pyularn", "data", "Umaps")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def load_maps():
-    lines = open(UMAPS).read().split("\n")
-    maps, i = [], 0
-    while i + 17 <= len(lines) and len(maps) < 21:
-        maps.append([row.ljust(67)[:67] for row in lines[i:i + 17]])
+    lines = open(os.path.join(ROOT, "pyularn", "data", "Umaps")).read().split("\n")
+    maps = []
+    i = 0
+    while i + 17 <= len(lines):
+        block = lines[i:i + 17]
+        if all(len(r) >= 67 for r in block):
+            maps.append([r[:67] for r in block])
         i += 18
     return maps
 
 
-def score(known, canned):
-    bad = good = 0
-    for y, row in enumerate(known):
-        for x, ch in enumerate(row[:67]):
-            if ch == " ":
+def score(known, cm):
+    agree = disagree = 0
+    for y in range(17):
+        for x in range(67):
+            k = known[y][x]
+            if k == " ":
                 continue
-            cw = canned[y][x] == "#"
-            if (ch == "#") != cw:
-                bad += 1
+            kw = k == "#"
+            cw = cm[y][x] == "#"
+            if kw == cw:
+                agree += 1
             else:
-                good += 1
-    return bad, good
+                disagree += 1
+    return agree, disagree
 
 
 def main(argv):
     game = argv[0]
-    st = json.loads(ugame.request(game, "get_state")["text"])
+    t = ugame.request(game, "get_state", {})["text"]
+    s = json.loads(t[t.index("{"):])
+    known = s["map"]
     maps = load_maps()
+    res = sorted(((score(known, m), i) for i, m in enumerate(maps)), key=lambda r: (r[0][1], -r[0][0]))
+    for (a, d), i in res[:3]:
+        print("map %d: agree %d disagree %d" % (i, a, d))
+    (a, d), best = res[0]
+    m = maps[best]
+    for ch, name in (("!", "cure"), ("~", "eye of larn")):
+        pts = [(x, y) for y in range(17) for x in range(67) if m[y][x] == ch]
+        if pts:
+            print(name, pts)
     if "--show" in argv:
-        n = int(argv[argv.index("--show") + 1])
-        p = st["position"]
-        for y, row in enumerate(maps[n]):
-            if y == p["y"]:
-                row = row[:p["x"]] + "@" + row[p["x"] + 1:]
-            print(f"{y:2d} {row}")
-        print("   " + "".join(str(i % 10) for i in range(67)))
-        return
-    res = sorted((score(st["map"], m) + (i,) for i, m in enumerate(maps)), key=lambda t: (t[0], -t[1]))
-    for bad, good, i in res[:6]:
-        print(f"map {i:2d}: mismatches {bad:4d}  matched {good:4d}")
-    best = maps[res[0][2]]
-    specials = [(ch, x, y) for y, row in enumerate(best) for x, ch in enumerate(row) if ch in "!~"]
-    print("best map", res[0][2], "specials:", specials)
+        for y, r in enumerate(m):
+            print("%2d %s" % (y, r))
+    return 0
 
+
+assert score(["#" * 67] * 17, ["#" * 67] * 17) == (67 * 17, 0)
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))

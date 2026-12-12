@@ -7,6 +7,7 @@ load the MCP server (a subagent, a script).
     python tools/ugame.py call G1 send_keys '{"keys":"i"}'
     python tools/ugame.py call G1 get_state
     python tools/ugame.py cast G1 mle k     # cast; the direction is sent only if asked for
+    python tools/ugame.py unlock G1         # lift the unseen-monster lock (see LOCKED_TOOLS)
     python tools/ugame.py stop G1
 
 Each game has its own daemon (one MCP server process, so one game) and its
@@ -72,6 +73,7 @@ def serve(name, record):
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     srv.bind(path)
     srv.listen(4)
+    lock = None   # why walking skills are refused, after a sign of an unseen monster
     while True:
         conn, _ = srv.accept()
         with conn:
@@ -79,6 +81,13 @@ def serve(name, record):
             if req.get("tool") == "__stop__":
                 conn.sendall(json.dumps({"ok": True, "text": "stopped"}).encode())
                 break
+            if req.get("tool") == "__unlock__":
+                lock = None
+                conn.sendall(json.dumps({"ok": True, "text": "unlocked"}).encode())
+                continue
+            if lock and req.get("tool") in LOCKED_TOOLS:
+                conn.sendall(json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
+                continue
             try:
                 msg = rpc("tools/call", {"name": req["tool"], "arguments": req.get("args", {})})
                 if "error" in msg:
@@ -88,11 +97,40 @@ def serve(name, record):
                     out = {"ok": not r.get("isError"), "text": "\n".join(c.get("text", "") for c in r["content"])}
             except Exception as e:  # keep the daemon alive for the next call
                 out = {"ok": False, "text": "bridge error: %r" % e}
+            if req.get("tool") not in ("get_state", "get_screen", "key_reference"):
+                sign = demon_sign(out["text"])
+                if sign:
+                    lock = sign
+                    out["text"] = (LOCK_TEXT % sign) + "\n\n" + out["text"]
             conn.sendall(json.dumps(out).encode())
     srv.close()
     os.unlink(path)
     proc.stdin.close()
     proc.wait(10)
+
+
+# Walking skills re-run by a script after an unseen monster stopped them are how
+# games died to sleeping invisible demon princes: lock them until the agent has
+# decided what to do. send_keys and move stay open (scrolls, potions, one step).
+LOCKED_TOOLS = {"explore", "travel_to", "pick_up", "take_stairs", "fight"}
+LOCK_TEXT = ("UNSEEN-MONSTER LOCK (%s). Something you cannot see is there: in the volcano assume an "
+             "invisible demon prince. explore/travel_to/pick_up/take_stairs/fight are refused until "
+             "`python tools/ugame.py unlock GAME`. Do not walk or swing into it again: read hold "
+             "monsters / cast time stop, wield Slayer, heal, or step away / teleport.")
+DEMON_SIGNS = [('"result": "blocked"', "a walk was blocked by something unseen"),
+               ('"unseen_attackers"', "an unseen attacker hit you"),
+               ("missed the demon", "you swung at a demon"),
+               ("tickle", "a demon shrugged off your hit")]
+
+
+def demon_sign(text):
+    low = text.lower()
+    for needle, why in DEMON_SIGNS:
+        if needle == '"result": "blocked"' and "no room to step off" in low:
+            continue  # rest/buy could not step off a trap or a shop: no monster
+        if needle.lower() in low:
+            return why
+    return None
 
 
 def _recv_all_req(conn):
@@ -142,6 +180,9 @@ def main(argv):
         return 1
     if cmd == "_serve":
         serve(name, argv[2] if len(argv) > 2 else "")
+        return 0
+    if cmd == "unlock":
+        print(request(name, "__unlock__")["text"])
         return 0
     if cmd == "stop":
         print(request(name, "__stop__")["text"])
