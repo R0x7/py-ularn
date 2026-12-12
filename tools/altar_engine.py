@@ -29,7 +29,13 @@ def call(tool, args=None):
     if DOORS_OK and tool == 'travel_to':
         args['doors_ok'] = True
     r = ugame.request(G, tool, args)
-    return r.get('text', '') if isinstance(r, dict) else str(r)
+    t = r.get('text', '') if isinstance(r, dict) else str(r)
+    if tool == 'travel_to' and args.get('ignore_monsters') and t.startswith('REFUSED'):
+        # the bridge refuses ignore_monsters without stealth below 40 max HP: walk normally
+        args.pop('ignore_monsters')
+        r = ugame.request(G, tool, args)
+        t = r.get('text', '') if isinstance(r, dict) else str(r)
+    return t
 
 
 def st():
