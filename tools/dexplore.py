@@ -12,6 +12,9 @@ an unknown prompt (altar, throne...), a step that did not move, a level change.
 Exit 0 when nothing reachable is left to explore. Uses only get_state.
 REFUSES to start below full SP (d5 seed 7014 died exploring at 0 SP after a fizzle); --anysp overrides.
 On a dark level you only see adjacent monsters, so the --near stop rarely fires before contact.
+--radius R: only explore goals within Chebyshev distance R of where the run started (stand on the
+entrance first). Default 6 at CL <= 2 (d5 seed 7023 died 23 squares from the DL1 entrance at T90),
+otherwise unlimited.
 """
 import json
 import os
@@ -69,6 +72,11 @@ def main(a):
     if s["stats"]["spells"] < s["stats"]["spells_max"] and "--anysp" not in a:
         print("refused: SP %d/%d is not full (rest first, or --anysp)" % (s["stats"]["spells"], s["stats"]["spells_max"]))
         return 2
+    home = (s["position"]["x"], s["position"]["y"])
+    radius = int(a[a.index("--radius") + 1]) if "--radius" in a else (6 if s["stats"]["level"] <= 2 else 999)
+
+    def inr(c):
+        return max(abs(c[0] - home[0]), abs(c[1] - home[1])) <= radius
     waits = 0
     for step in range(maxsteps):
         if s["input"]["kind"] != "command":
@@ -85,10 +93,10 @@ def main(a):
         if "--noitems" not in a:
             items = {(o["x"], o["y"]) for o in s["objects"]
                      if not any(w in o["name"].lower() for w in AVOID)} - {(s["position"]["x"], s["position"]["y"])}
-        goal = next((c for c in order if c in items), None)
+        goal = next((c for c in order if c in items and inr(c)), None)
         if goal is None:
             for c in order[1:] if len(order) > 1 else []:
-                if any(s["map"][c[1] + d[1]][c[0] + d[0]] == " " for d in KEYS
+                if inr(c) and any(s["map"][c[1] + d[1]][c[0] + d[0]] == " " for d in KEYS
                        if 0 <= c[0] + d[0] < 67 and 0 <= c[1] + d[1] < 17):
                     goal = c
                     break
