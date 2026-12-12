@@ -7,7 +7,7 @@ A same-speed dumb chaser that trails you never attacks while each of your steps 
 ('.' in get_state map, no object, no monster), pick one whose distance to every visible
 non-lemming monster is >= 2, preferring the largest such distance, then keeping the
 previous direction, then staying away from the map edge. If no monster is within 3,
-it waits ('.') instead. Stops (exit 2) on any HP loss, no safe step, a prompt, a level
+it waits ('.') instead. With no 2+ step and HP > 5 it takes the best 1-distance step (one blow). Stops (exit 2) on any HP loss, no safe step, a prompt, a level
 change; exit 0 when SP (and HP with --hp) are full, then you can missile the chaser.
 Only uses get_state.
 """
@@ -61,10 +61,14 @@ def main():
                 if (x, y) in occ or (x, y) in objs:
                     continue
                 d = min(max(abs(q[0]-x), abs(q[1]-y)) for q in mons)
-                if d < 2:
+                if d < 2 and st['hp'] <= 5:
                     continue
                 edge = min(x, len(m[0])-1-x, y, len(m)-1-y)
-                score = (min(d, 3), k == last, min(edge, 3))
+                free = sum(1 for (ex, ey) in DIRS.values()
+                           if 0 <= y+ey < len(m) and 0 <= x+ex < len(m[0]) and m[y+ey][x+ex] == '.'
+                           and (x+ex, y+ey) not in occ)
+                # stay off edges and out of lemming pockets: both trap you; a d=1 step (one blow) beats a trap
+                score = (min(d, 3), min(free, 5), min(edge, 4), k == last)
                 if best is None or score > best[0]:
                     best = (score, k)
             if best is None:

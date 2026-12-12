@@ -11,6 +11,8 @@ Each turn: if every non-wall neighbour is occupied by a lemming, swing at one; e
 ('.') for the trailing plague to fill the gap. Strikes a listed weak monster when it is
 adjacent (it must be one whose blows do 0 at your AC). Stops (exit 2) on any HP loss, any
 other non-lemming within 3 squares, a prompt; exit 0 at CL N or MAXTURNS.
+--fortress: keep farming while a non-lemming is near as long as every open neighbour holds a
+lemming (a map corner in town, 3 neighbours, is such a fortress). Map edges count as walls.
 Only uses get_state.
 """
 import json
@@ -34,6 +36,7 @@ def main(a):
     n = int(a[1]) if len(a) > 1 and a[1].isdigit() else 500
     strike = a[a.index("--strike") + 1].split(",") if "--strike" in a else []
     cl = int(a[a.index("--cl") + 1]) if "--cl" in a else 99
+    fortress = "--fortress" in a
     s = state(g)
     t0 = s["turns"]
     while s["turns"] - t0 < n:
@@ -47,7 +50,12 @@ def main(a):
         mons = {(m["x"], m["y"]): m for m in s["monsters"]}
         bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= 3]
         adjbad = [m for m in bad if m["distance"] == 1 and m["name"] in strike]
-        if [m for m in bad if m["name"] not in strike]:
+        H, W = len(s["map"]), len(s["map"][0])
+        opn = [(x + dx, y + dy) for dx, dy in KEYS
+               if 0 <= x + dx < W and 0 <= y + dy < H and s["map"][y + dy][x + dx] not in "#D "]
+        sealed = all(c in mons and mons[c]["name"] == "lemming" for c in opn)
+        # --fortress: a non-lemming further off cannot reach you while every open neighbour holds a lemming
+        if [m for m in bad if m["name"] not in strike] and not (fortress and sealed):
             print("monster", [(m["name"], m["x"], m["y"]) for m in bad])
             return 2
         hp = s["stats"]["hp"]
@@ -55,7 +63,6 @@ def main(a):
             m = adjbad[0]
             k = KEYS[(m["x"] - x, m["y"] - y)]
         else:
-            opn = [(x + dx, y + dy) for dx, dy in KEYS if s["map"][y + dy][x + dx] not in "#D "]
             lem = [c for c in opn if c in mons and mons[c]["name"] == "lemming"]
             if lem and len(lem) == len(opn):
                 c = lem[0]
