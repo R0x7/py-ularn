@@ -9,7 +9,9 @@ Wield the lance first. Walking is NOT exploring: reveal cells with explore or
 enlightenment, then sweep.
 HARD STOPS (exit code 2) on: 'missed the demon'/'hit the demon'/'tickles', an
 attacked_by entry that the map does not show, HP below 70%, any other prompt, or
-stealth under 25 turns. After a demon sign do not send another walk/explore/fight:
+stealth under 25 turns. Env LANCE=<slot> SLAYER=<slot>: wield the lance only to strike an adjacent
+visible monster and Slayer for every walk (a bump into an unseen prince is then a Slayer hit or a
+harmless miss, never a lance 'tickle'). After a demon sign do not send another walk/explore/fight:
 read hold monsters or cast time stop, wield Slayer, and route round it.
 """
 import json, os, sys
@@ -56,6 +58,15 @@ def standable(s, x, y):
     return any((o['x'], o['y']) == (x, y) and not any(b in o['name'] for b in BAD_OBJ) for o in s['objects'])
 
 
+LANCE = os.environ.get('LANCE'); SLAYER = os.environ.get('SLAYER')
+
+
+def wield(s, slot):
+    """Wield inventory slot unless it is already in hand (costs a turn)."""
+    if slot and not any(i.startswith(slot + ')') and 'weapon in hand' in i for i in s['inventory']):
+        call('send_keys', {'keys': 'w' + slot})
+
+
 def main():
     skip = set()
     for _ in range(N):
@@ -74,6 +85,7 @@ def main():
         adj = [m for m in s['monsters'] if max(abs(m['x'] - px), abs(m['y'] - py)) == 1 and (m['x'], m['y']) not in skip]
         if adj:
             m = adj[0]; key = DIRS[(m['x'] - px, m['y'] - py)]
+            wield(s, LANCE)
             for _ in range(30):
                 call('send_keys', {'keys': key})
                 s = st()
@@ -90,6 +102,8 @@ def main():
                 skip.add((m['x'], m['y']))
             continue
         moved = False
+        if SLAYER:
+            wield(s, SLAYER); s = st()
         for m in sorted((m for m in s['monsters'] if (m['x'], m['y']) not in skip and m['distance'] <= MD), key=lambda m: m['distance']):
             for dx, dy in DIRS:
                 tx, ty = m['x'] + dx, m['y'] + dy

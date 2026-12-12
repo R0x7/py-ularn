@@ -115,7 +115,9 @@ def serve(name, record):
                 except Exception:
                     why = None
                 (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flags
-                (req.get("args") or {}).pop("doors_ok", None)
+                if req.get("tool") not in LOCKED_TOOLS:  # hold_guard below still needs doors_ok
+                    (req.get("args") or {}).pop("doors_ok", None)
+                (req.get("args") or {}).pop("ply_ok", None)
                 if why:
                     _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
                     continue
@@ -257,6 +259,10 @@ def move_guard(state, args):
     if (state.get("input") or {}).get("kind") != "command":
         return None
     keys = args.get("keys", "")
+    if keys[:4] == "cply" and not args.get("ply_ok"):
+        return ("polymorph turns the target into a uniformly random monster, about 1 in 8 a demon lord or "
+                "prince, awake and next to you (a d7 game died so at CL7, 125 in one blow through AC 45). "
+                "Use it only to mark Lucifer; pass \"ply_ok\": true then.")
     if keys[:1] == "c" and len(keys) >= 4:
         keys = keys[4:]  # "c" + a 3-letter spell code (e.g. "chld") is a cast, not moves
     st = state.get("stats") or {}

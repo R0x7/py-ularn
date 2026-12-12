@@ -61,6 +61,8 @@ def path(s, goal, avoid=(), unknown=False, grid=None, through=False):
             ch = grid[n[1]][n[0]]
             if ch == "#" or (ch == " " and not unknown):
                 continue
+            if ch == "D" and n != goal and not any((m["x"], m["y"]) == n for m in s["monsters"]):
+                continue  # a closed door (doors are not in `objects`): never path through one
             prev[n] = c
             q.append(n)
     if goal not in prev:
@@ -84,6 +86,8 @@ def new_messages(before, after):
 
 
 def walk(game, keys):
+    if any(k not in DELTA for k in keys):
+        return "refused: %r is not a string of direction keys (did `path` print 'no known path'?)" % keys
     for k in keys:
         s = state(game)
         if s["input"]["kind"] != "command":

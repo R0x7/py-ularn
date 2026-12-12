@@ -29,7 +29,8 @@ def target(s, grid):
     start = (s["position"]["x"], s["position"]["y"])
     # altars/traps too: plan() treats them as walls, so a target behind one was "no path" (d5j5)
     doors = {(o["x"], o["y"]) for o in s["objects"]
-             if any(w in o["name"].lower() for w in ("door", "altar", "trap", "pit", "teleport", "elevator"))}
+             if any(w in o["name"].lower() for w in ("door", "altar", "trap", "pit", "teleport", "elevator", "throne"))}
+    doors |= {(m["x"], m["y"]) for m in s["monsters"] if m["name"] != "lemming"}  # a sleeper in a 1-wide corridor made "no path"
     seen = {start}
     q = deque([start])
     while q:

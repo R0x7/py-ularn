@@ -54,6 +54,8 @@ def main(a):
                 return 2
         seen = now_m
         blocked = set(now_m)
+        if waits >= 2:   # a sleeping lemming on the path: plan round lemmings (they never move under stealth)
+            blocked |= {(m["x"], m["y"]) for m in s["monsters"]}
         blocked |= {(o["x"], o["y"]) for o in s["objects"]
                     if any(w in o["name"].lower() for w in AVOID) and "open door" not in o["name"].lower()}
         prev, order = bfs(s, blocked)
@@ -78,7 +80,7 @@ def main(a):
         hp = s["stats"]["hp"]
         if any((m["x"], m["y"]) == want for m in s["monsters"]):   # a lemming
             waits += 1
-            if waits > 8:
+            if waits > 4:
                 print("lemming stuck at", want)
                 return 2
             ugame.request(g, "send_keys", {"keys": "."})
