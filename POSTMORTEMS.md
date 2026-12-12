@@ -15,6 +15,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 5 | 1 | 7001-7005 | 0 |
 | 5 | 2 | 7011-7015 | 0 |
 | 5 | 3 | 7021-7025 | 0 |
+| 5 | 4 | 7031-7035 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -146,3 +147,22 @@ What changed for the next batch:
   - Never climb to town with a lemming adjacent.
   - Wait loops must check HP after each call.
   - The lemming-fortress XP farm.
+
+## Difficulty 5, batch 4 (seeds 7031-7035): no win
+
+Three games got through the early game this time: the altar engine reached 600k-1.2M, and they had the lance by about T10k.
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 7031 | died | 18,880 | V5 | 16 | AC 45, energy ring +17. Reached V5 (canned map 12) six squares from the cure, but both enlightenments had gone on V2. Walking blind to find the up stairs, it hit an invisible trap door ("to HELL"). |
+| 7034 | died | 23,476 | V3 | 17 | About 1.2M from the engine; left the first dive when stealth ran out (no spare scroll). On the second dive a `web` probe of an adjacent unseen square found a sleeping prince. The probe marked him and he attacked at once. |
+| 7035 | died | 11,760 | DL7 | 14 | 580k engine, lance, AC 43. Rested with 5 `.` keys per call at 21/61 HP; a xvart. Still held 2 instant healings and a teleport. |
+| 7033 | died | 1,287 | town | 1 | Six wanderers in town by T1200. Climbed up at 0 SP; the kite tool walked it into the pack and pinned it at the map edge. |
+| 7032 | died | 1,028 | DL1 | 1 | The kite tool walked into a 1-wide dead end. Half Damage (from a poison potion) halved its missile. |
+
+What changed for the next batch:
+- **The volcano floor rule was wrong and is rewritten.** Probing with `sle`/`web` marks a prince it finds (spell.py:594), and he then attacks; a blind bump wakes him only ~7% of the time. The rule is now "fewest floor steps, never probe". The old rule had also stranded 7012.
+- Before the shaft: buy every mapping, enlightenment, stealth, time warp and teleport scroll (the store does not restock), and keep one mapping for the V5 stairs.
+- `ugame.py` refuses 2+ `.` keys in one call while you are hurt (use `rest`).
+- `d5i2_kite.py` avoids dead ends and map edges and moves away from the pack.
+- `web` + lance = a 1-SP kill of any adjacent non-demon; `d5j4_webloop.py` uses it for dungeon exploring.
