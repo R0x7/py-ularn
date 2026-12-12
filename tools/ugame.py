@@ -78,16 +78,19 @@ def serve(name, record):
     while True:
         conn, _ = srv.accept()
         with conn:
-            req = json.loads(_recv_all_req(conn))
+            try:
+                req = json.loads(_recv_all_req(conn))
+            except (OSError, ValueError):
+                continue  # the client went away before sending a whole request
             if req.get("tool") == "__stop__":
-                conn.sendall(json.dumps({"ok": True, "text": "stopped"}).encode())
+                _reply(conn, json.dumps({"ok": True, "text": "stopped"}).encode())
                 break
             if req.get("tool") == "__unlock__":
                 lock = None
-                conn.sendall(json.dumps({"ok": True, "text": "unlocked"}).encode())
+                _reply(conn, json.dumps({"ok": True, "text": "unlocked"}).encode())
                 continue
             if lock and req.get("tool") in LOCKED_TOOLS:
-                conn.sendall(json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
+                _reply(conn, json.dumps({"ok": False, "text": LOCK_TEXT % lock}).encode())
                 continue
             if req.get("tool") in LOCKED_TOOLS:
                 try:
@@ -97,7 +100,7 @@ def serve(name, record):
                 except Exception:
                     why = None
                 if why:
-                    conn.sendall(json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
+                    _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
                     continue
             try:
                 msg = rpc("tools/call", {"name": req["tool"], "arguments": req.get("args", {})})
@@ -114,7 +117,7 @@ def serve(name, record):
                 if sign:
                     lock = sign
                     out["text"] = (LOCK_TEXT % sign) + "\n\n" + out["text"]
-            conn.sendall(json.dumps(out).encode())
+            _reply(conn, json.dumps(out).encode())
     srv.close()
     os.unlink(path)
     proc.stdin.close()
@@ -167,6 +170,15 @@ def demon_sign(text, previous=""):
     return None
 
 
+def _reply(conn, data):
+    # A client killed mid-call (a script stopped with Ctrl+C or by a timeout)
+    # must not take the daemon, and so the game, down with it.
+    try:
+        conn.sendall(data)
+    except OSError:
+        pass
+
+
 def _recv_all_req(conn):
     # requests end with a newline; the client keeps the socket open for the reply
     buf = b""
@@ -204,7 +216,8 @@ def main(argv):
             except OSError:
                 os.unlink(_sock(name))
         subprocess.Popen([sys.executable, os.path.abspath(__file__), "_serve", name, record or ""],
-                         start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                         start_new_session=True, stdout=subprocess.DEVNULL,
+                         stderr=open(os.path.join(BASE, name + ".log"), "a"))
         for _ in range(100):
             if os.path.exists(_sock(name)):
                 print("started", name)
