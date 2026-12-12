@@ -1,0 +1,126 @@
+Skill result:
+{
+ "result": "done",
+ "steps": 29,
+ "gold": 236744,
+ "bought": [
+  {
+   "name": "scroll of stealth",
+   "price": 3000
+  },
+  {
+   "name": "scroll of stealth",
+   "price": 3000
+  },
+  {
+   "name": "scroll of hold monsters",
+   "price": 5000
+  },
+  {
+   "name": "scroll of hold monsters",
+   "price": 5000
+  }
+ ],
+ "failed": [
+  {
+   "item": "scroll of stealth",
+   "why": "out of stock"
+  },
+  {
+   "item": "scroll of stealth",
+   "why": "out of stock"
+  },
+  {
+   "item": "scroll of hold monsters",
+   "why": "out of stock"
+  },
+  {
+   "item": "scroll of teleportation",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of teleportation",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of teleportation",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of teleportation",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of time warp",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of time warp",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of time warp",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of magic mapping",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of magic mapping",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of magic mapping",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of enlightenment",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of enlightenment",
+   "why": "your pack is full"
+  },
+  {
+   "item": "scroll of enlightenment",
+   "why": "your pack is full"
+  }
+ ],
+ "position": {
+  "x": 35,
+  "y": 2
+ },
+ "level": "H",
+ "hp": 32,
+ "hp_max": 32,
+ "monsters": []
+}
+
+Status: waiting for a command (any question still shown on the screen is over)
+
+Screen:
+                                                          *
+                                             *
+                                   @ E
+
+                       H
+                                               *
+
+   L
+                                                                $
+                      *          M             *
+
+
+
+
+                                                                     Protect 3
+                                                       T
+
+Spells:  6( 6)  AC: 47   WC: 20   Level 6  Exp: 168            adventurer
+HP:     32 (32) STR=15 INT=23 WIS=9  CON=15 DEX=24 CHA=8  LV: H  Gold: 236744
+You have found the bank of Ularn.
+Do you (g) go inside, or (i) stay here?
+
+There is a DND store here.
+Do you (g) go inside, or (i) stay here?
