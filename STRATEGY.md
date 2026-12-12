@@ -19,6 +19,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 | 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
 | 4 | 5 | 1 | 20261212-115913-s6002 (two DL1 altars, sunsword +12; Lucifer marked with polymorph, led away, teleport, cure taken unheld) |
+| 6 | 10 | 1 | 20261212-183259-s8012 (DL1 altar 887k, lance, AC 45; `vpr` tunnels through V1/V2 rock; Z-hops to a V5 landing 12 steps from the cure; web-marked Lucifer, 3 holds + spell extension) |
 | 5 | 25 | 1 | 20261212-165815-s7042 (DL2 altar, Vorpal +9 sold for 335k, lance; ~25 V1 sleepers lanced under stealth; pulverization detour round a V2 prince; pits V3-V5 with mapping; V5 sleepers cleared, Method D + spell extension) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
@@ -297,6 +298,9 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 - **On every V1 entry, find the down stairs first** (enlightenment / magic mapping), then sweep only lairs on or near that route. `lance_sweep` walks to the nearest visible monster anywhere: one d2 game spent 150 of its last 477 stealth turns on a detour and died to a prince woken beside the only down stairs.
 
 - **V1 holds sleeping invisible princes too (d1).** Sweep lairs outward from the shaft-up and stop when stealth ≤ (route to the exit + 60). A d1 game drifted to the far end, stealth ran out, and a prince killed it in one turn at CL17/AC34.
+- **`vpr` tunnelling (d6 win):** on V1/V2, `vpr` (1 SP) clears the 3×3 around you. Cast and step costs 2 turns a cell, and wall cells never hold princes or trap doors. With expanded awareness running, tunnel along a wall band and lance lairs from the tunnel. `tools/d6h2_tunnel.py` walks this way and refuses to cast next to an altar.
+- **Z-hopping on V5:** each Z press has a ~1.3% chance of death in rock. `tools/d6h2_zhop.py` presses Z until the landing is within N steps of the cure on the matched canned map (6 presses gave 12 steps in the d6 win).
+- **Lucifer can move 2 squares in one unheld turn** (40,4 → 42,5 on V5 map 8) and can sit on the only entrance square. Pick a waiting square whose pull takes him off your route. Budget 3 holds plus spell extension. A `web` cast on Lucifer or on an empty square does not break a running hold, so use it to probe the squares near the cure. Hold keeps running through a volcano teleport. Never drop the healing potions to make pack room.
 - **A statue can block the V1 shaft-up** (map 17 at 25,1): cast `vpr` next to it, which turns it into a book. Never cast vpr beside an altar (4 demon princes).
 
 - Under stealth, sleeping monsters stay asleep unless you hit them; misses wake nothing.

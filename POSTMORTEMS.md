@@ -18,7 +18,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 5 | 4 | 7031-7035 | 0 |
 | 5 | 5 | 7041-7045 | 1 (7042) |
 | 6 | 1 | 8001-8005 | 0 |
-| 6 | 2 | 8011-8015 | in progress |
+| 6 | 2 | 8011-8015 | 1 (8012) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -214,3 +214,24 @@ What changed for the next batch:
   - **The altar gift rule now covers both checks:** gift = max(50, gold before paying ÷ 10).
   - Missiles lose 3 + k/2 a square (cast adjacent at low CL); hell hound breath ignores fire resistance.
   - The starting-stealth opening; slow-monster alternation (`d6g5_slowalt.py`); the d6 armour thresholds.
+
+## Difficulty 6, batch 2 (seeds 8011-8015): 1 win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 8012 | **won** | 10,861 | home | 16 | Starting stealth loot, DL1 altar engine (chest +16 for 307k, sunsword +12 for 580k), lance, AC 45. DL2-6 web/lance loops to CL10. On V1/V2 it tunnelled through rock with `vpr` (walls hold no princes or trap doors) and lanced lairs from the tunnels (CL13 → 16). Magic mapping on V3/V4, a pit, Z-hops to land 12 steps from the cure. Lucifer marked with `web` under hold; 3 holds plus spell extension; probed each square with `web`; teleports and the mapped stairs home. Score 1,098,520. |
+| 8013 | died | 20,456 | V5 | 17 | Late DL3 altar (T13,400) after nymph and leprechaun losses; full store kit. Lucifer stepped, but a silver dragon blocked the only corridor and the 2 store holds ran out. An unseen prince killed it in one blow (70 → −93), 8 squares from the cure. |
+| 8015 | died | 9,279 | V5 | 17 | DL3 altar engine, CL16 from V1 lairs. It led a web-marked prince off a V5 corridor and parked him 3-5 columns from the cure room. A monster that moves stays awake for good, so he came back through the walls: 189 at 82 max HP. It died 4 squares from the cure. |
+| 8011 | died | 10,741 | V1 | 14 | Store chest +19 sold for 603k, lance. Stealth ran out on the way home; an unseen prince hit for 131 at 66 max HP. |
+| 8014 | died | 374 | DL1 | 1 | `explore` used up the starting stealth without picking anything up; chained pick_up calls went on after monster_appeared; a jackal. |
+
+What changed:
+- `ugame.py`: the HP-drop guard now covers the walking skills too.
+- `altar_engine.py`: refill retries after a far monster stops travel_to.
+- STRATEGY.md:
+  - treasure finding does not show altars (corrected);
+  - a monster that moves stays awake for good, so park lured princes 12+ columns away;
+  - d6 volcano max HP needs to be 200+;
+  - `vpr` tunnelling;
+  - Lucifer can move 2 squares, so budget 3 holds plus spell extension;
+  - Z-hopping to a V5 landing.
