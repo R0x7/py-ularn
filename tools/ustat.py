@@ -57,6 +57,9 @@ if __name__ == "__main__":
         args = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
         r = ugame.request(name, sys.argv[3], args)
         t = r["text"]
+        if not r.get("ok", True):
+            print("ERROR:", t[:300])
+            sys.exit(1)
         i = t.find("State:")
         head = t[:i] if i >= 0 else t
         # print result summary lines (skip the screen)
