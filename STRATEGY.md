@@ -339,6 +339,9 @@ Read stealth at the top of the shaft in town. The landing square is random and c
   - A wand of wonder protects you completely; keep one if you find it (you dropped yours above the V4 pit, so this means a second one).
   - Invisible trap doors trigger on 5 steps in 17. One or two lie on each of V3-V5.
   - A teleport scroll is a good V5 opener: it lands near the target with fewer steps.
+- **Buy every magic mapping and enlightenment scroll in the store before the shaft, and keep one for V5.** V5 is always canned (umatch finds the cure from about 20 seen cells), but its up stairs are random. A blind V5 walk to find them is a trap-door lottery that `web` probes cannot detect. A d5 game at CL16 / AC 45 died this way on V5, six squares from the cure, after V2 had used both its enlightenments. One enlightenment covers ±25 columns and ±7 rows.
+- An energy ring prayed to +17 at CL12 gives 1 SP per turn at d5 (ECOUNTER ≤ 0), so you can probe every step. Getting from +12 to +17 cost about 30k gold. Rings work just by being carried; dropping a ring is the only way to "take it off". Drop the DEX ring before pit-hopping: the fall chance rises from ~3% to ~27% per step.
+- Lancing sleeping V1-V3 lairs under stealth is free XP: 3 platinum-dragon lairs took CL12 → CL16 with no damage.
 - **Before taking the cure, check the way out.** Walk or wall-walk the route from the cure square to the V5 up stairs and clear it under stealth. Two games had the cure or stood next to it and found the only corridor to the stairs plugged by an invisible prince.
 - On arrival, read magic mapping (or match the 8 cells round you), then run the Umaps matcher to find the cure square.
 - Under stealth, lance the cure room and your route.
