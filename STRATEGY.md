@@ -81,7 +81,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 **d3+ opening (two d3 games died to jackals on DL1 inside 1,700 turns):**
 - A CL1 Rogue at d3 hits a jackal about 1 swing in 5 and takes 1-5 a blow: **no melee at all except lemmings** until you have ring/chain mail, healing and CL5+. Never use `ugame_auto.py auto` with its old WEAK list (fixed now: at d3+ it fights only lemmings).
 - Explore only at full HP **and** full SP; `rest` stops at 200 turns, so loop it. Stop at the first `monster_appeared` and missile it at range (fizzles ~1 in 2-3 at INT 12: check for "It didn't work!" and never explore or fight after a fizzle).
-- **Rest in town.** On DL1 walk back up the entrance and rest there; no monster follows or spawns. With 0 SP and anything awake nearby, go back rather than on.
+- **Town is a short refuge, not a camp.** Resting there after a fight is fine, but wandering jackals, gnomes, kobolds and hobgoblins build up over thousands of turns: a d3 game farmed town lemmings from T1,500 to T6,400 (CL2 → 7) and was then cornered among its own lemmings and killed in town. Farm to CL5-6 (~2,500 turns) and move on; always keep 3+ SP for missiles. With 0 SP and anything awake nearby, go back rather than on.
+- Lemmings, and anything that follows you up, come into town with you; `travel_to` onto the DL1 exit square leaves the level.
+- Monster "AC" in the data is how easy a monster is to hit (higher = easier): a jackal (7) is hard to hit but dies in one hit; a kobold (15) is easy; a gnome took a CL2 from 18 to 2. Never melee with two non-lemmings adjacent; stop any melee loop at 60% HP or 2× the biggest blow taken, never at a fixed number.
 - Retreat in a straight line so each step ends 2 squares from the chaser (a same-speed monster then never attacks); check the line is not a dead end first. Read unknown scrolls at ~12 HP, not 5.
 - Go to town at 150+ gold for ring mail (400) and a healing potion (900) before anything else, even with an altar on DL1.
 
