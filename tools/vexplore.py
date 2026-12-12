@@ -12,9 +12,13 @@ HP below 70%, a prompt left open, or a level change. Then act yourself
 (hold monsters / teleport), do not re-run.
 On no_path behind visible sleepers it lances the nearest one (tools/lance_sweep.py).
 Stops (exit 0) when explore reports explored/found.
+Env LANCE=<slot> SLAYER=<slot>: wield the lance only for strikes on visible monsters and Slayer
+again right after (so a bump into an unseen sleeping prince is a Slayer hit, not a lance 'tickle').
+Env STOP_ON=pit,trap door: stop (exit 0) as soon as an object whose name contains one of these is known.
 """
 import json
 import subprocess
+import os
 import sys
 
 sys.path.insert(0, '/home/user/py-ularn/tools')
@@ -46,6 +50,15 @@ def bad(s, lvl):
     return None
 
 
+LANCE = os.environ.get('LANCE'); SLAYER = os.environ.get('SLAYER')
+STOP_ON = [w for w in os.environ.get('STOP_ON', '').split(',') if w]
+
+
+def wield(slot):
+    if slot:
+        ugame.request(G, 'send_keys', {'keys': 'w' + slot})
+
+
 s = st()
 lvl = s['dungeon_level']
 for i in range(ROUNDS):
@@ -53,11 +66,16 @@ for i in range(ROUNDS):
     why = bad(s, lvl)
     if why:
         print('STOP', why); sys.exit(2)
+    found = [o for o in s['objects'] if any(w in o['name'] for w in STOP_ON)]
+    if found:
+        print('FOUND', [(o['name'], o['x'], o['y']) for o in found]); break
     px, py = s['position']['x'], s['position']['y']
     adj = [m for m in s['monsters'] if max(abs(m['x'] - px), abs(m['y'] - py)) == 1]
     if adj:
         m = adj[0]
+        wield(LANCE)
         ugame.request(G, 'send_keys', {'keys': KEYS[(m['x'] - px, m['y'] - py)]})
+        wield(SLAYER)
         s2 = st()
         print('hit', m['name'], s2['messages'][-1])
         continue
@@ -75,7 +93,9 @@ for i in range(ROUNDS):
     if r.get('result') == 'no_path' and r.get('blocked_by'):
         # a visible sleeper plugs the way: lance it (lance_sweep has its own demon stops)
         dist = min(b['distance'] for b in r['blocked_by'])
+        wield(LANCE)
         rc = subprocess.run(['python', '/home/user/py-ularn/tools/lance_sweep.py', G, '1', str(dist + 2)]).returncode
+        wield(SLAYER)
         if rc == 2:
             print('STOP lance_sweep hard stop'); sys.exit(2)
         continue

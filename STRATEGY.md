@@ -17,6 +17,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 0 | 5 | 1 | 20261212-090846-s2001 (permanent hold via `per`, Umaps cure match) |
 | 1 | 5 | 2 | 20261212-094418-s3005 (Slayer on sleeping princes, stairs climb), 20261212-094418-s3003 (`per` on hold at V5) |
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
+| 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -85,6 +86,7 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - Lemmings, and anything that follows you up, come into town with you; `travel_to` onto the DL1 exit square leaves the level.
 - Monster "AC" in the data is how easy a monster is to hit (higher = easier): a jackal (7) is hard to hit but dies in one hit; a kobold (15) is easy; a gnome took a CL2 from 18 to 2. Never melee with two non-lemmings adjacent; stop any melee loop at 60% HP or 2× the biggest blow taken, never at a fixed number.
 - Retreat in a straight line so each step ends 2 squares from the chaser (a same-speed monster then never attacks); check the line is not a dead end first. Read unknown scrolls at ~12 HP, not 5.
+- **Never farm lemmings in a corridor or on a route** (one d3 game's swarm filled a maze DL1 and cost 12,000 of the 40,000-turn limit). Farm in an open room, stop at CL4-5, and missile the rest. Gate DL4 behind AC 8+ and 2+ healing (thieves steal one); bank gold before DL3 (leprechauns took 2.7k).
 - Go to town at 150+ gold for ring mail (400) and a healing potion (900) before anything else, even with an altar on DL1.
 
 **Other early-game knowledge**
@@ -229,6 +231,7 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 - **Aggravate in the volcano = leave that same turn** (teleport scroll, or stairs if you stand on them), even with hold running. It moves every monster within ±10 columns / ±5 rows, asleep or not. A d2 game opened a V2 door, got a trap-6 Aggravate, stayed to lance dragons in the doorway, and an unseen second prince did 127 in one blow.
 - **Never open a volcano door by hand.** Blast it: lightning (`lit`), cone of cold or a pulverization scroll (6,100) does it in one cast with no trap.
 - **An awake prince next to you follows you down or up stairs**: stairs are no escape. Read hold, then teleport. A scroll of life protection revived one d2 game once; the prince followed it down and killed it again.
+- To drop through a pit with the DEX ring on, raise pack weight (pick up a longsword, +20) and step on and off until you fall; drop it below.
 - **Pit falls:** you fall if rnd(70) > 9×DEX − pack weight, plus 4% always. Stainless plate weighs 40, gold 1 lb per 1,000. At DEX 14 and ~92 lb you fall ~40% of steps. Keep the dexterity ring (DEX 25) on for V5, where pits kill; take it off only to drop through the V3/V4 pit. Carry the wand of wonder for V5 if you can (a d2 game had to strip AC 45 armour to cross a V5 pit and then died to one prince blow at AC 24).
 - **V5 map 1 is a single-file spiral** whose routes step on pits (55,13 arrival→stairs, 5,7 stairs→cure). Pits are not in Umaps (they are random): check `objects` and plan pit-free routes on arrival; if none exists you need the wand or wtw.
 - **Volcano teleport scroll:** lands on level rnd(4) + level − 2 (capped at V5), i.e. one level up only 25% of the time.
@@ -287,6 +290,7 @@ Read stealth at the top of the shaft in town. The landing square is random and c
   - Lucifer reflects magic missile (-13 HP to you) without waking or breaking hold; he is immune to magic fire, drain life and cloud kill, and casting one at him marks him "last monster hit" without breaking hold.
   - The last monster hit moves from a slightly larger window (-6..+7 x, -4..+5 y). Princes and Lucifer walk through walls and pick their step deterministically, so you can plan loops that leave a chasing prince behind you; one that trails directly behind you never attacks while you keep moving.
   - V5 holds about 5 invisible princes at random plus Lucifer; at d1 a prince still hit for 17-43 through Slayer and AC 55, and drained levels. Scout the exit or keep a teleport before taking the cure.
+  - **Method E (d3 win, no wtw):** stand next to him, read hold, cast `sle` at him ("doesn't sleep" marks him as last monster hit; the last monster hit moves every unheld turn even under stealth). Back off to distance 3 on his row; when Hold leaves `effect_turns`, take one turn (he steps once), read hold #2, probe the square, take the potion.
   - **Never step toward him unheld,** and never wait at distance 2.
 - **Right after taking the potion:**
   - **The d2 win's endgame (best line so far):** with hold running, cast `glo` (globe), `wtw` and drink heroism, *then* `per`: hold, walk-through-walls, invulnerability and heroism all become permanent. Walk home only through wall cells (`tools/wallwalk.py`): invisible princes and trap doors are on floor squares. Where the up stairs are unknown, press **Z** (`tools/zclimb.py`): a teleport kills in rock only when wtw is *not* running (dungeon_obj.oteleport), and always lands on an empty square. 102 presses took it V4 → V2.
@@ -318,6 +322,9 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 - **Blocked by a sleeper** on the route while under a permanent hold: kill it, take one round (with AC 30+ dragons do 0-13), then re-read a hold scroll. Never Z around it.
 - **Invisible prince** plugging the route: hold, then go round inside walls, or read a teleport.
 - **Doors:** stepping onto a closed door asks "(o)pen or (i)gnore", and opening it puts you in the doorway. Count your keys so the next one isn't an attack.
+- **The volcano up elevator** goes to DBOTTOM + rund(depth): town 25% of the time from V4 (V4 map 18 has one at 11,15). Skills refuse to step on it; step on by hand. The d3 win climbed V5 → V4 → town this way.
+- **Slayer is poor against volcano non-demons at low STR** (an xvart and an urchin did 10-25 a hit through several swings): lance visible non-demons, Slayer only for demons and for moving (`vexplore.py` with LANCE= and SLAYER= slots swaps for you).
+- **Every attack made while standing on an item re-asks take/ignore** and eats the next key: answer `i`.
 - **Fast exits:**
   - an up elevator goes to a random higher level (from V4, 25% to town);
   - from V1, a teleport scroll lands in town 25% of the time;

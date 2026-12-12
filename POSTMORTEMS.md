@@ -10,6 +10,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 0 | 1 | 2001-2005 | 1 (2001) |
 | 1 | 1 | 3001-3005 | 2 (3003, 3005) |
 | 2 | 1 | 4001-4005 | 1 (4001) |
+| 3 | 1 | 5001-5005 | 1 (5004) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -54,3 +55,17 @@ What changed for the next batch:
 What changed for the next batch:
 - `ugame.py` refuses any non-`p` answer to an altar prompt. New `tools/wallwalk.py` and `tools/zclimb.py` (permanent wtw + hold climb); `ustep.py --through`; `VGOTO_MIN_HP`.
 - STRATEGY.md: the globe/wtw/heroism/`per` endgame and Z climb, V1 stairs first, never let stealth lapse, Aggravate = leave at once, blast volcano doors, stairs are no escape from an awake prince, pit-fall formula and the DEX ring, never fight on an altar, d2 altar and store numbers.
+
+## Difficulty 3, batch 1 (seeds 5001-5005): 1 win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 5004 | **won** | 12,537 | home | 19 | DL2 altar: Bessman's hammer +9 (314k) and sunsword +12 (580k); V1 lairs to CL16, amulet of life preservation and Slayer; prince killed on V3; V5 map 17 cure next to the stairs; Lucifer marked with `sle`, two holds; V4 express elevator straight to town. |
+| 5005 | died | 323 | DL1 | 1 | `ugame_auto.py` meleed a jackal (1 hit in 5); explored at 10/12 HP; missile fizzled; retreat into a dead end. |
+| 5003 | died | 1,690 | DL1 | 3 | Carried 444 gold with AC 2 and no healing; script explored on after a missile fizzle with a jackal adjacent. |
+| 5001 | died | 6,442 | town | 7 | Farmed lemmings in town for 5,000 turns; wanderers built up; spent the last SP; cornered by its own lemmings. |
+| 5002 | died | 24,345 | DL4 | 8 | Corridor lemming farm filled DL1 (12k turns lost); no altar DL1-4; thieves and rust; an assassin bug at AC 4. |
+
+What changed for the next batch:
+- `ugame_auto.py` fights only lemmings at d3+ and stops at 70% HP; `vexplore.py` swaps lance and Slayer.
+- STRATEGY.md: a d3+ opening (no melee but lemmings, full HP and SP before exploring, fizzle handling, town is not a camp, no corridor farms, DL4 gate), Lucifer method E, the volcano up elevator, Slayer vs non-demons.
