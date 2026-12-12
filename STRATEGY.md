@@ -61,6 +61,7 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - `tools/umatch.py GAME`: match the known map against the canned Umaps levels; on V5 it gives the cure (`!`) square. Won d0 on its first try.
 - `tools/altar_engine.py`, `tools/lance_sweep.py`, `tools/ustat.py`, `tools/ugame_auto.py`: see their docstrings.
 - The bridge also **refuses** `fight`/`explore` while Hold Monst runs (any hit ends a hold), and every walking skill while you carry the cure in the volcano. Walk those parts with `ustep.py` (`goto`, `walk`, `--canned N` once umatch has matched the level, `slay DIR` to swing Slayer at a sleeping invisible demon). `vgoto.py` / `vexplore.py` / `lance_dive.py` are volcano and dungeon walkers built on it.
+- In the dungeon at HP ≤ 20 the bridge refuses explore/travel_to/pick_up/take_stairs (they open trapped doors: two games died to a door shock from full 12 HP on DL1). Walk with `ustep.py` (doors are walls to it) or pass `"doors_ok": true` once the route crosses no closed door.
 - **The wait key is `.`** (`s` passes no turn). Any wait loop must check that `turns` goes up. Don't run game loops as background jobs you may kill.
 - Keep your scratch files in your own subfolder: parallel agents overwrote each other's `g.py` and sent keys to the wrong game.
 - Call `summarize_run` and check it succeeded **before** `ugame.py stop` (the takeaway is at most 200 characters).

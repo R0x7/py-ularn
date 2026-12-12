@@ -109,6 +109,7 @@ def serve(name, record):
                     why = hold_guard(st, req["tool"], req.get("args") or {})
                 except Exception:
                     why = None
+                (req.get("args") or {}).pop("doors_ok", None)  # bridge-only flag, not a game argument
                 if why:
                     _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
                     continue
@@ -170,6 +171,13 @@ def hold_guard(state, tool, args=None):
         return ("ignore_monsters walks on past anything in the volcano and stealth is not running: "
                 "a d4 game walked into an invisible prince and took 176 before it stopped. "
                 "Read stealth first, or walk 1-3 steps at a time with tools/ustep.py.")
+    hp = (state.get("stats") or {}).get("hp", 99)
+    if level.isdigit() and hp <= 20 and tool in ("explore", "travel_to", "pick_up", "take_stairs") \
+            and not (args or {}).get("doors_ok"):
+        return ("%s opens closed doors by itself, and on a canned dungeon level a trapped door shocks "
+                "for rnd(20): at %d HP that can kill (d5g3 died so on DL1 at turn 85, from full 12 HP). "
+                "Walk round doors with tools/ustep.py (it treats doors as walls), or pass "
+                "\"doors_ok\": true once you have checked the route crosses no closed door (D)." % (tool, hp))
     if held and tool in ("fight", "explore"):
         return ("Hold Monst is running and %s may hit a held monster, which ends the hold at once. "
                 "Walk with `tools/ustep.py`, which stops before any monster." % tool)
