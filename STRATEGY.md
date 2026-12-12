@@ -78,6 +78,13 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 8. An unknown teleport trap on DL1-2 can drop a CL1 character to DL3. If it happens, find the up stairs at once; do not explore. A quasit there hits for ~5 of your 12 HP.
 9. The Rogue's starting scroll is always **stealth**. Keep it for the volcano; never read it as an unknown.
 
+**d3+ opening (two d3 games died to jackals on DL1 inside 1,700 turns):**
+- A CL1 Rogue at d3 hits a jackal about 1 swing in 5 and takes 1-5 a blow: **no melee at all except lemmings** until you have ring/chain mail, healing and CL5+. Never use `ugame_auto.py auto` with its old WEAK list (fixed now: at d3+ it fights only lemmings).
+- Explore only at full HP **and** full SP; `rest` stops at 200 turns, so loop it. Stop at the first `monster_appeared` and missile it at range (fizzles ~1 in 2-3 at INT 12: check for "It didn't work!" and never explore or fight after a fizzle).
+- **Rest in town.** On DL1 walk back up the entrance and rest there; no monster follows or spawns. With 0 SP and anything awake nearby, go back rather than on.
+- Retreat in a straight line so each step ends 2 squares from the chaser (a same-speed monster then never attacks); check the line is not a dead end first. Read unknown scrolls at ~12 HP, not 5.
+- Go to town at 150+ gold for ring mail (400) and a healing potion (900) before anything else, even with an altar on DL1.
+
 **Other early-game knowledge**
 - **Brass lamp:** step on it and rub (`r`). ~20% per rub a genie teaches any spell by code; ask for `per` (permanence). ~10% of rubs cost half your HP and the lamp vanishes 15% of the time, so rub at full HP. Two of five d0 games found one on DL1; the winner used its `per` to make hold permanent for the climb.
 - **Magic missile is the early weapon.** At INT 12 it fails about 1 cast in 3, so never count on it as a rescue.
