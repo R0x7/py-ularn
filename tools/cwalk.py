@@ -9,7 +9,8 @@ are walls, plus known altars/traps. Re-plans after every step round visible mons
 lemmings in the way are waited out (a '.' turn), up to 6 waits in a row.
 --take answers 't' (take) to an item prompt at the goal; on the way items are ignored ('i').
 --near R stops when within R squares of the goal (for a goal that is a wall cell).
-STOPS (exit 2): a non-lemming monster within 2 squares, any HP loss, an unexpected prompt,
+--avoid 'X,Y;X,Y' never steps on those squares (e.g. your dropped gold pile).
+STOPS (exit 2): a non-lemming monster within 2 squares (env CWALK_NEAR=N), any HP loss, an unexpected prompt,
 a step that did not move. Uses only get_state plus the game's own map file.
 """
 import json
@@ -30,10 +31,11 @@ def state(g):
     return json.loads(t[t.index("{"):])
 
 
-def plan(s, goal, grid, block_lemmings=True):
+def plan(s, goal, grid, block_lemmings=True, avoid=()):
     start = (s["position"]["x"], s["position"]["y"])
     blocked = {(m["x"], m["y"]) for m in s["monsters"] if block_lemmings or m["name"] != "lemming"}
     blocked |= {(o["x"], o["y"]) for o in s["objects"] if any(w in o["name"].lower() for w in AVOID)}
+    blocked |= set(avoid)
     blocked.discard(goal)
     prev = {start: None}
     q = deque([start])
@@ -68,6 +70,7 @@ def main(a):
         import umatch
         grid = umatch.load_maps()[int(a[a.index("--map") + 1])]
     near = int(a[a.index("--near") + 1]) if "--near" in a else 0
+    avoid = [tuple(map(int, v.split(","))) for v in a[a.index("--avoid") + 1].split(";")] if "--avoid" in a else []
     waits = 0
     for _ in range(300):
         s = state(g)
@@ -78,11 +81,11 @@ def main(a):
         if s["input"]["kind"] != "command":
             print("prompt", s["messages"][-2:])
             return 2
-        bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= 2]
+        bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= int(os.environ.get("CWALK_NEAR", "2"))]
         if bad:
             print("monster near", [(m["name"], m["x"], m["y"]) for m in bad])
             return 2
-        p = plan(s, (gx, gy), grid) or plan(s, (gx, gy), grid, block_lemmings=False)
+        p = plan(s, (gx, gy), grid, avoid=avoid) or plan(s, (gx, gy), grid, False, avoid)
         if not p:
             print("no path")
             return 2

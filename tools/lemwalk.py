@@ -1,6 +1,6 @@
 """Walk to X,Y through a lemming plague (d3+ levels and town fill with breeding lemmings).
 
-    python tools/lemwalk.py GAME X Y [--minsp N] [--max STEPS] [--strike]
+    python tools/lemwalk.py GAME X Y [--minsp N] [--max STEPS] [--strike] [--near N]
 
 Plans a BFS over known squares (tools/ustep.path) treating lemmings as passable and
 every other visible monster, altar, trap, pit, door and throne as a wall (the goal is
@@ -10,7 +10,8 @@ fires magic missile at it (the missile goes on down the line and kills several) 
 (jackal, kobold, gnome, hobgoblin, giant rat) on the next square, and strikes an ADJACENT weak
 non-lemming before anything else (a d5 game died swinging at lemmings while a kobold beside it
 took 25 HP in 2-4 HP bites, each under the old 20%-per-step stop).
-STOPS (exit 2) on: any other non-lemming monster within 2 squares, ANY HP loss (lemmings never
+STOPS (exit 2) on: any other non-lemming monster within 2 squares (--near N: N squares; 1 ignores
+one standing behind a wall two squares away), ANY HP loss (lemmings never
 hurt, so a loss means something else is biting), an altar or unknown prompt (exit 0 if at the goal, prompt left for you), no path,
 a level change. Stairs and item prompts on the way are answered stay / ignore.
 Only uses get_state (what the player sees).
@@ -31,6 +32,7 @@ def main(argv):
     minsp = int(argv[argv.index("--minsp") + 1]) if "--minsp" in argv else 2
     most = int(argv[argv.index("--max") + 1]) if "--max" in argv else 300
     strike = "--strike" in argv
+    nearlim = int(argv[argv.index("--near") + 1]) if "--near" in argv else 2
     s = ustep.state(game)
     level = s["dungeon_level"]
     for _ in range(most):
@@ -48,7 +50,7 @@ def main(argv):
             s = ustep.state(game)
             continue
         mons = {(m["x"], m["y"]): m for m in s["monsters"]}
-        near = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= 2
+        near = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= nearlim
                 and not (strike and m["name"] in WEAK)]
         if near:
             print("monster", [(m["name"], m["x"], m["y"]) for m in near])
