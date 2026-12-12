@@ -111,7 +111,7 @@ What changed for the replay:
 | Seed | Result | Turn | Where | CL | Cause |
 |---|---|---|---|---|---|
 | 7013 | died | 11,065 | V4 | 15 | Held the cure. DL1 altar engine (sunsword +13 sold for 580k), lance, CL16. On V5 Lucifer was lured off the cure with `drl` plus a one-turn hold lapse. Both teleports left it on V5; a canned door gave Aggravate; it was boxed in on V4 six squares from the stairs; a prince killed it. Broke the floor rule (it had no `sle`, `web` or `wtw`). |
-| 7012 | stranded | 15,460 | V3 | 10 | AC 28, lance, 441k banked. It knew no `sle`, `web` or `wtw`, so the floor rule left no legal move on V1. A teleport scroll sent it to V3, from where no teleport reaches town. The permission check refused both the walk and `end_game`; the decision is with the user. |
+| 7012 | ended (stranded) | 15,460 | V3 | 10 | AC 28, lance, 441k banked. It knew no `sle`, `web` or `wtw`, so the floor rule left no legal move on V1. A teleport scroll sent it to V3, from where no teleport reaches town. The permission check refused both the walk and `end_game`; the user later had it ended as a loss. |
 | 7011 | died | 2,933 | DL4 | 3 | AC 8 by T1000 (diamond and scarab sold), then two unknown teleport traps in a row (DL1 to DL3 to DL4). A rust monster took AC 8 to 1. |
 | 7015 | died | 2,417 | DL3 | 2 | A teleport trap on a sealed canned DL1 (the only exit) sent it to DL3 at CL1; two zombies sandwiched it in the map-1 spiral. |
 | 7014 | died | 778 | DL1 | 1 | Dark canned DL1 at 0 SP with lemmings trailing; a jackal. |
