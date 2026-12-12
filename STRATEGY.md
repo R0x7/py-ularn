@@ -106,6 +106,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - 1 in 8: worn armour or shield +2;
   - often: +3 AC for 800 turns.
 - Armour stops at +9 and is never destroyed. A wielded item past +9 still gains about 2.4% per prayer.
+- **Never fight while standing on the altar.** The prompt comes back after the fight and the next key answers it: a d2 game's `wd` desecrated and the summoned assassin bug killed it on DL1. The bridge now lets only `p` answer an altar prompt. Buy 1-2 healing potions (900 at d2) before starting the engine.
+- **Wield the target item before running `altar_engine.py`** (it does not wield it; one game spent 30 prayers on the lance).
+- **d2 altar numbers:** dungeon chest +1→+9 in 16-30 prayers; store chest +3→+11 in ~50 (57k); sunsword +0→+11 in ~100 prayers (414k), +12 in ~170 (580k, the cap). The engine takes ~2,000 turns and 12-17k gold of prayers.
 - **Never send keys while an altar prompt may be up**: a stray `d` desecrates (2,500 turns of Aggravate in one d0 game). Confirm `input.kind == command` before anything else.
 - At d0 a store sunsword went +4 → +11 in ~70 prayers (414k) and +23 in another game (the trading post caps a sale near 580k). Rings reach +9 in 15-25 prayers.
 - Never pray free (`j`) at d3+: it brings centipedes and rust monsters. Never answer "ignore", and never press Esc (that also counts as ignore): it summons a monster 30% of the time and adds up to 450 turns of Aggravate. The prompt takes only `p`, `d`, `i` or Esc, so arriving with too much gold still means giving at least a tenth of it.
@@ -164,6 +167,10 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 
 Read stealth at the top of the shaft in town. The landing square is random and can be next to an awake dragon.
 
+- **Time stop** (`stp`, 1 SP, ~rnd(20)+2×CL turns) freezes your own timers too, and reading, quaffing and casting are refused while it runs. Read hold or heal first; use it only to walk away or strike.
+- **Awake spirit nagas** hit for 10-18, confuse, breathe fire and drain levels: kill them only asleep.
+- Keep the ring of regeneration. Unidentified scrolls and potions can't be sold; one identify (3,400) early found a scroll of life protection in one game. Gems are cheap (a diamond fetched 1,300-1,600).
+- DND stock at d2: 1 book, 1 chest, 1 amulet, 1 raise level, 2 hold, 2 stealth, 2-3 time warp, 2-3 teleport, 3 instant healing. The Rogue may also find stealth scrolls in the dungeon.
 - **Stealth does not re-freeze a monster that is already awake.** Under stealth only monsters within ±5 columns / ±3 rows move; with aggravate ±10/±5.
 - **Never send inventory keys on a shop or bank square**: the "go inside" prompt swallows them (one game bought a stray longsword). Drink unknown dungeon potions in town, off a shop square, to free pack slots; pack slots (15 + CL/2, no stacking) are the real limit on the kit.
 - **d1 altar numbers:** dungeon chest +1→+9 in ~30 prayers; sunsword +0→+10 in ~120 prayers (296k) and +4→+13 in ~150 (580k, the cap). Two DL1 altars gave 580k by turn 3,600 in one game.
@@ -176,6 +183,8 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 ---
 
 ## 6. V1: levels, books and the second fortune
+
+- **On every V1 entry, find the down stairs first** (enlightenment / magic mapping), then sweep only lairs on or near that route. `lance_sweep` walks to the nearest visible monster anywhere: one d2 game spent 150 of its last 477 stealth turns on a detour and died to a prince woken beside the only down stairs.
 
 - **V1 holds sleeping invisible princes too (d1).** Sweep lairs outward from the shaft-up and stop when stealth ≤ (route to the exit + 60). A d1 game drifted to the far end, stealth ran out, and a prince killed it in one turn at CL17/AC34.
 - **A statue can block the V1 shaft-up** (map 17 at 25,1): cast `vpr` next to it, which turns it into a book. Never cast vpr beside an altar (4 demon princes).
@@ -204,6 +213,13 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 
 - **Volcano levels** are canned maps from `pyularn/data/Umaps` about half the time. Match the cells round you (or a magic-mapped level) against the file to get the layout, the sealed pockets and, on V5, the cure square (`!`). Stairs and items are placed at random.
 - **Wield Slayer, not the lance, on V2 and below** whenever you are not striking a visible non-demon. A lance hit on a sleeping prince only "tickles" and wakes it. Two d0 games died exactly so on V2 (CL17-19, AC 40, with hold, healing and teleports unused) when a script re-ran `explore` after "blocked" / "You missed the demon prince".
+- **Never let stealth lapse in the volcano**, not even for a few turns: renew it at ~60 turns left. Never `rest` under stealth (every turn spends it); drink instant healing. A d2 game let it hit 0 for a few turns on V5, renewed it, and a woken prince did 194 two turns later.
+- **Aggravate in the volcano = leave that same turn** (teleport scroll, or stairs if you stand on them), even with hold running. It moves every monster within ±10 columns / ±5 rows, asleep or not. A d2 game opened a V2 door, got a trap-6 Aggravate, stayed to lance dragons in the doorway, and an unseen second prince did 127 in one blow.
+- **Never open a volcano door by hand.** Blast it: lightning (`lit`), cone of cold or a pulverization scroll (6,100) does it in one cast with no trap.
+- **An awake prince next to you follows you down or up stairs**: stairs are no escape. Read hold, then teleport. A scroll of life protection revived one d2 game once; the prince followed it down and killed it again.
+- **Pit falls:** you fall if rnd(70) > 9×DEX − pack weight, plus 4% always. Stainless plate weighs 40, gold 1 lb per 1,000. At DEX 14 and ~92 lb you fall ~40% of steps. Keep the dexterity ring (DEX 25) on for V5, where pits kill; take it off only to drop through the V3/V4 pit. Carry the wand of wonder for V5 if you can (a d2 game had to strip AC 45 armour to cross a V5 pit and then died to one prince blow at AC 24).
+- **V5 map 1 is a single-file spiral** whose routes step on pits (55,13 arrival→stairs, 5,7 stairs→cure). Pits are not in Umaps (they are random): check `objects` and plan pit-free routes on arrival; if none exists you need the wand or wtw.
+- **Volcano teleport scroll:** lands on level rnd(4) + level − 2 (capped at V5), i.e. one level up only 25% of the time.
 - **V5 pits are bottomless (death).** One V4 pit (map 14 near 10,10) lands in a sealed pocket of V5 map 12 whose only exit is such a pit: keep a teleport. A volcano teleport scroll goes one level up 25% of the time, otherwise elsewhere on the level (from V4 it reached V5 half the time).
 - **Use stairs where they exist** (V1→V2→V3). V3 and V4 drop by pit. A pit drops you when pack weight is above 9 × DEX − 70 (below that, only about 4% of the time), on about 80% of the steps onto it. To fall, take the DEX ring off; to cross a pit safely (a heavy pack on DL1-15 can make one impassable), put it on. A volcano pit fall does up to 3×level+3 damage, so cross at full HP.
 - **A carried wand of wonder stops every pit and trap door fall.** Drop it beside the V3/V4 pit before stepping in, and pick up another later if you can.
