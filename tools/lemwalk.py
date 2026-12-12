@@ -7,9 +7,11 @@ every other visible monster, altar, trap, pit, door and throne as a wall (the go
 always allowed). Re-plans after every step. When a lemming stands on the next square it
 fires magic missile at it (the missile goes on down the line and kills several) if SP >=
 --minsp (default 2), else swings at it. With --strike it also swings at a weak non-lemming
-(jackal, kobold, gnome, hobgoblin, giant rat) on the next square.
-STOPS (exit 2) on: any other non-lemming monster within 2 squares, an HP loss of 20% of max
-in one step, an altar or unknown prompt (exit 0 if at the goal, prompt left for you), no path,
+(jackal, kobold, gnome, hobgoblin, giant rat) on the next square, and strikes an ADJACENT weak
+non-lemming before anything else (a d5 game died swinging at lemmings while a kobold beside it
+took 25 HP in 2-4 HP bites, each under the old 20%-per-step stop).
+STOPS (exit 2) on: any other non-lemming monster within 2 squares, ANY HP loss (lemmings never
+hurt, so a loss means something else is biting), an altar or unknown prompt (exit 0 if at the goal, prompt left for you), no path,
 a level change. Stairs and item prompts on the way are answered stay / ignore.
 Only uses get_state (what the player sees).
 """
@@ -57,6 +59,12 @@ def main(argv):
             print("no path from", p)
             return 2
         k = keys[0]
+        if strike:  # hit an adjacent weak attacker first, not the lemming on the path
+            for kk, dd in ustep.DELTA.items():
+                m = mons.get((p[0] + dd[0], p[1] + dd[1]))
+                if m and m["name"] in WEAK:
+                    k = kk
+                    break
         d = ustep.DELTA[k]
         nxt = (p[0] + d[0], p[1] + d[1])
         hp = s["stats"]["hp"]
@@ -71,7 +79,7 @@ def main(argv):
         if s["dungeon_level"] != level:
             print("level changed to", s["dungeon_level"])
             return 2
-        if hp - s["stats"]["hp"] >= 0.2 * s["stats"]["hp_max"]:
+        if s["stats"]["hp"] < hp:
             print("hurt", hp, "->", s["stats"]["hp"], s["messages"][-2:])
             return 2
     print("max steps", (s["position"]["x"], s["position"]["y"]))
