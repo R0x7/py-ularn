@@ -72,9 +72,9 @@ def main(a):
             print("explore", r.get("result"), r.get("position"), [(m["name"], m["distance"]) for m in r.get("monsters", [])])
             if r.get("result") == "explored":
                 return 0
-            if r.get("result") not in ("monster_appeared", "monster_adjacent", "found", "max_steps"):
+            if r.get("result") not in ("monster_appeared", "monster_adjacent", "found", "max_steps", "attacked"):
                 return 2
-        elif r.get("result") not in ("monster_appeared", "monster_adjacent", "max_steps"):
+        elif r.get("result") not in ("monster_appeared", "monster_adjacent", "max_steps", "attacked"):
             print("pick_up", r.get("result"), r.get("raw", "")); return 2
     return 0
 
