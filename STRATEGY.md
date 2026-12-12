@@ -16,6 +16,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 |---|---|---|---|
 | 0 | 5 | 1 | 20261212-090846-s2001 (permanent hold via `per`, Umaps cure match) |
 | 1 | 5 | 2 | 20261212-094418-s3005 (Slayer on sleeping princes, stairs climb), 20261212-094418-s3003 (`per` on hold at V5) |
+| 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -109,6 +110,8 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **Never fight while standing on the altar.** The prompt comes back after the fight and the next key answers it: a d2 game's `wd` desecrated and the summoned assassin bug killed it on DL1. The bridge now lets only `p` answer an altar prompt. Buy 1-2 healing potions (900 at d2) before starting the engine.
 - **Wield the target item before running `altar_engine.py`** (it does not wield it; one game spent 30 prayers on the lance).
 - **d2 altar numbers:** dungeon chest +1→+9 in 16-30 prayers; store chest +3→+11 in ~50 (57k); sunsword +0→+11 in ~100 prayers (414k), +12 in ~170 (580k, the cap). The engine takes ~2,000 turns and 12-17k gold of prayers.
+- A gift below rnd(50) can summon a monster: always give at least 50. Rings and belts work just by being carried (there is no "put on"); drop the DEX ring to fall into a pit.
+- The cure is only "a magic potion" until identified, so the bridge's cure lock does not fire: walk with care yourself once you have taken it.
 - **Never send keys while an altar prompt may be up**: a stray `d` desecrates (2,500 turns of Aggravate in one d0 game). Confirm `input.kind == command` before anything else.
 - At d0 a store sunsword went +4 → +11 in ~70 prayers (414k) and +23 in another game (the trading post caps a sale near 580k). Rings reach +9 in 15-25 prayers.
 - Never pray free (`j`) at d3+: it brings centipedes and rust monsters. Never answer "ignore", and never press Esc (that also counts as ignore): it summons a monster 30% of the time and adds up to 450 turns of Aggravate. The prompt takes only `p`, `d`, `i` or Esc, so arriving with too much gold still means giving at least a tenth of it.
@@ -277,6 +280,8 @@ Read stealth at the top of the shaft in town. The landing square is random and c
   - V5 holds about 5 invisible princes at random plus Lucifer; at d1 a prince still hit for 17-43 through Slayer and AC 55, and drained levels. Scout the exit or keep a teleport before taking the cure.
   - **Never step toward him unheld,** and never wait at distance 2.
 - **Right after taking the potion:**
+  - **The d2 win's endgame (best line so far):** with hold running, cast `glo` (globe), `wtw` and drink heroism, *then* `per`: hold, walk-through-walls, invulnerability and heroism all become permanent. Walk home only through wall cells (`tools/wallwalk.py`): invisible princes and trap doors are on floor squares. Where the up stairs are unknown, press **Z** (`tools/zclimb.py`): a teleport kills in rock only when wtw is *not* running (dungeon_obj.oteleport), and always lands on an empty square. 102 presses took it V4 → V2.
+  - Probe Lucifer's square with `sle` or `web` only (he is immune, so nothing is hit and the hold holds); never a damaging spell.
   - If you know permanence, cast it with hold + stealth + wtw + globe all running (the d0 winner did this: the hold carried over to every level climbed, and monsters made on new levels stood still too) (check effects first: Aggravate would become permanent too). Then walk home inside walls; nothing moves unless you hit it.
   - Otherwise, cast globe, keep hold running, and start the climb.
 

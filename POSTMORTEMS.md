@@ -9,6 +9,7 @@ Rules learned here are folded into `STRATEGY.md`.
 |---|---|---|---|
 | 0 | 1 | 2001-2005 | 1 (2001) |
 | 1 | 1 | 3001-3005 | 2 (3003, 3005) |
+| 2 | 1 | 4001-4005 | 1 (4001) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -39,3 +40,17 @@ What changed for the next batch:
 - `ugame.py`: refuses fight/explore under hold and every walking skill with the cure in the volcano; the daemon survives clients that hang up; demon-message locks fire only on new lines.
 - `ustep.py`: `--canned N` routing and `slay`; statues are walkable. New `vgoto.py`, `vexplore.py`, `lance_dive.py` from agents.
 - STRATEGY.md: V1 princes and stealth budget, Lucifer method D, hold-break rules, bottomless V5 pits, the wait key, shop-square keys, d1 altar numbers.
+
+## Difficulty 2, batch 1 (seeds 4001-4005): 1 win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 4001 | **won** | 9,927 | home | 16 | DL3 altar ~420k; lamp `per`; books gave wtw and globe; waited out stealth by Lucifer, hold, probed with `sle`, took the cure; `glo`+`wtw`+heroism then `per` made all permanent; wall-walked and pressed Z 102 times V4 → V2. |
+| 4002 | died | 2,471 | DL1 | 5 | Fought on the altar square; the returning prompt took a `d`: desecration, assassin bug, no healing bought. |
+| 4004 | died | 5,350 | V2 | 16 | Arrived beside a sleeping prince; opened the only other exit, a door: trap-6 Aggravate; stayed lancing in the doorway; second prince, 127 in one blow. |
+| 4003 | died | 9,493 | V2 | 17 | Bumped a prince by the only V1 down stairs; a lair detour ate stealth; life protection revived it once; the prince followed it down the stairs. |
+| 4005 | died | 8,949 | V5 | 17 | V5 map 1 spiral routes need pit crossings; dropped plate to cross (AC 45 → 24); stealth lapsed a few turns; a prince did 194 at the stairs. |
+
+What changed for the next batch:
+- `ugame.py` refuses any non-`p` answer to an altar prompt. New `tools/wallwalk.py` and `tools/zclimb.py` (permanent wtw + hold climb); `ustep.py --through`; `VGOTO_MIN_HP`.
+- STRATEGY.md: the globe/wtw/heroism/`per` endgame and Z climb, V1 stairs first, never let stealth lapse, Aggravate = leave at once, blast volcano doors, stairs are no escape from an awake prince, pit-fall formula and the DEX ring, never fight on an altar, d2 altar and store numbers.
