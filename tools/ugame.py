@@ -74,6 +74,7 @@ def serve(name, record):
     srv.bind(path)
     srv.listen(4)
     lock = None   # why walking skills are refused, after a sign of an unseen monster
+    last_text = ""  # the previous action's reply, so messages still on screen are not new signs
     while True:
         conn, _ = srv.accept()
         with conn:
@@ -98,7 +99,8 @@ def serve(name, record):
             except Exception as e:  # keep the daemon alive for the next call
                 out = {"ok": False, "text": "bridge error: %r" % e}
             if req.get("tool") not in ("get_state", "get_screen", "key_reference"):
-                sign = demon_sign(out["text"])
+                sign = demon_sign(out["text"], last_text)
+                last_text = out["text"]
                 if sign:
                     lock = sign
                     out["text"] = (LOCK_TEXT % sign) + "\n\n" + out["text"]
@@ -123,12 +125,17 @@ DEMON_SIGNS = [('"result": "blocked"', "a walk was blocked by something unseen")
                ("tickle", "a demon shrugged off your hit")]
 
 
-def demon_sign(text):
+def demon_sign(text, previous=""):
+    """Why to lock, or None. A screen message counts only on a line the previous
+    reply did not show (messages stay on screen for several calls)."""
     low = text.lower()
+    old = set(previous.lower().splitlines())
+    fresh = "\n".join(line for line in low.splitlines() if line not in old)
     for needle, why in DEMON_SIGNS:
         if needle == '"result": "blocked"' and "no room to step off" in low:
             continue  # rest/buy could not step off a trap or a shop: no monster
-        if needle.lower() in low:
+        where = low if needle.startswith('"') else fresh  # skill-report keys are always this call's
+        if needle.lower() in where:
             return why
     return None
 
