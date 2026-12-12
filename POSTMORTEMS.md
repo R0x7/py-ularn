@@ -13,6 +13,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 3 | 1 | 5001-5005 | 1 (5004) |
 | 4 | 1 | 6001-6005 | 1 (6002) |
 | 5 | 1 | 7001-7005 | 0 |
+| 5 | 2 | 7011-7015 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -100,3 +101,25 @@ What changed for the replay:
 - `ugame.py` refuses door-opening skills at HP ≤ 20 in the dungeon (`doors_ok` to override). New `cwalk.py` (canned levels without doors); `lemwalk.py` stops on any HP loss.
 - STRATEGY.md: at d5+, never step onto unvisited volcano floor (wall-walk, pits, Z, or probe with `sle`/`web`); no lemming melee at low to-hit; sell chests early; the orb of enlightenment does not show demons (only the Eye of Larn).
 - The agent prompt opens with the first-5,000-turns rules.
+
+## Difficulty 5, batch 2 (seeds 7011-7015): no win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 7013 | died | 11,065 | V4 | 15 | Held the cure. DL1 altar engine (sunsword +13 sold for 580k), lance, CL16. On V5 Lucifer was lured off the cure with `drl` plus a one-turn hold lapse. Both teleports left it on V5; a canned door gave Aggravate; it was boxed in on V4 six squares from the stairs; a prince killed it. Broke the floor rule (it had no `sle`, `web` or `wtw`). |
+| 7012 | stranded | 15,460 | V3 | 10 | AC 28, lance, 441k banked. It knew no `sle`, `web` or `wtw`, so the floor rule left no legal move on V1. A teleport scroll sent it to V3, from where no teleport reaches town. The permission check refused both the walk and `end_game`; the decision is with the user. |
+| 7011 | died | 2,933 | DL4 | 3 | AC 8 by T1000 (diamond and scarab sold), then two unknown teleport traps in a row (DL1 to DL3 to DL4). A rust monster took AC 8 to 1. |
+| 7015 | died | 2,417 | DL3 | 2 | A teleport trap on a sealed canned DL1 (the only exit) sent it to DL3 at CL1; two zombies sandwiched it in the map-1 spiral. |
+| 7014 | died | 778 | DL1 | 1 | Dark canned DL1 at 0 SP with lemmings trailing; a jackal. |
+
+What changed for the next batch:
+- STRATEGY.md:
+  - Stay on DL1 until CL5+ / AC 8+.
+  - The DL1 entrance is a safe firing spot (monsters do not follow you off a level).
+  - Teleport-trap and volcano-teleport odds.
+  - The melee to-hit formula; zombie and rust-monster numbers.
+  - **Learn `sle`, `web` or `wtw` before the volcano**: read every DL1-3 book, and buy the store book, which is level 2 (1 in 4 for `sle` or `web`).
+  - Find the V5 up stairs before taking the cure; carry 4+ teleports.
+  - The `drl` Lucifer lure.
+- The agent prompt forbids overwriting another agent's tool.
+- New tools: `cexplore.py`, `dexplore.py`, `lemfarm.py`, `holdwalk.py`.
