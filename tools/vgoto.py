@@ -1,6 +1,6 @@
 """Walk to X,Y with tools/ustep.py, handling the routine interruptions.
 
-    python tools/vgoto.py GAME X Y [--avoid X,Y ...] [--nokill]
+    python tools/vgoto.py GAME X Y [--through] [--avoid X,Y ...] [--nokill]
 
 Loops ustep.py goto. On an item prompt on the way it answers 'i' (ignore) and goes on;
 when a VISIBLE non-demon monster stands on the next square it strikes it once with
@@ -19,7 +19,7 @@ import ugame  # noqa: E402
 G, X, Y = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 rest = sys.argv[4:]
 NOKILL = '--nokill' in rest
-avoid = [a for a in rest if a != '--nokill']
+avoid = [a for a in rest if a != '--nokill']  # '--through' passes on to ustep.py: plan through visible sleepers and lance them
 KEYS = {(-1, 0): 'h', (1, 0): 'l', (0, -1): 'k', (0, 1): 'j', (-1, -1): 'y', (1, -1): 'u', (-1, 1): 'b', (1, 1): 'n'}
 
 
@@ -30,11 +30,14 @@ def st():
 
 s = st()
 lvl = s['dungeon_level']
+sys.path.insert(0, '/home/user/py-ularn/tools')
+from ustep import new_messages  # noqa: E402
 for i in range(40):
+    before = s['messages']
     out = subprocess.run(['python', '/home/user/py-ularn/tools/ustep.py', 'goto', G, str(X), str(Y)] + avoid,
                          capture_output=True, text=True).stdout
     s = st()
-    m = ' '.join(s['messages'][-3:]).lower()
+    m = ' '.join(new_messages(before, s['messages'])).lower()  # only lines this step added (old demon lines are stale)
     p = (s['position']['x'], s['position']['y'])
     if s['dungeon_level'] != lvl:
         print('STOP level changed'); sys.exit(2)

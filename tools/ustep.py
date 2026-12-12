@@ -10,6 +10,8 @@
         prompt, or showed a hit/attack message.
     python tools/ustep.py goto GAME X Y [--avoid ...] [--unknown]
         path, then walk it.
+    --through    (with path/goto) plan through visible monsters (goto still stops
+        before one; tools/vgoto.py --through strikes it).
     --canned N   (with path/goto) plan over canned Umaps map N (see umatch.py)
         instead of only the cells you have seen: its walls are walls, the rest
         is floor. Use once umatch has matched the level.
@@ -39,10 +41,10 @@ def state(game):
     return json.loads(out["text"])
 
 
-def path(s, goal, avoid=(), unknown=False, grid=None):
+def path(s, goal, avoid=(), unknown=False, grid=None, through=False):
     grid = grid or s["map"]
     start = (s["position"]["x"], s["position"]["y"])
-    blocked = {(m["x"], m["y"]) for m in s["monsters"]} | set(avoid)
+    blocked = (set() if through else {(m["x"], m["y"]) for m in s["monsters"]}) | set(avoid)
     blocked |= {(o["x"], o["y"]) for o in s["objects"]
                 if any(w in o["name"].lower() for w in AVOID_WORDS)}
     blocked.discard(goal)
@@ -139,7 +141,7 @@ def main(argv):
             import umatch
             grid = ["".join("#" if ch == "#" else "." for ch in row)
                     for row in umatch.load_maps()[int(argv[argv.index("--canned") + 1])]]
-        p = path(state(game), (int(argv[2]), int(argv[3])), avoid, unknown, grid)
+        p = path(state(game), (int(argv[2]), int(argv[3])), avoid, unknown, grid, "--through" in argv)
         if p is None:
             print("no known path")
             return 1
