@@ -183,6 +183,13 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - The Eye of Larn exists only on DL15.
   - V3 and V4 have only pits, no down stairs; save the mapping scrolls for V5's random up stairs.
   - `d7g5_trapwalk` stops at open doors: open each door by hand, `^`-check, then step on.
+- **After a bump-miss on an invisible prince (10015, V5, CL16):**
+  - Never cast a bolt or cone along a line that passes that square: `cld` wakes and hurts princes.
+  - A prince you hit becomes the last monster hit and hunts within x−6..x+7, y−4..y+5. Wait 8+ columns and 5+ rows away.
+  - Re-run your BFS with that square blocked. Sleeping princes seal chokepoints: V2 map 11 at 64,5, and the V4 map 14 pit pocket at 51,11.
+  - `cld` blasts closed doors open (88% at CL16) for 1 SP without rolling the door trap; failed hand opens can roll aggravate.
+  - V5 map 0's cure room is reached only via door 63,6, then 63,3, then the row 1-2 strip, which joins the rest only at door 3,3.
+  - `mle` passes through xvarts but still marks them as the last monster hit.
 - **Volcano pits and rests (10001, died V4 at CL16):**
   - A pit fall does up to 3×level+3: V3 → V4 did 52 of 85. Cast `hld` before stepping on and again on landing.
   - Pressing `.` on a pit re-rolls the fall each turn.

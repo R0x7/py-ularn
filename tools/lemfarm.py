@@ -14,6 +14,8 @@ other non-lemming within 3 squares, a prompt; exit 0 at CL N or MAXTURNS.
 --fortress: keep farming while a non-lemming is near as long as every open neighbour holds a
 lemming (a map corner in town, 3 neighbours, is such a fortress). Map edges count as walls.
 --breedfill: also swing with 1-2 open neighbours while no non-lemming is within 3 (breeding refills them).
+--gap N: with --breedfill, the most open (lemming-free) neighbours to still swing with (default 2).
+--maxidle N: stop after N waits in a row with nothing to swing at (default 60; d8i2 lost 1,500 turns idling).
 Only uses get_state.
 """
 import json
@@ -39,6 +41,9 @@ def main(a):
     cl = int(a[a.index("--cl") + 1]) if "--cl" in a else 99
     fortress = "--fortress" in a
     breedfill = "--breedfill" in a
+    gap = int(a[a.index("--gap") + 1]) if "--gap" in a else 2
+    maxidle = int(a[a.index("--maxidle") + 1]) if "--maxidle" in a else 60
+    idle = 0
     s = state(g)
     t0 = s["turns"]
     while s["turns"] - t0 < n:
@@ -68,11 +73,15 @@ def main(a):
             lem = [c for c in opn if c in mons and mons[c]["name"] == "lemming"]
             # --breedfill: with only lemmings near, swing even with a gap: a bred lemming fills the gap
             # (lemmings next to you never move, so a gap behind them can stay open for ever)
-            if lem and (len(lem) == len(opn) or (breedfill and len(opn) - len(lem) <= 2 and not bad)):
+            if lem and (len(lem) == len(opn) or (breedfill and len(opn) - len(lem) <= gap and not bad)):
                 c = lem[0]
                 k = KEYS[(c[0] - x, c[1] - y)]
             else:
                 k = "."
+        idle = idle + 1 if k == "." else 0
+        if idle > maxidle:
+            print("idle", maxidle, "turns: nothing to swing at")
+            return 2
         ugame.request(g, "send_keys", {"keys": k})
         s2 = state(g)
         if s2["stats"]["hp"] < hp:

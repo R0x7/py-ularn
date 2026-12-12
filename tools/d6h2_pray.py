@@ -1,6 +1,9 @@
 """Altar prayer loop with no walking skills (works at max HP <= 20 and without stealth).
 
-    python tools/d6h2_pray.py GAME N ONKEY OFFKEY [--gift G | --auto]
+    python tools/d6h2_pray.py GAME N ONKEY OFFKEY [--gift G | --auto] [--near N]
+
+--near N: stop if a non-lemming is within N squares (default 3; use 1 under stealth with a
+known sleeper close by, since prayers never wake it).
 
 Stand on the altar square (prompt up) or on the square from which ONKEY steps onto it;
 OFFKEY steps back off. Each prayer: answer 'p', 'm', the gift (default 50), then step off
@@ -41,6 +44,7 @@ def free_off(s, pref):
 def main(a):
     g, n, on, off = a[0], int(a[1]), a[2], a[3]
     gift = int(a[a.index("--gift") + 1]) if "--gift" in a else 50
+    near = int(a[a.index("--near") + 1]) if "--near" in a else 3
 
     def st():
         t = ugame.request(g, "get_state", {})["text"]
@@ -69,7 +73,7 @@ def main(a):
         gold = s["stats"]["gold"]
         if "--auto" in a:   # gift = max(50, gold before paying / 10, rounded up)
             gift = max(50, -(-gold // 10))
-        bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= 3]
+        bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= near]
         if gold < gift or gift * 10 < gold or bad or s["stats"]["hp"] < hp:
             print("stop before prayer: gold", gold, "monsters", [(m["name"], m["distance"]) for m in bad],
                   "hp", s["stats"]["hp"]); rc = 2; break
