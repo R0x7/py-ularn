@@ -88,7 +88,11 @@ def main():
                            and (x+ex, y+ey) not in occ)
                 # stay off edges and out of lemming pockets: both trap you; a d=1 step (one blow) beats a trap
                 openn = reach(m, (x, y), set(mons) | {(px, py)}) >= 15
-                score = (openn, min(d, 3), min(free, 5), min(edge, 4), k == last)
+                # off the edge (3+) before free space: d5 seed 7033 was pinned at town's west edge (0,4)
+                cx = sum(q[0] for q in mons) / len(mons)
+                cy = sum(q[1] for q in mons) / len(mons)
+                spread = max(abs(x - cx), abs(y - cy))  # away from the pack, not only the nearest
+                score = (openn, min(d, 3), min(edge, 3), min(free, 5), spread, k == last)
                 if best is None or score > best[0]:
                     best = (score, k)
             if best is None:
