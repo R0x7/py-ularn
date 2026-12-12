@@ -19,7 +19,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 2 | 5 | 1 | 20261212-103947-s4001 (`per` over hold + wtw + globe + heroism, then Z through walls) |
 | 3 | 5 | 1 | 20261212-111100-s5004 (DL2 altar ~900k, Lucifer marked with `sle` + two holds, V4 express elevator to town) |
 | 4 | 5 | 1 | 20261212-115913-s6002 (two DL1 altars, sunsword +12; Lucifer marked with polymorph, led away, teleport, cure taken unheld) |
-| 5 | 20 so far | 0 | (in progress: see POSTMORTEMS.md) |
+| 5 | 25 | 1 | 20261212-165815-s7042 (DL2 altar, Vorpal +9 sold for 335k, lance; ~25 V1 sleepers lanced under stealth; pulverization detour round a V2 prince; pits V3-V5 with mapping; V5 sleepers cleared, Method D + spell extension) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -120,6 +120,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **d5: stop dungeon dives at about DL10.** An invisible type IV demon lord on DL12 did 67 in one blow through AC 35 and killed a CL15 Rogue with 69 HP (seed 7043). DL6-12 random levels have trap doors, and each fall lengthens the climb back. Take XP from sleeping V1-V3 lairs under stealth instead.
 - **Hold, then swing:** cast `hld` with a dragon or spirit naga adjacent, then lance it until it dies (misses do not break the hold). `lance_dive.py` fights without holding, and red and platinum dragons took full HP to 19-25 four times. A drained lance prays back (-3 → +9 in about 50 prayers), so lancing rust monsters and disenchantresses and repairing at an altar is cheaper than fleeing. Buy identify (3,400) before drinking unknown potions at full HP: one game wasted 3 healing potions that way.
 - The d5 money line that works: read unknown DL1 scrolls early (enlightenment found the altar) → found chest to +9 (~15 prayers) → store amulet of invisibility +5 → +21 (617k, the sale cap) → lance by T5,550.
+- **A miss never wakes a sleeper; only a hit does** (hitm sets STEALTH_AWAKE). Under stealth you can swing at a sleeping monster until you hit, and with the lance one hit kills. Before the cure grab, clear every sleeper inside your movement window: they all move on the turn stealth ends.
+- **Pulverization crumbles a wall cell** on V1/V2. Aimed diagonally at the wall beside a prince who plugs a 1-wide corridor, it opens a way round him (d5 win).
+- At full HP each potion of healing adds +1 max HP (the store had 5 at 900 each). An invisible arrow trap fires again after every action on its square, so step off at the first hit. Pit falls re-trigger if you press `.` on the pit, and a V4 fall does up to rnd(60), so have 60+ HP first.
 - **The town lemming plague at d5 comes from your own flights.** Never climb to town with a lemming adjacent. Sell gems at the bank at once (before T500), while town is clear: lemmings next to you shut the bank and the trading post. In one d5 game 70 lemmings held town by T600.
 - **Lemming fortress (seed 7022, CL1 → CL7 with no damage):** stand where all 8 neighbours are lemmings or wall. Nothing else can reach you, and a swing cannot breed without a free square. `tools/lemfarm.py --fortress --breedfill` farms it. It cost about 900 turns per level at CL5-7.
 - Hobgoblins hit for 4-7 at AC 3 at d5. At CL6+ a missile pierces a lemming and kills what stands behind it.

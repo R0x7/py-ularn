@@ -16,6 +16,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 5 | 2 | 7011-7015 | 0 |
 | 5 | 3 | 7021-7025 | 0 |
 | 5 | 4 | 7031-7035 | 0 |
+| 5 | 5 | 7041-7045 | 1 (7042) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -166,3 +167,28 @@ What changed for the next batch:
 - `ugame.py` refuses 2+ `.` keys in one call while you are hurt (use `rest`).
 - `d5i2_kite.py` avoids dead ends and map edges and moves away from the pack.
 - `web` + lance = a 1-SP kill of any adjacent non-demon; `d5j4_webloop.py` uses it for dungeon exploring.
+
+## Difficulty 5, batch 5 (seeds 7041-7045): 1 win
+
+The first d5 win, on the 25th d5 game.
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 7042 | **won** | 19,065 | home | 17 | DL2 altar: Vorpal Blade prayed to +9 and sold for 335k, then the lance, raise level, AC 39. Lanced about 25 V1 sleepers under stealth (CL7 → 15). Healing potions drunk at full HP for max HP. Pulverization opened a detour round a prince plugging a V2 corridor. Pits from V3 to V5, with mapping on each level. On V5, teleported away from a prince, lanced all 16 sleepers near the cure, then Method D (step into Lucifer's window as stealth ends; hold plus spell extension), the cure, and the climb out by stairs and shaft. Score 768,681. |
+| 7043 | died | 14,916 | DL12 | 15 | 617k engine, lance, AC 35; dived to DL13. An invisible type IV demon lord hit for 67 of 69 HP on DL12. |
+| 7045 | died | 1,458 | DL1 | 1 | A rest loop went on through monster_adjacent and hurt; a jackal. |
+| 7044 | died | ~450 | DL1 | 1 | Opened the trapped door of the map-19 stairs room by hand at 12/12 HP: shock 19. |
+| 7041 | died | 775 | town | 1 | Carried found ring mail unworn; missed a kobold three times; a jackal and a gnome pinned it at the map edge. |
+
+What changed:
+- `ugame.py`:
+  - refuses send_keys that open or walk into a closed door at HP ≤ 20 in the dungeon;
+  - refuses a second `rest` right after one stopped for a monster or a hit;
+  - no longer counts a spell cast (`chld`) as movement keys.
+- `umatch.py` skips the bottom border row, and its self-check is fixed.
+- STRATEGY.md:
+  - wear found armour at once; stop dungeon dives at about DL10;
+  - hold, then swing; lance repair at altars;
+  - a miss never wakes a sleeper;
+  - pulverization detours; healing potions at full HP;
+  - the winning line.
