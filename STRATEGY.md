@@ -140,6 +140,13 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - The stair prompt comes back after every action on the stair square and swallows cast keys (send `s` first).
 - No altar on DL1-3 means no engine: two treasure-finding potions (800 each) confirm it cheaply.
 - **Under the starting stealth, loot with `pick_up` (one call per item), never the `explore` skill:** explore spent 141 stealth turns mapping and picked up nothing. Run one skill call per shell call and read its result. The bridge now refuses every walking skill and key after an HP drop until you call get_state. An awake jackal can be beside the DL1 arrival square from turn 0. With 0 SP and 6 HP or less, go back up rather than kite. Before fleeing into a 1-wide corridor, check that no lemming is coming the other way. Answering an item prompt with `t` costs no extra turn.
+- **d6 volcano:**
+  - A prince blow is about 131: a CL14 character at 66 max HP died in one turn on V1, the turn stealth was gone. Raise max HP well past 130 first (healing potions at full HP, raise level, CON) and never be in the volcano without stealth.
+  - A V1 teleport can land on V1 again: map V1 on arrival and know its shaft up before spending the kit.
+  - Z is no way home: it drifts deeper, at about 51% death from V1.
+  - Haste does not stretch stealth, and a forward time warp read under stealth burned 100 stealth turns. Read time warps before stealth.
+  - Opening a door averages 2.75 tries (up to 10), so budget 3 stealth turns per door.
+  - `tools/d6h1_sneak.py` explores under stealth without opening doors.
 - **The town lemming plague at d5 comes from your own flights.** Never climb to town with a lemming adjacent. Sell gems at the bank at once (before T500), while town is clear: lemmings next to you shut the bank and the trading post. In one d5 game 70 lemmings held town by T600.
 - **Lemming fortress (seed 7022, CL1 → CL7 with no damage):** stand where all 8 neighbours are lemmings or wall. Nothing else can reach you, and a swing cannot breed without a free square. `tools/lemfarm.py --fortress --breedfill` farms it. It cost about 900 turns per level at CL5-7.
 - Hobgoblins hit for 4-7 at AC 3 at d5. At CL6+ a missile pierces a lemming and kills what stands behind it.

@@ -1,10 +1,11 @@
 """Dungeon (not volcano) clear-and-loot loop for a lance wielder with high AC.
 
-    python tools/d6h2_dlloop.py GAME [ROUNDS] [--minhp 0.7] [--noexplore] [--nopick]
+    python tools/d6h2_dlloop.py GAME [ROUNDS] [--minhp 0.7] [--noexplore] [--nopick] [--skip X,Y;..] [--nounknownpotions]
 
 Each round, in order:
-  1. a monster adjacent: a lemming is shot with `mle` (no breeding; needs SP and a known mle),
-     anything else is struck once with its direction key (the lance kills any non-demon);
+  1. a monster adjacent: if you know `web` it is cast at it (with the lance wielded, web kills any
+     non-demon except dragons/cubes/ice lizards/stalkers for 1 SP, no to-hit roll, lemmings do not split);
+     else a lemming is shot with `mle`; anything else is struck once with its direction key;
   2. else pick_up (everything known; junk you dropped is skipped via --skip X,Y;X,Y);
   3. else explore (doors_ok, max 200 steps).
 STOPS (exit 2): HP below --minhp of max (checked after every call), an unseen attacker,
@@ -23,6 +24,10 @@ import ugame  # noqa: E402
 
 DIRS = {(-1, 0): "h", (1, 0): "l", (0, -1): "k", (0, 1): "j", (-1, -1): "y", (1, -1): "u", (-1, 1): "b", (1, 1): "n"}
 AVOID = {"rust monster", "disenchantress", "gelatinous cube"}
+JUNK = ("fortune cookie", "leather armor", "ring mail", "studded", "forgetfulness", "gold detection",
+        "haste monsters", "undead protection", "dagger", "spear", "flail", "battle axe", "blank paper",
+        "potion of water", "dizziness", "blindness", "confusion", "potion of poison", "potion of sleep",
+        "monster healing", "create monster", "boulder", "ring of protection")
 
 
 def main(a):
@@ -53,6 +58,13 @@ def main(a):
         if s["dungeon_level"] != lvl:
             print("level changed", s["dungeon_level"]); return 2
         if s["input"]["kind"] != "command":
+            ans = s["input"].get("answers", [])
+            if "s" in ans and "stay here" in s["messages"][-1]:   # standing on stairs: the prompt comes back
+                ugame.request(g, "send_keys", {"keys": "s"})
+                continue
+            if "t" in ans and "i" in ans and "take it" in s["messages"][-1]:   # an item under you
+                ugame.request(g, "send_keys", {"keys": "i"})
+                continue
             print("prompt", s["messages"][-2:], s["input"]); return 2
         if st_["hp"] < minhp * st_["hp_max"]:
             print("low hp", st_["hp"], st_["hp_max"]); return 2
@@ -68,10 +80,14 @@ def main(a):
             d = DIRS[(m["x"] - x, m["y"] - y)]
             if m["name"] in AVOID:
                 print("AVOID adjacent", m["name"]); return 2
-            if m["name"] == "lemming" and st_["spells"] >= 1:
+            webok = any(k.startswith("web") for k in s.get("known_spells", [])) and not any(
+                w in m["name"] for w in ("dragon", "cube", "ice lizard", "stalker", "hell hound"))
+            spell = "web" if webok else ("mle" if m["name"] == "lemming" else None)
+            if spell and st_["spells"] >= 1 and True:
+                hp = st_["hp"]
                 o = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ugame.py"),
-                                    "cast", g, "mle", d], capture_output=True, text=True).stdout
-                print("mle lemming", o.strip().split("\n")[-1][:60])
+                                    "cast", g, spell, d], capture_output=True, text=True).stdout
+                print(spell, m["name"], o.strip().split("\n")[-1][:60])
             else:
                 hp = st_["hp"]
                 ugame.request(g, "send_keys", {"keys": d})
@@ -86,17 +102,19 @@ def main(a):
                      and not any(w in o["name"].lower() for w in
                                  ("altar", "trap", "pit", "door", "elevator", "teleport", "throne", "staircase",
                                   "fountain", "mirror", "statue", "entrance", "shaft", "chest"))]
+            items = [o for o in items if not any(j in o["name"].lower() for j in JUNK)
+                     and not ("--nounknownpotions" in a and o["name"] == "a magic potion")]
             if items:
-                res = skill("pick_up", {"doors_ok": True})
+                o = min(items, key=lambda o: o["distance"])
+                res = skill("pick_up", {"doors_ok": True, "x": o["x"], "y": o["y"]})
                 tk = [t["name"] for t in res.get("taken", [])]
-                print("pick_up", res.get("result"), tk)
+                print("pick_up", o["name"], res.get("result"), tk)
                 if res.get("result") == "pack_full":
                     print("pack full"); return 2
-                if res.get("result") in ("done", "monster_appeared", "monster_adjacent", "attacked", "hurt"):
-                    if res.get("result") == "done" and not tk:
-                        skip |= {(o["x"], o["y"]) for o in items}
+                if res.get("result") in ("monster_appeared", "monster_adjacent", "attacked", "hurt") \
+                        or (res.get("result") == "done" and tk):
                     continue
-                skip |= {(o["x"], o["y"]) for o in items}
+                skip.add((o["x"], o["y"]))   # could not take it: do not try again
                 continue
         if "--noexplore" in a:
             print("nothing to pick up"); return 0
