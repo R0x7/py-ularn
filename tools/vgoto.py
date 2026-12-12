@@ -6,10 +6,11 @@ Loops ustep.py goto. On an item prompt on the way it answers 'i' (ignore) and go
 when a VISIBLE non-demon monster stands on the next square it strikes it once with
 its direction key (lance), unless --nokill. Stops (exit 2) on: demon/tickles/
 'missed the' a monster the map does not show, HP below 70%, level change,
-an unexpected prompt at the goal (stairs, altar... left for you), or no path.
+(env VGOTO_MIN_HP=0.5 to change the 70%), an unexpected prompt at the goal (stairs, altar... left for you), or no path.
 Uses only get_state (what the player sees).
 """
 import json
+import os
 import subprocess
 import sys
 
@@ -43,7 +44,7 @@ for i in range(40):
         print('STOP level changed'); sys.exit(2)
     if any(w in m for w in ('demon', 'tickles', 'lucifer')) or any(not a.get('seen', True) for a in s.get('attacked_by') or []):
         print('STOP demon sign', s['messages'][-3:]); sys.exit(2)
-    if s['stats']['hp'] < 0.7 * s['stats']['hp_max']:
+    if s['stats']['hp'] < float(os.environ.get('VGOTO_MIN_HP', '0.7')) * s['stats']['hp_max']:
         print('STOP hp', s['stats']['hp']); sys.exit(2)
     if p == (X, Y):
         print('arrived', p, s['messages'][-1], s['input']['kind']); sys.exit(0)
