@@ -12,6 +12,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 2 | 1 | 4001-4005 | 1 (4001) |
 | 3 | 1 | 5001-5005 | 1 (5004) |
 | 4 | 1 | 6001-6005 | 1 (6002) |
+| 5 | 1 | 7001-7005 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -84,3 +85,18 @@ What changed for the next batch:
 What changed for the next batch:
 - `ugame.py` refuses volcano walking skills when stealth is under 40 turns, and `ignore_monsters` walks in the volcano without stealth (both d4 volcano deaths). `vexplore.py` stops at low stealth; new `lemwalk.py`.
 - STRATEGY.md: the d4 opening (armour first, wall-gap farm, rest behind pits), a reflected missile does not mark Lucifer, method F, the exit from the cure square, the amulet past +9.
+
+## Difficulty 5, batch 1 (seeds 7001-7005): no win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 7001 | died | 17,390 | V4 | 17 | Two DL1 altars, ~650k, `per` on stealth; a frontier step onto unvisited V4 floor bumped a sleeping prince: 235 in one turn at 73 HP. |
+| 7002 | died | 15,448 | V4 | 17 | DL1 altar, AC 35, sunsword +15; lanced DL2-8 and V1; four lucky misses on sleeping princes, the fifth bump hit; one turn from 62 HP. |
+| 7004 | stopped | 25,786 | DL4 | 7 | Lemming plague from melee, a low altar gift, rust, thieves; too weak and too late to reach V5. |
+| 7005 | died | 4,901 | DL1 | 6 | Sat at AC 2 on 227 gold for 4,500 turns; a kobold among its own lemmings. |
+| 7003 | died | 85 | DL1 | 1 | `explore` opened a trapped door on a canned DL1: 18 from 12 HP. |
+
+What changed for the replay:
+- `ugame.py` refuses door-opening skills at HP ≤ 20 in the dungeon (`doors_ok` to override). New `cwalk.py` (canned levels without doors); `lemwalk.py` stops on any HP loss.
+- STRATEGY.md: at d5+, never step onto unvisited volcano floor (wall-walk, pits, Z, or probe with `sle`/`web`); no lemming melee at low to-hit; sell chests early; the orb of enlightenment does not show demons (only the Eye of Larn).
+- The agent prompt opens with the first-5,000-turns rules.
