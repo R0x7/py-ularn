@@ -106,6 +106,12 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - A door whose open has already failed once has lost its trap.
 - Budget for half your missiles fizzling at INT 12 (4 of 7 in one d5 game).
 - `tools/cexplore.py GAME MAP` explores a canned level from its Umaps map and never steps onto a closed door.
+- **Stay on DL1 until CL5+ and AC 8+ at d5.** Two d5 replay games died after unknown teleport traps threw them deeper (DL1→DL3, then DL3→DL4). Explore tools walk onto unknown traps, so new ground is the risk.
+- Melee to-hit is `rnd(20) < monAC + CL + DEX + WC/4 − 12 − k` (the monster's AC is already lowered by k), with a flat ~7% floor (monster.py:1235). Work it out before you plan to finish anything in melee at d5.
+- A d5 rust monster has about 33 HP and strips the shield and then the armour (AC 8 → 1 in one game). Fight it only from range with SP to spare; otherwise leave the level.
+- Dumb monsters move to the adjacent square nearest you in straight-line distance. One that trails you never attacks while each step leaves you 2 squares away. Take corridor corners diagonally. In rooms they catch you. They cannot pass closed doors.
+- Slow monsters (troglodyte, hobgoblin) do nothing on odd turns. Using an item you have just stepped onto, while 2+ squares from every monster, costs no blow.
+- Cheap early AC: at d5 a diamond (2,000 gold) and a scarab (1,500) bought chain mail, a shield and a healing potion by T1000, giving AC 8.
 - `tools/dexplore.py` explores the dungeon without opening doors (refuses below full SP).
 - **Gold → armour first.** Pick up every gold pile, potion and scroll (`explore` ignores items: use `pick_up`). First town trip at 100+ gold: studded leather (100), then ring mail (400), chain (850), shield (1,500). Then lemming-farm.
 - **Never melee lemmings while your to-hit is low** (CL1-7, WC 0-3 at d4+): every swing that does not kill breeds one 41% of the time, so swinging makes a plague (two d5 games lost 10,000 turns this way). Missile straight lines of them; standing still is safe (adjacent lemmings do not move, so they do not breed). Never read unknown scrolls in town (aggravate drags every town lemming to you).
