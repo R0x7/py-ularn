@@ -293,6 +293,22 @@ def volcano_rest_guard(state):
             "pass \"bottom_ok\": true to override.")
 
 
+def unknown_guard(state, keys):
+    """Refuse reading/quaffing an unidentified scroll or potion in the volcano: aggravate
+    woke a red dragon and two purple worms next to d8 seed 10006 (CL16, died through life
+    protection), and unknown scrolls killed or stranded earlier games too."""
+    if not str(state.get("dungeon_level", "")).upper().startswith("V") or len(keys) < 2 \
+            or keys[0] not in "rq":
+        return None
+    for entry in state.get("inventory") or []:
+        e = entry.strip()
+        if e.startswith(keys[1] + ")") and e.rstrip().endswith(("a magic scroll", "a magic potion")):
+            return ("%s is unidentified and you are in the volcano: aggravate monsters, teleport or "
+                    "a direction prompt here has killed games. Carry it to town; pass "
+                    "\"unknown_ok\": true to override. (The cure also shows as 'a magic potion'.)" % e)
+    return None
+
+
 def bottom_guard(state, keys):
     """Refuse waiting on V5 or DL15: a hidden trap door re-rolls 4 in 17 every turn you stand
     on it (object.py:694, called each loop in ularn.py), and on the bottom level it is instant
@@ -316,6 +332,8 @@ def move_guard(state, args):
         return None
     keys = args.get("keys", "")
     why = None if args.pop("bottom_ok", None) else bottom_guard(state, keys)
+    if not why and not args.pop("unknown_ok", None):
+        why = unknown_guard(state, keys)
     if why:
         return why
     if keys[:4] == "cply" and not args.get("ply_ok"):

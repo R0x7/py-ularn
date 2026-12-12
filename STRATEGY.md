@@ -196,6 +196,11 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - Save your last SP for the awake threat; walk past sleepers under stealth.
   - Slow monsters act only on even turns, and you can set parity with `.` before stepping onto the entrance.
   - The d8 hobgoblin has 7 HP and blows of 5-9 that always land, so it is 2 blows to kill a CL1 Rogue.
+- **Never read or quaff unknowns in the volcano** (10006, CL16): aggravate woke a red dragon and two purple worms beside a cleared lair. The bridge now refuses it unless `unknown_ok`.
+  - With hold running and 2+ awake monsters adjacent, walk away or teleport. Lancing one ends the hold, and the others' free blows (~112 at d8) went straight through life protection.
+  - A `per` book can turn up on V1-V3: cast it with stealth, dex, str and charm running and all four become permanent.
+  - See invisible does not reveal demon princes; only the Eye of Larn does.
+  - The College cost 8,500 turns at d8.
 - **Bessman's flailing hammer sets INT to 3 while carried** (player.py:994), so spells then fail about 85% of the time. `dexplore` and `sneak` pick it up silently, and 10007 died casting into fizzles. The bridge now warns on an INT drop of 3 or more. Bank the hammer, or wield it for melee. It is also the best altar-engine item (+9 sells for ~314k). Remove curse ends a running Aggravate.
 - **Mirrors reflect your magic** (spell.py:1387 for bolts, :553 for direct spells such as sle and web). A mirror shows as '=' like a ring, and a monster standing on one hides it. Before any directional cast or direction-prompt scroll, check `objects` along the line for "mirror". 10002 died at full 30 HP to its own pulverization. Read unknown scrolls only in town, at every CL. If a direction prompt appears in the dungeon, aim at bare wall with no objects on the line.
 - **d8 melee is at the 5/71 floor** (about 7%) for CL1-6. Lemming farming pays only under giant strength (CL1→5 in 1,500 turns), and gave almost nothing once it ended. Ring mail plus protection (AC 7) makes jackal, kobold and gnome blows 0. Canned DL1 corridors hide trap doors, so `travel_to` over unvisited corridor can drop you a level.
