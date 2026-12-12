@@ -112,8 +112,10 @@ def main(argv):
         msgs = " ".join(s["messages"][-4:])
         if s["dungeon_level"] != lvl:
             print("STOP: level changed to", s["dungeon_level"], msgs); return 2
-        if any(w in msgs for w in ("You hit", "You missed", "demon", "tickles")) and (s["position"]["x"], s["position"]["y"]) == p:
-            s = cast_hold(G)
+        new = " ".join(s["messages"][-2:]) if "died" in s["messages"][-1] else s["messages"][-1]  # this step's own message
+        if any(w in new for w in ("You hit", "You missed", "demon", "tickles")) and (s["position"]["x"], s["position"]["y"]) == p:
+            if any(w in new for w in ("You hit", "tickles", "died")):  # a miss leaves the hold running: save the SP
+                s = cast_hold(G)
             print("STOP: bumped something unseen at", nxt, "-> recast hold:", hold_left(s), msgs); return 2
         if s["stats"]["hp"] < hp:
             print("STOP: HP loss", hp, "->", s["stats"]["hp"], msgs); return 2
