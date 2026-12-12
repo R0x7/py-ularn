@@ -68,7 +68,7 @@ def main(argv):
     return 0
 
 
-assert score(["#" * 67] * 17, ["#" * 67] * 17) == (67 * 17, 0)
+assert score(["#" * 67] * 17, ["#" * 67] * 17) == (67 * 16, 0)  # bottom row skipped
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

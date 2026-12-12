@@ -230,6 +230,8 @@ def move_guard(state, args):
     if (state.get("input") or {}).get("kind") != "command":
         return None
     keys = args.get("keys", "")
+    if keys[:1] == "c" and len(keys) >= 4:
+        keys = keys[4:]  # "c" + a 3-letter spell code (e.g. "chld") is a cast, not moves
     st = state.get("stats") or {}
     if keys.count(".") >= 2 and st.get("hp", 0) < st.get("hp_max", 0):
         return ("%d wait keys in one call while hurt (%d/%d HP): an unseen arrival gets free blows (d5 seed "
