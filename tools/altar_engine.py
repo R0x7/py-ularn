@@ -88,8 +88,13 @@ def pray(n, a, adj):
 
 
 def refill(pile, adj, keep=500):
-    call('travel_to', {'x': pile[0], 'y': pile[1], 'ignore_monsters': True})
     s = st()
+    for _ in range(6):  # a far monster coming into view stops travel_to: go on unless one is adjacent or HP fell
+        hp = s['stats']['hp']
+        call('travel_to', {'x': pile[0], 'y': pile[1], 'ignore_monsters': True})
+        s = st()
+        if pos(s) == pile or s['stats']['hp'] < hp or [x for x in s['monsters'] if x['distance'] <= 1]:
+            break
     if pos(s) != pile:
         return 'did not reach pile'
     g = s['stats']['gold']
