@@ -15,6 +15,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | Difficulty | Games | Wins | Winning run |
 |---|---|---|---|
 | 0 | 5 | 1 | 20261212-090846-s2001 (permanent hold via `per`, Umaps cure match) |
+| 1 | 5 | 2 | 20261212-094418-s3005 (Slayer on sleeping princes, stairs climb), 20261212-094418-s3003 (`per` on hold at V5) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -56,6 +57,8 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - `tools/ustep.py`: BFS path over known squares round monsters, altars, traps, doors; `walk` one key per call, stopping on any surprise. Use it for every volcano step with the cure.
 - `tools/umatch.py GAME`: match the known map against the canned Umaps levels; on V5 it gives the cure (`!`) square. Won d0 on its first try.
 - `tools/altar_engine.py`, `tools/lance_sweep.py`, `tools/ustat.py`, `tools/ugame_auto.py`: see their docstrings.
+- The bridge also **refuses** `fight`/`explore` while Hold Monst runs (any hit ends a hold), and every walking skill while you carry the cure in the volcano. Walk those parts with `ustep.py` (`goto`, `walk`, `--canned N` once umatch has matched the level, `slay DIR` to swing Slayer at a sleeping invisible demon). `vgoto.py` / `vexplore.py` / `lance_dive.py` are volcano and dungeon walkers built on it.
+- **The wait key is `.`** (`s` passes no turn). Any wait loop must check that `turns` goes up. Don't run game loops as background jobs you may kill.
 - Keep your scratch files in your own subfolder: parallel agents overwrote each other's `g.py` and sent keys to the wrong game.
 - Call `summarize_run` and check it succeeded **before** `ugame.py stop` (the takeaway is at most 200 characters).
 
@@ -161,6 +164,10 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 
 Read stealth at the top of the shaft in town. The landing square is random and can be next to an awake dragon.
 
+- **Stealth does not re-freeze a monster that is already awake.** Under stealth only monsters within ±5 columns / ±3 rows move; with aggravate ±10/±5.
+- **Never send inventory keys on a shop or bank square**: the "go inside" prompt swallows them (one game bought a stray longsword). Drink unknown dungeon potions in town, off a shop square, to free pack slots; pack slots (15 + CL/2, no stacking) are the real limit on the kit.
+- **d1 altar numbers:** dungeon chest +1→+9 in ~30 prayers; sunsword +0→+10 in ~120 prayers (296k) and +4→+13 in ~150 (580k, the cap). Two DL1 altars gave 580k by turn 3,600 in one game.
+- Read stealth plus time warps in town before the shaft: one game got 2,083 turns of stealth from one scroll and three warps.
 - **Keep the strength ring on until you are down the shaft**: selling it dropped STR to 11 and the slip cost 34 HP.
 - You can buy the whole store at once and drop the surplus on town floor squares as a stash; a V1 shaft-up round trip to fetch it cost about 50 turns of stealth.
 
@@ -169,6 +176,9 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 ---
 
 ## 6. V1: levels, books and the second fortune
+
+- **V1 holds sleeping invisible princes too (d1).** Sweep lairs outward from the shaft-up and stop when stealth ≤ (route to the exit + 60). A d1 game drifted to the far end, stealth ran out, and a prince killed it in one turn at CL17/AC34.
+- **A statue can block the V1 shaft-up** (map 17 at 25,1): cast `vpr` next to it, which turns it into a book. Never cast vpr beside an altar (4 demon princes).
 
 - Under stealth, sleeping monsters stay asleep unless you hit them; misses wake nothing.
 - Read magic mapping, then stand next to each sleeping lair and call `fight` with reach 1 (`min_hp` ~0.8). It lances every adjacent sleeper. Three lairs take you from CL5-6 to CL15-16.
@@ -194,6 +204,7 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 
 - **Volcano levels** are canned maps from `pyularn/data/Umaps` about half the time. Match the cells round you (or a magic-mapped level) against the file to get the layout, the sealed pockets and, on V5, the cure square (`!`). Stairs and items are placed at random.
 - **Wield Slayer, not the lance, on V2 and below** whenever you are not striking a visible non-demon. A lance hit on a sleeping prince only "tickles" and wakes it. Two d0 games died exactly so on V2 (CL17-19, AC 40, with hold, healing and teleports unused) when a script re-ran `explore` after "blocked" / "You missed the demon prince".
+- **V5 pits are bottomless (death).** One V4 pit (map 14 near 10,10) lands in a sealed pocket of V5 map 12 whose only exit is such a pit: keep a teleport. A volcano teleport scroll goes one level up 25% of the time, otherwise elsewhere on the level (from V4 it reached V5 half the time).
 - **Use stairs where they exist** (V1→V2→V3). V3 and V4 drop by pit. A pit drops you when pack weight is above 9 × DEX − 70 (below that, only about 4% of the time), on about 80% of the steps onto it. To fall, take the DEX ring off; to cross a pit safely (a heavy pack on DL1-15 can make one impassable), put it on. A volcano pit fall does up to 3×level+3 damage, so cross at full HP.
 - **A carried wand of wonder stops every pit and trap door fall.** Drop it beside the V3/V4 pit before stepping in, and pick up another later if you can.
 - Vaporize rock and wall-crumbling spells work only on V1 and V2.
@@ -244,6 +255,10 @@ Read stealth at the top of the shaft in town. The landing square is random and c
     7. Take the potion from a wall cell.
   - **Method B:** wait 6+ columns from him on his row until stealth ends, then step to distance 3-5. Every monster in the window moves once, so he steps off. Read hold at once, probe, and take the potion.
   - **Method C:** from 2+ squares away inside a wall, read aggravate monsters. He steps once; hold, take the potion. The scroll adds 800 turns of Aggravate, which is still running for the whole climb (one game had about 1,480 turns of it left on V4): everything awake hunts you, so the hold must never break. Prefer A or B when you have the time.
+  - **Method D (both d1 wins):** wait outside his window (±5 columns, ±3 rows, e.g. 4 rows away) until stealth runs out, then take one step into the window: he steps toward you and off the potion. Read hold at once (scroll 30 turns; the `hld` spell lasts rnd(10)+CL turns for 1 SP but fails ~4%), probe each square with web or drain life ("There wasn't anything there!"; drain life costs half your HP), take the potion, and cast `per` with the hold running if you know it (CL12+).
+  - Lucifer reflects magic missile (-13 HP to you) without waking or breaking hold; he is immune to magic fire, drain life and cloud kill, and casting one at him marks him "last monster hit" without breaking hold.
+  - The last monster hit moves from a slightly larger window (-6..+7 x, -4..+5 y). Princes and Lucifer walk through walls and pick their step deterministically, so you can plan loops that leave a chasing prince behind you; one that trails directly behind you never attacks while you keep moving.
+  - V5 holds about 5 invisible princes at random plus Lucifer; at d1 a prince still hit for 17-43 through Slayer and AC 55, and drained levels. Scout the exit or keep a teleport before taking the cure.
   - **Never step toward him unheld,** and never wait at distance 2.
 - **Right after taking the potion:**
   - If you know permanence, cast it with hold + stealth + wtw + globe all running (the d0 winner did this: the hold carried over to every level climbed, and monsters made on new levels stood still too) (check effects first: Aggravate would become permanent too). Then walk home inside walls; nothing moves unless you hit it.
@@ -263,6 +278,9 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 4. On each arrival, read enlightenment, then walk the planned route to the up stairs.
 
 **Tactics:**
+- **Any hit on a monster sets hold to 1** (it ends next turn), even killing an xvart. A missed swing does not. One d1 game held the cure and died on V4 when its explore loop lanced a held dragon. Walk round blockers; if you must strike, re-read hold first.
+- Budget one magic mapping or enlightenment per climb level; without one the d1 game above had to explore with the cure.
+- Climbing stairs to a level with no down stairs puts you at the same x,y, possibly in a sealed pocket (V3 5,5 among red dragons in one game); the lance cut a way out.
 - **Under a permanent hold, a held monster in a 1-wide corridor is a wall** (hitting it breaks the hold). Carry 2+ teleport scrolls for this; a volcano teleport can also lift you a level (V2 → V1 in the d0 win).
 - On canned volcano maps a `D` is often a closed door, not a dragon: check `monsters` before treating it as blocked.
 - **Hold is a heal window.** When an awake monster hits hard (platinum psionics 54), read hold, drink instant healing, then strike at full HP.
