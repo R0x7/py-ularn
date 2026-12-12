@@ -8,7 +8,8 @@ ignore_monsters so sleepers do not stop it every step; `until` stops when TARGET
 e.g. "staircase", is known).
 HARD STOPS (exit 2): the ugame.py unseen-monster lock, any 'demon'/'tickles'/'missed the'
 message for a monster the map does not show, an unseen attacker in attacked_by,
-HP below 70%, a prompt left open, or a level change. Then act yourself
+HP below 70% (env VEXPLORE_MIN_HP=0.5 to change), a prompt left open, a level change, or (in the
+volcano) Stealth under 40 turns (env VEXPLORE_MIN_STEALTH). Then act yourself
 (hold monsters / teleport), do not re-run.
 On no_path behind visible sleepers it lances the nearest one (tools/lance_sweep.py).
 Stops (exit 0) when explore reports explored/found.
@@ -43,10 +44,14 @@ def bad(s, lvl):
         return 'demon sign: ' + m
     if any(not a.get('seen', True) for a in s.get('attacked_by') or []):
         return 'unseen attacker'
-    if s['stats']['hp'] < 0.7 * s['stats']['hp_max']:
+    if s['stats']['hp'] < float(os.environ.get('VEXPLORE_MIN_HP', '0.7')) * s['stats']['hp_max']:
         return 'hp low'
     if s['input']['kind'] != 'command':
         return 'prompt open'
+    # game d4g4 died on V2 with the cure: explore ran on after stealth expired and a prince woke
+    left = s.get('effect_turns', {}).get('Stealth', 0)
+    if str(s['dungeon_level']).startswith('V') and left != 'permanent' and int(left or 0) < int(os.environ.get('VEXPLORE_MIN_STEALTH', '40')):
+        return 'stealth low (%s): renew it (read stealth) before exploring on' % left
     return None
 
 

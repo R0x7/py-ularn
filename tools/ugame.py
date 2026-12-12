@@ -159,7 +159,13 @@ def hold_guard(state, tool, args=None):
     if cure and level.upper().startswith("V"):
         return ("you carry the cure in the volcano: walk only with single keys or "
                 "`tools/ustep.py goto/walk`, never %s." % tool)
-    stealth = any("stealth" in k.lower() and v for k, v in effects.items())
+    stealth_left = max([v for k, v in effects.items() if "stealth" in k.lower() and v] or [0])
+    stealth = stealth_left > 0
+    if level.upper().startswith("V") and tool in ("explore", "travel_to", "pick_up", "take_stairs") \
+            and stealth_left < 40:
+        return ("%s in the volcano with %d turns of stealth left: read stealth first (renew at ~60), "
+                "or walk 1-3 steps at a time with tools/ustep.py. Two games (one carrying the cure, "
+                "which shows only as 'a magic potion') died exploring after stealth ran out." % (tool, stealth_left))
     if level.upper().startswith("V") and (args or {}).get("ignore_monsters") and not stealth:
         return ("ignore_monsters walks on past anything in the volcano and stealth is not running: "
                 "a d4 game walked into an invisible prince and took 176 before it stopped. "
