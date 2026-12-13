@@ -210,6 +210,7 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - Every '!' on a canned V5 map has its own cure and its own Lucifer.
   - Spirit nagas have AC −20, so plan 30-50 lance swings; misses don't wake them.
   - On volcano levels, plan your own path with BFS over the known map. `take_stairs` and `travel_to` wander and bumped an invisible prince.
+- **Z-hopping on V5 costs ~1.3% death in rock per press without `wtw`** (11003 died on the 14th press, ~17% total). Cap it at ~5 presses and accept a landing within ~60 steps, or use teleport scrolls, which have no rock roll. V5 map 1 is a single-file spiral: cure at 57,7, up stairs at 3,4, ~390 steps past ~70 sleepers. Keep bumped prince squares in a file, since shell variables don't persist between calls.
 - **Going down below V2:** only V1 and V2 have down stairs (dungeon.py:577), so V3→V4→V5 needs pits, trap doors or teleports.
   - A wand of wonder in the pack makes you float over pits (dungeon_obj.py:547); drop it first.
   - Pits on V5 and DL15 are bottomless (instant death): never stand on one there.

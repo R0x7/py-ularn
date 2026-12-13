@@ -23,6 +23,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 8 | 1 | 10001-10005 | 0 (10005 died holding the cure on V4) |
 | 8 | 2 | 10006-10010 | 0 |
 | 8 | 3 | 10011-10015 | 2 (10011, 10013) |
+| 9 | 1 | 11001-11005 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -315,3 +316,25 @@ Lessons for d9:
 - Wield your most valuable ring: nymphs steal only items that are not worn or wielded.
 - Re-read inventory letters before every quaff or read.
 - Check spelweird immunities before casting.
+
+## Difficulty 9, batch 1 (seeds 11001-11005): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 11003 | died | 11,472 | V5 | 16 | DL2 altar engine. Sunsword +10 sold for 296k; cleverness ring +10 (INT 24). V1 shaft landing beside sleeping worms: CL6 → 12 in 2 lance kills, then CL16. V5 is map 1, a 390-step spiral. It Z-hopped for a closer landing and died in rock on press 14. |
+| 11004 | died | 6,348 | DL2 | 4 | DL1 and DL2 altars made studded +9 and AC 15. It read an unknown scroll in the dungeon with its armour off: create monster put an orc beside it in a 1-wide maze. |
+| 11001 | died | 1,845 | DL2 | 3 | AC 7 by T1,200. A DL1 teleport trap sent it to a dark DL2; an orc hit for 12, then `sle` fizzled. |
+| 11005 | died | 545 | DL1 | 1 | It read magic mapping after the starting stealth had run out, then walked past 3 sleepers that woke. A last-resort scroll was haste monsters. |
+| 11002 | died | 43 | DL1 | 1 | A kobold was awake beside the exit at T0. `mle` fizzled, and it kited into a dark corridor blocked by a sleeping gnome. |
+
+What changed for batch 2:
+- `ugame.py` `unknown_guard` now applies everywhere outside town.
+- The prompt has a d9 MUST block:
+  - look round the arrival square first;
+  - read found scrolls under the starting stealth on the arrival square;
+  - altar before depth;
+  - no DL2 under ~30 HP.
+- STRATEGY.md: d9 DL1 numbers, orcs, Umaps spawn glyphs, the DL1 altar, SP regen, and the Z-hop cap.
+- Agent tools: `d9g4_circlekite.py`, `dexplore --harmless`, and `d5i2_kite` now ranks a no-blow step first.
+
+Unresolved: agents' `ugame.py unlock` calls were denied by the permission system after false or real unseen-monster locks, so they worked around them with raw send_keys walkers.
