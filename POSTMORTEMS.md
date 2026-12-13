@@ -25,6 +25,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 8 | 3 | 10011-10015 | 2 (10011, 10013) |
 | 9 | 1 | 11001-11005 | 0 |
 | 9 | 2 | 11006-11010 | 0 (11008 died holding the cure on V2) |
+| 9 | 3 | 11011-11015 | 0 (11012 died holding the cure on V5) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -357,3 +358,25 @@ What changed for batch 3:
 - STRATEGY.md:
   - spirit naga numbers and the HP rule;
   - the cure-climb rules (leave a level after a prince bump, `tel`, supplies).
+
+## Difficulty 9, batch 3 (seeds 11011-11015): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 11012 | died **holding the cure** | 22,017 | V5 | 16 | DL3 altar chest +19 sold for 603k. A town lemming plague of ~100 blocked the store twice. CL8 → 16 in the volcano. Took the cure with Method D, but had no mapping left for V5's random up stairs. A teleport stayed on V5. A red dragon and a spirit naga in the 1-wide exit column, then Lucifer. |
+| 11014 | died | 13,239 | DL6 | 6 | `explore` hit 3 hidden trap doors, DL3 → DL6, at 28 max HP. A forvalaka did 14-29 a blow. It never prayed at the two altars it found. |
+| 11015 | died | 9,136 | DL3 | 6 | Two DL2 altars gave AC 28 and 50k turns of Protect. An unguarded clearing loop on DL3 let nymphs steal the INT ring +9 and the orb, and let a rust monster destroy the belt +9 and the armour (AC 5). STR 3. |
+| 11013 | died | 2,138 | DL1 | 3 | Protect 3 expired unnoticed (AC 11 → 8). It chased a hobgoblin into a pocket walled by lemmings; then an `mle` fizzle. |
+| 11011 | died | 609 | DL3 | 1 | Two hidden trap doors under the opening loot (DL1 → DL3). A floating eye did 6-12 a hit; a mis-keyed diagonal while fleeing. |
+
+What changed for batch 4:
+- `ugame.py`:
+  - `cure_exit_guard` (no taking the cure until V5's up stairs are known);
+  - `unknown_ok`, `bottom_ok` and `exit_ok` are always stripped;
+  - the split `r` + letter gap is closed.
+- `d9i5_clearlevel.py` stops on AC, WC, STR or item drops and on item-wrecking monsters.
+- STRATEGY.md:
+  - hidden trap doors are undetectable, so don't explore below DL2 under ~40 HP;
+  - track Protect turns;
+  - the Umaps `.` correction;
+  - V5 exit rules.

@@ -135,7 +135,7 @@ def serve(name, record):
                 except Exception:
                     why = None
                 (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flags
-                for f in ("unknown_ok", "bottom_ok"):  # bridge-only too, even when a guard returned early
+                for f in ("unknown_ok", "bottom_ok", "exit_ok"):  # bridge-only too, even when a guard returned early
                     (req.get("args") or {}).pop(f, None)
                 if req.get("tool") not in LOCKED_TOOLS:  # hold_guard below still needs doors_ok
                     (req.get("args") or {}).pop("doors_ok", None)
@@ -321,6 +321,21 @@ def unknown_guard(state, keys):
     return None
 
 
+def cure_exit_guard(state, keys):
+    """Refuse taking a potion on V5 (the cure) before an up staircase there is known: three
+    d8/d9 games took the cure and died hunting for V5's randomly placed up stairs (d9 seed
+    11012: a teleport kept it on V5, Lucifer killed it)."""
+    if str(state.get("dungeon_level", "")).upper() != "V5" or not keys or keys[0] != "t":
+        return None
+    if not any("You find a magic potion" in m for m in (state.get("messages") or [])[-4:]):
+        return None
+    if any("leading upwards" in (o.get("name") or "") for o in state.get("objects") or []):
+        return None
+    return ("taking the cure on V5 with no known up staircase: its stairs are placed at random and "
+            "games holding the cure died searching for them. Read magic mapping / enlightenment "
+            "first (or plan another exit); pass \"exit_ok\": true to override.")
+
+
 def bottom_guard(state, keys):
     """Refuse waiting on V5 or DL15: a hidden trap door re-rolls 4 in 17 every turn you stand
     on it (object.py:694, called each loop in ularn.py), and on the bottom level it is instant
@@ -338,11 +353,14 @@ def move_guard(state, args):
     within 5 squares: a monster that steps into the planned route turns a step
     into a swing or a wait, and two d5 games died in town sending fixed strings.
     Pass "multi_ok": true to override."""
+    keys = args.get("keys", "")
+    why = None if args.pop("exit_ok", None) else cure_exit_guard(state, keys)
+    if why:
+        return why
     if args.get("multi_ok"):
         return None
     if (state.get("input") or {}).get("kind") != "command":
         return None
-    keys = args.get("keys", "")
     why = None if args.pop("bottom_ok", None) else bottom_guard(state, keys)
     if not why and not args.pop("unknown_ok", None):
         why = unknown_guard(state, keys)

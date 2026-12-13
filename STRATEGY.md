@@ -224,6 +224,10 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - The `tel` spell (1 SP) teleports nagas and dragons out of your way. Keep SP for it.
   - The V4 elevator reaches town only 25% of the time; a known stair route is better.
   - Carry 4+ instant healing and 3+ magic mapping. HP regen at CL16 without a regeneration ring is ~6 HP per 150 turns.
+- **Know V5's up stairs before taking the cure** (11012 died on V5 holding it, d9). V5's stairs are random: bring 2 magic mapping or enlightenment scrolls for V5 alone. A teleport scroll on V5 lands on V5 75% of the time.
+  - Clear the exit route before taking the cure. On V5 map 12 the cure room's only exit is 13,5, then row 4, then the 1-wide x22 column; the west part is a dead end.
+  - The bridge now refuses `t` on a V5 potion until an up staircase is known, unless `exit_ok`.
+  - d9 red dragon: 34-37 a turn. d9 spirit naga: AC −20, 57 in one turn, survives two fireballs. 79 max HP is far too low for d9 V5.
 - **Going down below V2:** only V1 and V2 have down stairs (dungeon.py:577), so V3→V4→V5 needs pits, trap doors or teleports.
   - A wand of wonder in the pack makes you float over pits (dungeon_obj.py:547); drop it first.
   - Pits on V5 and DL15 are bottomless (instant death): never stand on one there.
