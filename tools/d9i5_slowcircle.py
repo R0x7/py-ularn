@@ -27,10 +27,10 @@ def st(g):
     return json.loads(t[t.index("{"):])
 
 
-def free(s, x, y):
+def free(s, x, y, diag=False):
     if not (0 <= y < len(s["map"]) and 0 <= x < len(s["map"][y])):
         return False
-    if s["map"][y][x] not in ".@":
+    if s["map"][y][x] not in (".@" if diag else ".@O"):   # open doors: no diagonal moves
         return False
     return not any(m["x"] == x and m["y"] == y for m in s["monsters"])
 
@@ -39,10 +39,12 @@ def main(a):
     g, name, n = a[0], a[1], int(a[2])
     s = st(g)
     hp = s["stats"]["hp"]
+    walked = set()
     for _ in range(n):
         if s["input"]["kind"] != "command":
             print("prompt", s["messages"][-1:]); return 2
         p = s["position"]; px, py = p["x"], p["y"]
+        walked.add((px, py))
         ms = [m for m in s["monsters"] if m["name"] == name]
         if not ms:
             print("gone", s["messages"][-2:]); return 0
@@ -52,6 +54,8 @@ def main(a):
         if others:
             print("other monster near", [(o["name"], o["x"], o["y"]) for o in others]); return 2
         d = max(abs(m["x"] - px), abs(m["y"] - py))
+        if d > 3:
+            print("no", name, "within 3:", s["messages"][-1:]); return 0
         r = s["turns"] + 1
         if r % 2 == 1:
             key = KEYS[(m["x"] - px, m["y"] - py)] if d == 1 else "."
@@ -62,9 +66,12 @@ def main(a):
                 best = None
                 for (dx, dy), k in KEYS.items():
                     x, y = px + dx, py + dy
-                    if not free(s, x, y) or max(abs(m["x"] - x), abs(m["y"] - y)) < 2:
+                    diag = dx != 0 and dy != 0
+                    if diag and s["map"][py][px] == "O":
                         continue
-                    nb = sum(free(s, x + ex, y + ey) for ex, ey in KEYS)
+                    if not free(s, x, y, diag) or max(abs(m["x"] - x), abs(m["y"] - y)) < 2:
+                        continue
+                    nb = sum(free(s, x + ex, y + ey) for ex, ey in KEYS) + (2 if (x, y) in walked else 0)
                     if best is None or nb > best[0]:
                         best = (nb, k)
                 if best is None:

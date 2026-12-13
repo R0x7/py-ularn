@@ -135,6 +135,8 @@ def serve(name, record):
                 except Exception:
                     why = None
                 (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flags
+                for f in ("unknown_ok", "bottom_ok"):  # bridge-only too, even when a guard returned early
+                    (req.get("args") or {}).pop(f, None)
                 if req.get("tool") not in LOCKED_TOOLS:  # hold_guard below still needs doors_ok
                     (req.get("args") or {}).pop("doors_ok", None)
                 (req.get("args") or {}).pop("ply_ok", None)
@@ -314,7 +316,7 @@ def unknown_guard(state, keys):
         if e.startswith(keys[1] + ")") and e.rstrip().endswith(("a magic scroll", "a magic potion")):
             return ("%s is unidentified and you are not in town: aggravate, create monster (d9 seed "
                     "11004 died to an orc it made), teleport or a direction prompt here has killed games. "
-                    "Carry it to town (at d9 read them in town once AC >= 7); pass "
+                    "Carry it to town (at d9 read them in town once AC >= 7). The Rogue's starting stealth scroll also shows as 'a magic scroll': pass "
                     "\"unknown_ok\": true to override. (The cure also shows as 'a magic potion'.)" % e)
     return None
 
