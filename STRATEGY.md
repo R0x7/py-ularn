@@ -86,283 +86,16 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 6. If you are cornered and have a straight line to the attacker, read unknown scrolls before drinking unknown potions. Pulverization and teleport are common.
 7. **Trapped doors (killed a d0 game on DL1).** On canned-map levels each closed door has a trap value rnd(30); a failed open (7 in 11) with value 7-8 shocks for rnd(20), 6 adds rnd(400) Aggravate, 9 costs 1 STR. Each fires once. The walking skills open doors themselves, so below 21 max HP route round closed doors by hand (`ustep.py`). Doors on random levels are not trapped.
 8. An unknown teleport trap on DL1-2 can drop a CL1 character to DL3. If it happens, find the up stairs at once; do not explore. A quasit there hits for ~5 of your 12 HP.
-9. The Rogue's starting scroll is always **stealth**. Keep it for the volcano; never read it as an unknown.
+9. The Rogue's starting scroll is always **stealth**; never read it as an unknown. At d0-d4 keep it for the volcano. At d5+ read it on DL1 at once (section 12).
 
-**d3+ opening (two d3 games died to jackals on DL1 inside 1,700 turns):**
-- A CL1 Rogue at d3 hits a jackal about 1 swing in 5 and takes 1-5 a blow: **no melee at all except lemmings** until you have ring/chain mail, healing and CL5+. Never use `ugame_auto.py auto` with its old WEAK list (fixed now: at d3+ it fights only lemmings).
-- Explore only at full HP **and** full SP; `rest` stops at 200 turns, so loop it. Stop at the first `monster_appeared` and missile it at range (fizzles ~1 in 2-3 at INT 12: check for "It didn't work!" and never explore or fight after a fizzle).
-- **Town is a short refuge, not a camp.** Resting there after a fight is fine, but wandering jackals, gnomes, kobolds and hobgoblins build up over thousands of turns: a d3 game farmed town lemmings from T1,500 to T6,400 (CL2 → 7) and was then cornered among its own lemmings and killed in town. Farm to CL5-6 (~2,500 turns) and move on; always keep 3+ SP for missiles. With 0 SP and anything awake nearby, go back rather than on.
-- Monsters never follow you between levels (newcavelevel has no follow code; corrected after d10 seed 12020). Taking stairs or the exit sheds every chaser, but they stay where they were and camp the arrival square. `travel_to` onto the DL1 exit square leaves the level.
-- Monster "AC" in the data is how easy a monster is to hit (higher = easier): a jackal (7) is hard to hit but dies in one hit; a kobold (15) is easy; a gnome took a CL2 from 18 to 2. Never melee with two non-lemmings adjacent; stop any melee loop at 60% HP or 2× the biggest blow taken, never at a fixed number.
-- Retreat in a straight line so each step ends 2 squares from the chaser (a same-speed monster then never attacks); check the line is not a dead end first. Read unknown scrolls at ~12 HP, not 5.
-- **Never farm lemmings in town** at d4: the plague blocks shop doors for the rest of the game (shops won't open with a monster adjacent).
-- **The amulet of invisibility keeps gaining past +9**: a d4 game prayed one +5 → +34 (~680 prayers, ~34k gold) and sold it for 617,313.
-- Never read unknown scrolls while wearing +9 armour (enchant armour destroyed +9 chain mail). Heroism's +10 STR/DEX ends: plan pits and weight on base stats.
-- **d4 altar money:** a Vorpal Blade +0 → +11 in ~90 prayers sold for 657,151; a sunsword +12 ~580k. A potion of treasure finding shows only gold and gems, not altars (potion.py:278); enlightenment or magic mapping shows altars. Nymphs steal through AC below ~18; spirit nagas did 28-49 a turn through AC 30.
-- **Never farm lemmings in a corridor or on a route** (one d3 game's swarm filled a maze DL1 and cost 12,000 of the 40,000-turn limit). Farm in an open room, stop at CL4-5, and missile the rest. Gate DL4 behind AC 8+ and 2+ healing (thieves steal one); bank gold before DL3 (leprechauns took 2.7k).
-- Go to town at 150+ gold for ring mail (400) and a healing potion (900) before anything else, even with an altar on DL1.
-
-**d4+ opening (two d4 games died on DL1 at CL1 and CL6, at AC 2):**
-- At d4 a monster blow does damage + rnd(damage) + level − AC and always lands, so **AC is everything early**: a hobgoblin does 4-7 and a jackal 2-3 to AC 2, almost nothing to AC 8-10. Melee is ~45% for 2 at STR 8. Never stand next to any non-lemming, kobolds included.
-- **The DL1 entrance is a safe firing spot.** Monsters do not follow you off a level. Step down, cast `mle` at whatever waits by the entrance, and if it fizzles step straight back up to town; rest ~120 turns for the SP and repeat. A d5 game killed a gnome this way at CL1. Stay within reach of the entrance until AC 4+.
-- Dark canned DL1 levels show a monster only once it is adjacent: step into unseen ground only at full HP and full SP. Lemmings trailing you take the square behind you and break the straight-line retreat: missile their line or shed them before exploring.
-- d5 CL1 numbers: melee hits a jackal 5.6% of the time for 1; `mle` (5-8) one-shots a gnome, kobold or jackal but fizzles ~1 in 3; regen 1 HP / 31 turns, 1 SP / 116; a jackal blow (2-3) never misses at AC 2.
-- **At CL1-2 on DL1, never go more than 6 squares from the entrance (MUST).** A d5 Rogue starts with 1 SP, and one fizzle leaves no answer to a jackal, which kills in 4-5 blows. `dexplore.py` now enforces this from where it starts (`--radius`). Explore in short hops, come back to the entrance between them, and leave the level the moment anything shows up. Flee one key per call, never as a pre-planned multi-key string: a monster coming into view on the route turns the step into an attack (d5 seed 7023, T90).
-- **d5 CL1: the DL1 entrance is your retreat point, not a camp.** Three d5 games died to a jackal on DL1 at CL1, one of them 3 squares from the entrance with lemmings on the escape squares. Camping there does not work either: monsters outside their ±5 x / ±3 y window never move, so 6,000 turns on the entrance brought two monsters (seed 7021). Meanwhile town wanderers built up and killed that game in town. What works:
-  1. **Armour first.** Sell the first gems and buy chain mail. At AC 6, DL1 gnome and jackal blows do 0 at d5 (seeds 7011 and 7024).
-  2. Until then, hunt in short hops within 6 squares (`dexplore.py`), and only from full HP and SP.
-  3. Clear lemmings within 2 squares of the entrance.
-  4. Keep fleeing early (at 9+ HP), with `retreat.py`.
-  5. Swap armour (T, then W) in town before anything is within 3 squares.
-  6. A nearby altar is worth 50-gold prayers: Protect +3 for 800 turns half the time. A 20-gold store dagger prayed to +9 sells for about 4.7k and bootstraps the engine.
-- **Half Damage (from a poison potion, among others) halves your spell damage too.** A d5 `mle` then leaves a hobgoblin alive. Check the effects before you fight, and drink unknown potions only in town, between trips. Read unknown scrolls at full HP on a safe square early on: one may be magic mapping, which shows the dead ends and loot before you explore. A d5 hobgoblin has 5-6 HP and hits for 3-6 at AC 3. Melee does about 2 a hit.
-- Before each hop on a 1-wide maze, check that the way back to the entrance has no side pocket where a monster can sit. `dexplore.py --radius` counts from where the run starts, so start each run on the entrance.
-- **At d5, town is no refuge after about T1000.** One game counted 6 hostile wanderers there by T1200. Make the first armour purchase while town is empty (before T600): studded leather at 100 gold if that is all you have. Never climb to town at 0 SP. On arrival, look for town monsters before you call `buy` or `travel_to`, because they walk you through the pack. At AC 2, kobold and jackal blows always land at d5. Kiting fails against two chasers, and turning off your line gives a diagonal chaser a blow.
-- **Below 50% HP after a fight on DL5+, quaff instant healing or read teleport at once.** Do not rest there: d5 DL7 mobs hit for 10-20 against AC 43. A d5 game at CL14 with 580k of gear died at 21/61 HP. It was resting with 5 `.` keys per call and still held 2 instant healings and a teleport. The bridge now refuses 2+ `.` keys in one call while you are hurt; use the `rest` tool, which stops when a monster shows. `lance_dive.py`'s low-HP stop can leave several monsters adjacent, so act at once. In this build `s` does not pass a turn; `.` does.
-- On canned map 3 (DL2/DL3) the east and west halves connect only across an altar square, which asks for a gift of about 10% of the gold you carry. Bank the gold first. Lance rust and disenchanters (rust monster, disenchantress, cube) with `cld` instead.
-- **Canned DL1 map 19:** the DL1 down stairs and the DL2 up stairs open into a room (x42-57, rows 3-4) whose only exit is a trapped door at 53,2. Never open a door at 20 HP or less: the shock is rnd(20). d5 seed 7044 died opening it at 12/12 HP, carrying 2k of loot. The bridge now refuses send_keys that open or walk into an adjacent closed door at HP ≤ 20 in the dungeon (`doors_ok` to override). A sealed room behind a closed door is a safe place to rest and read: monsters cannot open doors.
-- **Wear any better armour the moment nothing is within 3 squares.** At d5 the bias (k+1) makes jackal and kobold blows always land: 1-2 at AC 3, 0 at AC 6. Seed 7041 carried ring mail +1 unworn for 50 turns and died of it. At CL1 never melee even a kobold (about 35% to hit); after any fizzle with a non-lemming adjacent, flee at once. Climb to town only with HP for 2-3 blows: a wanderer seen near the town entrance waits beside the arrival square. A loop calling `rest` must stop when the result is not "rested". Kite in the middle rows (y 5-11), never toward an edge.
-- **Town arrival from DL1 is 21,10, beside the entrance (22,10)**, and chasers wait there. Once 2+ wanderers camp by it (about T1100 at d5 CL1), town is closed: live on DL1. Never use the `buy` skill with wanderers in town, because it does not walk straight to the store. Walk to the store square (45,11) yourself. The bridge now refuses a second `rest` right after one stopped for a monster or a hit (`again_ok` overrides). `mle`'s direction is from you to the monster: read both positions before you cast.
-- **d5: stop dungeon dives at about DL10.** An invisible type IV demon lord on DL12 did 67 in one blow through AC 35 and killed a CL15 Rogue with 69 HP (seed 7043). DL6-12 random levels have trap doors, and each fall lengthens the climb back. Take XP from sleeping V1-V3 lairs under stealth instead.
-- **Hold, then swing:** cast `hld` with a dragon or spirit naga adjacent, then lance it until it dies (misses do not break the hold). `lance_dive.py` fights without holding, and red and platinum dragons took full HP to 19-25 four times. A drained lance prays back (-3 → +9 in about 50 prayers), so lancing rust monsters and disenchantresses and repairing at an altar is cheaper than fleeing. Buy identify (3,400) before drinking unknown potions at full HP: one game wasted 3 healing potions that way.
-- The d5 money line that works: read unknown DL1 scrolls early (enlightenment found the altar) → found chest to +9 (~15 prayers) → store amulet of invisibility +5 → +21 (617k, the sale cap) → lance by T5,550.
-- **A miss never wakes a sleeper; only a hit does** (hitm sets STEALTH_AWAKE). Under stealth you can swing at a sleeping monster until you hit, and with the lance one hit kills. Before the cure grab, clear every sleeper inside your movement window: they all move on the turn stealth ends.
-- **Pulverization crumbles a wall cell** on V1/V2. Aimed diagonally at the wall beside a prince who plugs a 1-wide corridor, it opens a way round him (d5 win).
-- At full HP each potion of healing adds +1 max HP (the store had 5 at 900 each). An invisible arrow trap fires again after every action on its square, so step off at the first hit. Pit falls re-trigger if you press `.` on the pit, and a V4 fall does up to rnd(60), so have 60+ HP first.
-- **d5+ opening: read the Rogue's starting stealth scroll on DL1 at once.** Under stealth only monsters that are already awake move, and new monsters are created asleep. 353 turns looted DL1 and DL2 at d6 and paid for chain mail and a shield (AC 8) by T500. Leave with a few turns to spare; the store sells two more stealth scrolls for the volcano.
-- d6 numbers: a level-up gives only (CON−6)>>1 = 2 HP (player.py:696), so max HP stays tiny. At AC 8 a d6 orc still does 3-10 a blow and a zombie 4-11. On DL2+ at CL1-3, go back to the stairs as soon as one of them appears. The bridge refuses `ignore_monsters` in the dungeon without stealth below 40 max HP.
-- **d6: the hobgoblin is the DL1 killer.** It hits for 5-8 through AC 2 and 2-5 through AC 5, and needs 3 dagger hits at 25-30%. Within 6 squares of one, go back to known ground with 2 exits. To kill one camping the arrival square: enter, cast, leave (about 250 turns a cycle; budget 1,500 turns). 50-gold altar prayers beat studded leather as the first use of gold. Keep 50+ gold whenever you may have to cross an altar square. Keep unknown potions for town: a last-resort blindness potion ended one escape.
-- **Never read unknown scrolls on DL1-2 at CL1-3:** a teleport scroll can drop you on DL3 at 0 SP. Read them in town.
-- **Slow-monster alternation:** hobgoblins and troglodytes act only on even turns. Swing on actions that end on an odd turn and step back on even ones, and they never land a blow. `tools/d6g5_slowalt.py` does it. A potion of treasure finding (800 in the store) shows gold and gems only.
-- **Hell hound breath ignores fire resistance** (only the message changes: monster.py:466-473). Every attack is rnd(15)+8−AC, and a d6 hound has about 40 HP. Do not melee one below AC 23 or without healing: missile it from range or leave. A d6 game at CL6 / AC 15 died to one on DL4.
-- **At d6, do not run explore loops on dark DL2-3:** two trap doors in a row dropped a CL6 character from DL2 to DL4. Go down by stairs when you mean to, carrying 2+ healing. Check the inventory after every multi-step script: one game's bought healing potion was gone and it never noticed.
-- The DL1 altar engine works on almost no gold at d6: 18 prayers of 50 took a found belt of striking +1 → +7 (WC 30) and chain mail to +2, plus 7,000 turns of Protect 3 (AC 15 at CL6 by T4,700).
-- **d6 DL1 armour thresholds** (blow = d + rnd(d) + level − AC):
-  - jackals, kobolds and gnomes do 4-5, so 0 at AC 5 (ring mail);
-  - hobgoblins do 7-11, so 0-2 at AC 9;
-  - orcs and quasits do 10-17;
-  - quasits have 28 HP: leave when one appears below CL7.
-- Never take armour off next to a rust monster; leave instead.
-- The stair prompt comes back after every action on the stair square and swallows cast keys (send `s` first).
-- No altar on DL1-3 means no engine. Look for altars with enlightenment or magic mapping; treasure finding does not show them. There are 0-2 altars per level.
-- **Under the starting stealth, loot with `pick_up` (one call per item), never the `explore` skill:** explore spent 141 stealth turns mapping and picked up nothing. Run one skill call per shell call and read its result. The bridge now refuses every walking skill and key after an HP drop until you call get_state. An awake jackal can be beside the DL1 arrival square from turn 0. With 0 SP and 6 HP or less, go back up rather than kite. Before fleeing into a 1-wide corridor, check that no lemming is coming the other way. Answering an item prompt with `t` costs no extra turn.
-- **d6 volcano:**
-  - A prince blow is about 131: a CL14 character at 66 max HP died in one turn on V1, the turn stealth was gone. Raise max HP well past 130 first (healing potions at full HP, raise level, CON) and never be in the volcano without stealth.
-  - A V1 teleport can land on V1 again: map V1 on arrival and know its shaft up before spending the kit.
-  - Z is no way home: it drifts deeper, at about 51% death from V1.
-  - Haste does not stretch stealth, and a forward time warp read under stealth burned 100 stealth turns. Read time warps before stealth.
-  - Opening a door averages 2.75 tries (up to 10), so budget 3 stealth turns per door.
-  - `tools/d6h1_sneak.py` explores under stealth without opening doors.
-- **A monster that moves is awake for good** (monster.py:684, every move sets STEALTH_AWAKE). A prince or Lucifer you lure is then hunting you whenever you are inside his window (±5 columns, ±3 rows), stealth or not, and he walks through walls. Park a lured prince 12+ columns from the cure, the stairs and every route, or teleport away. A d6 game parked one 3-5 columns from the cure room and was killed 4 squares from the cure (189 in one blow at 82 max HP). Max HP needs to be well over 200 for the d6 volcano.
-- `web` on a prince marks him without waking him; read hold first. Hitting or killing any other monster clears the mark. Pulverization cannot break walls on V3 or deeper (spell.py:1342). Volcano teleport traps can skip a level (V1 → V3).
-- **d6 DL3 altar engine (seed 8013):** chest +3 → +10 in ~18 prayers; sunsword +0 → +9 in ~50, but stuck at +9 (past +9 each prayer gains only ~2.4%); two-handed sword +0 → +11 in ~40. Wielding the weapon and wearing the armour (shield off) enchants both together. Wield your most valuable item, because nymphs steal the rest. Specials (rust, nymph theft, centipede drain) land only when dam + 2k + 3 > AC, so at AC 20+ they almost never do.
-- At d6 the store holds only 2 hold scrolls. Marking Lucifer and covering the walk after his step needs at least 3, or the `hld` spell. Clear every sleeper on the exit corridor before you start: any hit cuts hold to 1. Heroism (DEX +11) makes a spirit naga hittable (~50%). Drink giant strength before a pit when STR is low, and drop gold before crossing a V5 pit.
-- **Never cast polymorph (`ply`) at an adjacent monster.** It becomes a uniformly random monster, about 1 in 8 a demon lord or prince, awake and next to you. A d7 game at CL7 / AC 45 died so: a gelatinous cube became a type IV demon lord, 125 in one blow. Walk away from cubes (0 damage at AC 45). The bridge refuses `cply` unless `ply_ok` is passed (for marking Lucifer only).
-- **d7 HP:** each level gives rnd(3) + rnd((CON−7)>>1). Level up while heroism runs (CON +11) for about 3× the HP: save heroism and raise level for the V1 lancing. The college's Fighter's Training I and II give +3 CON. Max HP is the d7 bottleneck.
-- At d7 the DL1 altar engine made about 1.5M by T3,700 from a found chest. Put the gold pile on the altar's other neighbour, so each refill is 2 steps. Pump the cleverness ring first: lemmings in the altar pocket must be missiled out. Keep unknown scrolls for identify; they were hold and stealth.
-- **Enchant armour on armour at +9 or more destroys it 90% of the time** (player.py:1165). Take armour off before reading enchant armour or an unknown scroll. A d7 game lost stainless plate +9 this way (AC 34 → 13).
-- **d7 win line (seed 9001):**
-  - The College's 5 courses (1,250 gold, 65 mobuls) gave STR +4, INT +7 and DEX +3, and the time was free.
-  - Two heroism potions during V1 lance sweeps under stealth took CL7 → 16 and HP 37 → 123.
-  - Z under `wtw` went V2 → V5 in 2 presses with no rock risk (`tools/d7g1_zdown.py`).
-  - `tel` cast at Lucifer marks him ("resists") without breaking hold, and probes the cure square.
-  - Hold keeps running through Z.
-  - At d7 CL16, 1 SP comes back every 56 turns, so reach V5 with 8+ SP or an enlightenment for each level of the climb.
-  - Volcano doors and dragons are both 'D' in the map: check the monster list.
-  - `tools/d7g1_wallroute.py` plans wall-preferring routes for `wallwalk.py`.
-- **Permanent stealth + Slayer (d7 win, score 2.9M):** a bump hits a prince only about 4/71 at d7. A miss leaves him asleep, and Slayer does 10,000 to demons, so after "You missed the demon prince", `ustep.py slay` with Slayer killed each one in 2-18 swings, for ~500k XP each (CL14 → 20). Keep Slayer wielded in the volcano, and use the lance only to strike visible monsters (`tools/d7g3_vsweep.py`, LANCE=/SLAYER= env). `per` fails below CL12.
-- **Stairs, pits and trap doors keep your x,y between levels:** plan the climb from what you found on the way down. Lightning (rnd(25)+20+2·CL) always blasts a door (40 needed) and crumbles V1/V2 walls (57+); `mle` blasts a door only ~27% of the time at CL14. V5 map 18: the cure (51,6) and up stairs (40,3) share a pocket behind door 38,2. Waiting at 47,5 makes Lucifer step west into the wall.
-- `rest` under permanent stealth refuses at full HP; press `.` to wait for SP. The store's instant healing appears not to run out.
-- **A hit on any monster gives every awake monster a free move, even under hold.** The hit sets Hold to 1, regen runs after your action and clears it, and monsters move at the top of the next turn (ularn.py main loop) before any recast. Once Lucifer or a prince is awake, never strike anything inside his window. A d7 game died carrying the cure after lancing an xvart beside a moved Lucifer.
-- **CORRECTION: the `^` key does NOT detect hidden traps.** It lists only revealed ones (ularn.py:502). The earlier claim, zero falls in ~600 cells with `tools/d7g5_trapwalk.py`, was luck. 11018 died on V5 to a trap door the tool had not flagged. **On V5, carry the wand of wonder:** owning it makes you escape every trap door (object.py:701). Descend V3 → V4 → V5 by teleport, Z or trap door rather than dropping the wand for the pits. Without it, every new V5 square is a gamble: V5 has 1-2 hidden trap doors, each firing 4 in 17 per step onto it. Lightning-blasting a door never triggers its trap (spell.py:1355).
-- `per` needs CL ≥ 12; a V1 green urchin lair by the shaft gave CL10 → 12 in a few turns. Budget a mapping or enlightenment for V4 and V3 on the climb too: V4 map 1 (spiral) hides its up stairs behind pits.
-- **Monster detection on arrival at V5** (10005 took the cure with this, d8). Any cell it reveals with no visible monster holds an invisible demon; the one on '!' is Lucifer on the cure. It also tells canned maps apart (e.g. 8 vs 16). It costs 800; buy two.
-  - Getting Lucifer off the cure: wake or mark him, step to distance 2 so he follows you off the potion, read hold, then take the cure from the next square.
-  - Never melee him under hold: a hit gives him a turn at once (−28 HP and 2 levels drained).
-  - Keep one mapping or enlightenment scroll for every climb level.
-  - At d8, 2 xvarts did 28-45 a turn through AC 29. Any melee or step loop in a script must stop on the first HP loss. The bridge's HP guard resets on every `get_state`, so a script that polls state defeats it.
-  - Send single keys in rooms with held or sleeping monsters: a failed diagonal shifts every later key in the batch.
-- **Lucifer and stealth expiry (10008 died 2 squares from the cure):** never let stealth run out within his reach (distance ≤ 2). On the first turn without stealth he closed the gap and hit for 83+ before hold could be read. Have hold already running, or stand 3+ squares away, when stealth ends.
-  - A magic missile at a suspected Lucifer square bounces back without waking him, a safe probe.
-  - The Eye of Larn exists only on DL15.
-  - V3 and V4 have only pits, no down stairs; save the mapping scrolls for V5's random up stairs.
-  - `d7g5_trapwalk` stops at open doors: open each door by hand, `^`-check, then step on.
-- **After a bump-miss on an invisible prince (10015, V5, CL16):**
-  - Never cast a bolt or cone along a line that passes that square: `cld` wakes and hurts princes.
-  - A prince you hit becomes the last monster hit and hunts within x−6..x+7, y−4..y+5. Wait 8+ columns and 5+ rows away.
-  - Re-run your BFS with that square blocked. Sleeping princes seal chokepoints: V2 map 11 at 64,5, and the V4 map 14 pit pocket at 51,11.
-  - `cld` blasts closed doors open (88% at CL16) for 1 SP without rolling the door trap; failed hand opens can roll aggravate.
-  - V5 map 0's cure room is reached only via door 63,6, then 63,3, then the row 1-2 strip, which joins the rest only at door 3,3.
-  - `mle` passes through xvarts but still marks them as the last monster hit.
-- Nymphs steal only items that are not worn or wielded, so wield your best ring.
-- A pickup can re-letter the pack: re-read the inventory before every quaff or read.
-- Check spell.py `spelweird` before casting: hell hounds vaporize `mle`, but `cld` kills them.
-- **Rust monsters and disenchantresses dull the wielded item by 1 per hit, chests included** (10012 lost 5 plusses, ~500k at sale). On DL3+, never fight with a money item wielded.
-  - Don't take the shaft at d8 with under ~100 HP: 10012 arrived at CL9 / 39 HP next to an awake silver dragon, teleported to V2, and died to a platinum dragon.
-  - Pack weight decides pit falls: a chest weighs 30 + its plus. Drop spare chests before crossing.
-  - Cross an altar for free with `pj` (just pray).
-  - A hidden trap door you fell through stays but isn't shown again; avoid it with `lemwalk --avoid`.
-  - The altar pumps fast past +9: a chest went +12 → +18 (603k) in ~160 prayers.
-- **Lucifer, the d8 method (both d8 wins):**
-  1. Read hold next to him.
-  2. Mark him with `web` or `sle`. You get "no effect", but he becomes the last monster hit, without waking and without the hold breaking.
-  3. Pace between two squares at distance 4-5 until the hold ends, then take one step so he steps off the cure.
-  4. Read hold plus extension (57 turns).
-  5. Probe the cure square with `web`: "There wasn't anything there!" means it is free.
-  6. Take the cure and leave.
-  - Every '!' on a canned V5 map has its own cure and its own Lucifer.
-  - Spirit nagas have AC −20, so plan 30-50 lance swings; misses don't wake them.
-  - On volcano levels, plan your own path with BFS over the known map. `take_stairs` and `travel_to` wander and bumped an invisible prince.
-- **Z-hopping on V5 costs ~1.3% death in rock per press without `wtw`** (11003 died on the 14th press, ~17% total). Cap it at ~5 presses and accept a landing within ~60 steps, or use teleport scrolls, which have no rock roll. V5 map 1 is a single-file spiral: cure at 57,7, up stairs at 3,4, ~390 steps past ~70 sleepers. Keep bumped prince squares in a file, since shell variables don't persist between calls.
-- **d9 mid-game (11010, died DL7 at CL10 with AC 46 and 49 max HP):**
-  - A spirit naga hits 45+rnd(45)+10−AC, up to 54 through AC 46, from DL7. `fight`'s `min_hp` cannot stop a multi-blow turn, so no `lance_dive` or reach-2 `fight` below DL6 under ~110 max HP.
-  - HP is the bottleneck. Drink healing potions at full HP, and get raise level plus heroism before DL5+.
-  - A found DL1 chest pumped past +9 is the d9 engine: +17 sold for 430,620 after ~330 prayers by T3,300. The first prayers need no pile: gift gold÷10+1 (`d6h2_pray --auto`).
-  - The lance hits a lemming only ~10% at d9, so never melee lemmings (it breeds a plague); `web` them.
-  - Any turn spent on the gold-pile square picks the pile up again. Wield items on the altar's neighbour square.
-  - `d8h3_altarrun` CYCLES means 50 rounds of 9 prayers each.
-- **The climb home with the cure (11008 died on V2 holding it, d9):**
-  - After any "You missed the demon prince" bump, leave that level by the nearest known exit at once. Never rest or detour nearby: an awake invisible prince did 105 in one turn.
-  - A path executor must stop on a failed step, not retry it: a failed step means something unseen is there.
-  - The `tel` spell (1 SP) teleports nagas and dragons out of your way. Keep SP for it.
-  - The V4 elevator reaches town only 25% of the time; a known stair route is better.
-  - Carry 4+ instant healing and 3+ magic mapping. HP regen at CL16 without a regeneration ring is ~6 HP per 150 turns.
-- **Lucifer, the aggravate method (11019, the first d9 win), needing one hold and no marking spell:**
-  1. Stand at Chebyshev distance 3 on his row and read aggravate.
-  2. He takes one smart step, the first of S, E, N, W, NE, NW, SE, SW that lowers the distance (through walls), and so leaves the cure.
-  3. Read hold, then extension (~56 turns), then remove curse at once.
-  4. Take the cure and leave on a route you pre-walked from the stairs to the cure.
-  - Sleeping princes plug 1-wide corridors on every volcano level (5 bumps that game): budget 6+ teleports or Z presses.
-  - V3 map 4: the teleport trap at 58,6 is the only east-west link; the up stairs are at 45,13.
-  - Climbing keeps x,y, so check where the V4 up stairs land on V3's canned map: 39,7 lands in a sealed pocket.
-  - Raise CON (sturdiness, increase ability) before heroism: ~6 HP per level instead of ~3.
-  - A time warp moves time −8 to +1 mobuls and extends every running effect.
-- **`dry` (dehydration, a volcano book) is the best Lucifer marker** (11016): all demons are immune, so it marks him for 1 SP. On an empty square it answers "There wasn't anything there!" (a free probe). `drl` costs half your HP even on an empty square.
-  - When Hold leaves `effect_turns`, Lucifer has already stepped, so read the second hold at once. Hold carries over V5 → V4.
-  - Never rest within 5 columns or 3 rows of a square where you bumped a prince: once stealth ends it walks in (11016 died so on V2 holding the cure, at 59 max HP).
-  - V1's up stairs are a dead end. The exit is the shaft base (26,8 on V1 map 14, through door 31,4).
-- **Scout the climb on the way DOWN** (11017 died on V4 holding the cure, the 4th d9 cure-holder death):
-  - V3 and V4 have up stairs but no down stairs. Going up from V5 → V4 → V3 keeps your x,y; you land on the down staircase above only where one exists (dungeon_obj.py:450).
-  - Before taking the V3 and V4 pits, map those levels and walk to their up stairs. Record the route from the pit-landing area to them.
-  - Bring 7+ mapping or enlightenment scrolls: 2 for V5, plus 1 each for V4, V3 and spares.
-  - An invisible teleport trap on a V5 route fires 6 in 11 until triggered, then every time. A route walked once is not proven safe.
-  - V4 map 1 (spiral) ring order: row 11 → col 5 → door 5,4 → row 3 → col 61 → row 13 → col 3 → door 3,2 → row 1 → col 64-65 → row 15 → col 1. Rows 11 and 13 don't join at the east end.
-  - A teleport from V4 goes to V3 25%, stays on V4 25%, back to V5 50%.
-  - At DEX 38 a pit fall needs the flat 5% roll (~3% a turn). Fall at full HP: V4 → V5 did 53.
-  - `tools/d9j2_walkedpath.py` plans over squares you have stood on. `tools/d9j2_vgo.py` walks to X,Y and stops on HP loss, demon messages or a failed step.
-- **More d9 volcano lessons (11018):**
-  - Stealth comes only from scrolls, and the store never restocks. Don't spend the store stealth on a long dungeon trip.
-  - The shaft slip check uses base STR + STREXTRA, not ring bonuses: limit = 45 + 3 × base STR lb.
-  - Never send "r"+letter while standing on stairs: the stair prompt comes back after each action and 'u' answers "go up".
-  - A d9 arrow trap does ~25 per turn you stand on it.
-  - `sle` kills sleeping adjacent non-demons with no to-hit roll (not xorns). `lit` knocks down DL8-10 maze walls.
-- **Know V5's up stairs before taking the cure** (11012 died on V5 holding it, d9). V5's stairs are random: bring 2 magic mapping or enlightenment scrolls for V5 alone. A teleport scroll on V5 lands on V5 75% of the time.
-  - Clear the exit route before taking the cure. On V5 map 12 the cure room's only exit is 13,5, then row 4, then the 1-wide x22 column; the west part is a dead end.
-  - The bridge now refuses `t` on a V5 potion until an up staircase is known, unless `exit_ok`.
-  - d9 red dragon: 34-37 a turn. d9 spirit naga: AC −20, 57 in one turn, survives two fireballs. 79 max HP is far too low for d9 V5.
-- **Going down below V2:** only V1 and V2 have down stairs (dungeon.py:577), so V3→V4→V5 needs pits, trap doors or teleports.
-  - A wand of wonder in the pack makes you float over pits (dungeon_obj.py:547); drop it first.
-  - Pits on V5 and DL15 are bottomless (instant death): never stand on one there.
-  - `bal` does rnd(25+CL)+25+CL, which is always ≥ 40 by CL15, so it blasts any closed door without a trap roll.
-  - Walk with Slayer and strike only with the lance; Slayer swings woke an xvart (~35 a blow through AC 45).
-  - Check `input.kind` before each key: silently closed prompts swallow keys.
-- **Volcano pits and rests (10001, died V4 at CL16):**
-  - A pit fall does up to 3×level+3: V3 → V4 did 52 of 85. Cast `hld` before stepping on and again on landing.
-  - Pressing `.` on a pit re-rolls the fall each turn.
-  - Never `rest` in the volcano without hold or stealth running; the bridge now refuses it.
-  - The `hld` spell gives rnd(10)+CL turns per SP, stacks, and carries across stairs. It is the best volcano tool.
-  - The amulet of life preservation only blocks drain; the scroll of life protection is what prevents death.
-  - Plan the volcano kit for the pack limit (20 slots at CL10).
-  - A DL2 altar repairs a dulled lance cheaply: -8 to +9 in about 54 prayers of 50 gold.
-- **Never stand still on V5 or DL15.** A hidden trap door re-rolls 4 in 17 every turn you stand on it (object.py:694 runs each loop), and on the bottom level it is instant death. Magic mapping does not show these traps. 10004 died so at CL16 with 100/100 HP, waiting 3 turns for Lucifer's hold to end. Pass turns by stepping between squares you have already crossed. The bridge now refuses `.` and `rest` there unless `bottom_ok`. Owning the unique OWWAND item saves you from trap doors (object.py:701).
-- **Lucifer at d8:** blows of 256-537 through AC 45. A melee miss does not wake him, but a hit does and breaks hold. Web marks him without breaking hold. He walks through walls. Store stock is 2 stealth, 2 hold, 2 teleport, 1 extension; buy it all. Z inside the volcano drifts down by rnd(4)-2 per press. A lance of death one-shots every non-demon at d8.
-- **Dark d8 DL1 (10009 died at T135):**
-  - Monsters show only when adjacent, so an awake one always gets the first blow: 3-5 of your 12 HP.
-  - Retreat only over floor or corridor you have already walked this trip. An unlit 1-wide corridor can hide a sleeper and trap you between two monsters; `retreat.py` and `ustep` plan only round monsters you can see.
-  - The first HP loss is the signal to head for town. At 1 SP, `mle` is a one-shot gamble.
-  - Never run `d6h1_sneak` or `dexplore` while an awake monster is unaccounted for on a dark level. Never step into a one-exit pocket, even for gold: a slow hobgoblin can plug it (10010). The `monsters` list on dark levels is display memory: a monster shown on your own square means its position is unknown and it is probably adjacent.
-  - Save your last SP for the awake threat; walk past sleepers under stealth.
-  - Slow monsters act only on even turns, and you can set parity with `.` before stepping onto the entrance.
-  - The d8 hobgoblin has 7 HP and blows of 5-9 that always land, so it is 2 blows to kill a CL1 Rogue.
-- **Never read or quaff unknowns in the volcano** (10006, CL16): aggravate woke a red dragon and two purple worms beside a cleared lair. The bridge now refuses it unless `unknown_ok`.
-  - With hold running and 2+ awake monsters adjacent, walk away or teleport. Lancing one ends the hold, and the others' free blows (~112 at d8) went straight through life protection.
-  - A `per` book can turn up on V1-V3: cast it with stealth, dex, str and charm running and all four become permanent.
-  - See invisible does not reveal demon princes; only the Eye of Larn does.
-  - The College cost 8,500 turns at d8.
-- **Bessman's flailing hammer sets INT to 3 while carried** (player.py:994), so spells then fail about 85% of the time. `dexplore` and `sneak` pick it up silently, and 10007 died casting into fizzles. The bridge now warns on an INT drop of 3 or more. Bank the hammer, or wield it for melee. It is also the best altar-engine item (+9 sells for ~314k). Remove curse ends a running Aggravate.
-- **Mirrors reflect your magic** (spell.py:1387 for bolts, :553 for direct spells such as sle and web). A mirror shows as '=' like a ring, and a monster standing on one hides it. Before any directional cast or direction-prompt scroll, check `objects` along the line for "mirror". 10002 died at full 30 HP to its own pulverization. Read unknown scrolls only in town, at every CL. If a direction prompt appears in the dungeon, aim at bare wall with no objects on the line.
-- **d8 melee is at the 5/71 floor** (about 7%) for CL1-6. Lemming farming pays only under giant strength (CL1→5 in 1,500 turns), and gave almost nothing once it ended. Ring mail plus protection (AC 7) makes jackal, kobold and gnome blows 0. Canned DL1 corridors hide trap doors, so `travel_to` over unvisited corridor can drop you a level.
-- **d10 and up:** see section 12, which consolidates every d10-d11 rule.
-- **d9 DL1 (11005 died at T545, CL1):**
-  - Jackal and gnome blows hit for 5-7 raw. AC 5 still takes 0-2 per blow; only AC 7+ makes them 0.
-  - A level-up gives only rnd(3)+1 HP.
-  - Without stealth, sleepers wake as you pass within a few squares (3 of 3 did). At CL1, plan unstealthed routes 6+ squares from every known monster, or don't go.
-  - **Correction (11007):** reading found scrolls on the arrival square under stealth backfired. It was aggravate (799 turns), which drew 4 wanderers in town and killed the CL1 Rogue. At d9, read unknown scrolls only in town and only once AC ≥ 7, when DL1 blows do 0.
-  - Arriving by stairs next to an awake monster is not blow-free (11009 died so); stairs are a one-way escape only. Check all 8 neighbours on a dark level before reading even a known scroll. A monster seen once on a dark level may be following you while the map still draws it where you last saw it.
-  - A sleeping 2-HP d9 monster (kobold, jackal) can be killed under stealth by swinging until a hit lands: misses never wake it, and a dagger does 2. Expect ~18 swings.
-  - **AC 11 at d9 makes jackal, gnome, kobold, snake, jaculi and troglodyte blows 0** (11006). The hobgoblin still does 0-3, and a CL1 Rogue cannot kill it, so never enter a dead-end pocket while one is awake nearby. After the first altar prayers, go to town and sell the gems.
-  - After a forced fall to a dark DL2 at CL1, check that a side corridor has a second exit before entering it. `ustep.py path` prints "no known path" on failure, so never pipe its output into a key walker unchecked.
-  - **Hidden trap doors strand CL1 characters** (11011 fell DL1 → DL2 → DL3 in 315 turns and died to a floating eye, which hits 6-12 at d9). Random levels get rund(2) trap doors, plus arrow, teleport and dart traps (dungeon.py:613-618). `ustep` paths cross seen-but-unwalked squares. At 12 max HP, keep the loot run within ~15 squares of the arrival square, and route over walked squares except for the single frontier step. After a fall, spend stealth only on finding the up stairs. Work corners out from `map[y][x]`, never by counting columns on a printed map.
-  - Track Protect 3 turns and pray again before they run out: a hobgoblin did 0-2 through AC 11 but 3-5 through AC 8 (11013). Lemmings follow you and fill the squares round you, so missile the pack early. Never chase a hobgoblin into a pocket whose other exit has a lemming on it. `d6h1_sneak` waits on a lemming in a 1-wide corridor (it burned 140 stealth turns), so step round it.
-  - A found DL1 chest +1 sells for 1,745: chain mail plus a healing potion by T420.
-  - **Automated clearing on DL3+ wrecks kits** (11015, AC 28 → 5): nymphs stole an INT ring +9 and the orb even at AC 28; a rust monster that `fight` meleed destroyed a belt of striking +9 and rusted the armour negative; ants and centipedes took STR 12 → 3. Any loop must stop on an AC, WC, STR or inventory drop (`d9i5_clearlevel` now does). Kill nymphs with missiles before they come adjacent. Buy a potion of strength when STR drops; AC 22+ stops the drain.
-  - Lemming fortress (a 1-wide dead end with only walls and lemmings adjacent) gave real XP at d9: CL1 → 4 on DL1, CL4 → 6 on DL2. Slow-turn alternation (`d9i5_slowcircle`, `d9i2_slowdance`) kills hobgoblins with no damage.
-  - **Hidden trap doors cannot be detected** (`^` lists only revealed traps, ularn.py:502). An unrevealed one fires 4 times in 17 per step onto it. At d9, `explore` and `travel_to` over unwalked DL3-5 squares hit 3 of them in ~500 turns (11014: DL3 → DL6 at 28 HP, killed by a forvalaka at 14-29 a blow). Below DL2 at under ~40 HP, don't explore. Pray at the first altar you know of rather than hunting for a safer one. Gems render as '<' (not stairs). Rings work just by being carried.
-  - **Town at CL1 (11020 died in town at T818 with 644 gold unspent):**
-    - Drink found unknown potions in town at full HP as soon as you arrive: an unused raise level was found only at death.
-    - Look round the shops with get_state before using `buy`: a jackal camped the store square.
-    - Don't kite a town chaser to refill 1 SP for an `mle` that fizzles 36% of the time. Each refill takes ~130 turns and more wanderers arrive. Go back down to the walked DL1 arrival area instead.
-  - Read stair prompts from the message ("(u) go up" / "(d) go down"), not from `input.answers`.
-  - Cap the opening sneak at ~25 squares from the arrival square. 240 of 325 stealth turns went down one dark corridor for 42 gold, and a hidden arrow trap there hit for 8 of 12 HP.
-  - Town kiting works only against one chaser; with 2+, every route ends at an edge. Below 6 HP, head for the dungeon entrance.
-  - A CL1 Rogue cannot kill even a d9 kobold: AC 6 puts melee at the 4/71 floor, and its blows of 3-5 always land. An awake non-lemming within ~5 of the arrival means go up to town at once while the exit is clear, then snipe from the entrance (`tools/d8i4_snipe.py`: rest in town, step down, `mle`, step up). Don't spend the single SP in the open. Look round the arrival square before any sneak run.
-  - Kiting a same-speed chaser works only in a straight line toward a known exit or stairs; stairs you pass shake a chaser (11002 died kiting in a dark 3-row room at T43).
-  - A d9 orc hits for 4-13 through AC 7 and shows only when adjacent on a dark DL2. Never explore DL2 at d9 without ~30+ HP and a healing potion. After a forced fall or teleport, go straight for the up stairs over known ground.
-  - AC 7 (ring mail + shield) makes d9 kobolds do 0.
-  - In Umaps canned maps, `-` is an object and `.` is a monster spawn, but only on levels deeper than DBOTTOM−5 (dungeon.py:359). Canned DL1-10 `.` squares spawn nothing (corrected by 11015). Pick doors into object-only areas (11001, map 6: behind 31,4 / 30,11 / 25,5).
-  - **A DL1 altar beats chain mail at d9** (11004): 25 prayers of 50 gold took studded leather +0 → +9, with ~7,700 turns of Protect 3 (AC 15 at CL3). One 700-gold ruby paid for most of it.
-  - d9 SP regen is 100 + 4·(9 − CL − energy) turns per SP, so a fizzle (~36% at INT 12) costs 100+ turns. Don't enter 1-wide corridors or mazes on DL2+ with under 2 SP.
-  - Town fills with wanderers by T3,000 (5 hobgoblins). Bump-killing lemmings while walking starts a town plague, so walk with ustep paths. `tools/d9g4_circlekite.py` kites chasers round town until SP refills.
-  - The bridge now refuses unknown scrolls and potions anywhere outside town unless `unknown_ok`: 11004 died to an orc that create monster made while its armour was off. The arrival-square exception is withdrawn: it killed 11007 (aggravate) and 11009 (teleported DL1 → DL3 at CL1).
-  - Never read unknowns as a last resort at low HP: 12 of 81 make things worse (haste monsters, create monster, aggravate).
-- **d8 DL1 is already lethal at CL1.** A snake has 8 HP, hits for 4-6 and always lands at AC 2, so you can't fight it. Keep the starting-stealth loot close: `dexplore --radius 10`, not 99, because a trap door at 5 HP killed 10003. Without stealth, never pass next to a sleeping non-lemming. Cast `chm` before a risky pass, not as a rescue. A door-sealed area on a canned level is a safe camp, since monsters can't open doors.
-- **d7 prince blow: 127 + rnd(127) + 19 − AC**, so 95-221 even at AC 52. Max HP must be over ~230 before the volcano, or the whole climb must be under hold (`hld` spell, `wtw` or a third hold scroll). The d7 store stocks only 2 hold scrolls and had run out of stealth, hold and teleport by T21,000, so buy the kit early. Read enlightenment from about row 7-8 (it covers ±7 rows). V5 map 3: arriving at 37,4 puts you in the east part, whose only way out is the 1-wide square 53,1.
-- **The town lemming plague at d5** comes from lemmings that spawn in town and breed when hit; they do not follow you up (corrected after 12020). Missile town lemmings rather than meleeing them. Sell gems at the bank at once (before T500), while town is clear: lemmings next to you shut the bank and the trading post. In one d5 game 70 lemmings held town by T600.
-- **Lemming fortress (seed 7022, CL1 → CL7 with no damage):** stand where all 8 neighbours are lemmings or wall. Nothing else can reach you, and a swing cannot breed without a free square. `tools/lemfarm.py --fortress --breedfill` farms it. It cost about 900 turns per level at CL5-7.
-- Hobgoblins hit for 4-7 at AC 3 at d5. At CL6+ a missile pierces a lemming and kills what stands behind it.
-- **Directed missile spells lose 3 + k/2 damage per square travelled** (spell.py:1392): 5 a square at d5, 6 at d6. At CL1-3 cast `mle` only at an adjacent target. Kill lemmings only with missiles or from a no-breed corner.
-- **Every wait or rest loop must check HP after each call and stop on any drop.** A shell loop that sent `.....` while standing on an unknown arrow trap took a d5 Rogue from 12 HP to dead (seed 7024). Step back only onto squares you have already stood on, since random DL1 levels have hidden traps. Retreat with `tools/retreat.py GAME X Y`: it re-plans each step and never ends next to a non-lemming.
-- An adjacent lemming does not move off a 1-wide corridor. Wait for SP on a known safe square, not beside it. Plan for 3 fizzles in a row at INT 12. Chain mail (AC 6) from two found gems makes DL1 gnome and jackal blows do 0 at d5.
-- **A DL1 teleport trap is no escape at low CL:** it sends you to level rnd(5)−2 (40% town, 20% each DL1/DL2/DL3; dungeon_obj.py:512). A d5 game landed on DL3 at CL1 and died there.
-- **d5 zombies (DL3+) hit every time for 7-12 at AC 3** and outlast CL1-2 missiles. After one zombie hit, leave the level. Never flee down a long 1-wide canned corridor (map 1 spirals): a wanderer from the other side sandwiches you. Flee toward stairs.
-- Fleeing a same-speed chaser costs no blows; reading/quaffing next to it costs one. Gamble while you still have HP for one more worst-case blow.
-- A door whose open has already failed once has lost its trap.
-- Budget for half your missiles fizzling at INT 12 (4 of 7 in one d5 game).
-- `tools/cexplore.py GAME MAP` explores a canned level from its Umaps map and never steps onto a closed door.
-- **Stay on DL1 until CL5+ and AC 8+ at d5.** Two d5 replay games died after unknown teleport traps threw them deeper (DL1→DL3, then DL3→DL4). Explore tools walk onto unknown traps, so new ground is the risk.
-- Melee to-hit is `rnd(20) < monAC + CL + DEX + WC/4 − 12 − k` (the monster's AC is already lowered by k), with a flat ~7% floor (monster.py:1235). Work it out before you plan to finish anything in melee at d5.
-- A d5 rust monster has about 33 HP and strips the shield and then the armour (AC 8 → 1 in one game). Fight it only from range with SP to spare; otherwise leave the level.
-- Dumb monsters move to the adjacent square nearest you in straight-line distance. One that trails you never attacks while each step leaves you 2 squares away. Take corridor corners diagonally. In rooms they catch you. They cannot pass closed doors.
-- Slow monsters (troglodyte, hobgoblin) do nothing on odd turns. Using an item you have just stepped onto, while 2+ squares from every monster, costs no blow.
-- Cheap early AC: at d5 a diamond (2,000 gold) and a scarab (1,500) bought chain mail, a shield and a healing potion by T1000, giving AC 8.
-- `tools/dexplore.py` explores the dungeon without opening doors (refuses below full SP).
-- **Altar money engine at d5:** an amulet of invisibility prayed from +5 to +22 at a DL2 altar sold for 617k, enough for the lance and the whole store. Pumping a ring of cleverness to +9 (INT 22) ended the missile fizzles.
-- Lemmings breed onto a free square next to the *player*. `tools/lemfarm.py` only pays in a true one-exit dead end; one game lost about 1,500 turns to it.
-- **Gold → armour first.** Pick up every gold pile, potion and scroll (`explore` ignores items: use `pick_up`). First town trip at 100+ gold: studded leather (100), then ring mail (400), chain (850), shield (1,500). Then lemming-farm.
-- **Never melee lemmings while your to-hit is low** (CL1-7, WC 0-3 at d4+): every swing that does not kill breeds one 41% of the time, so swinging makes a plague (two d5 games lost 10,000 turns this way). Missile straight lines of them; standing still is safe (adjacent lemmings do not move, so they do not breed). Never read unknown scrolls in town (aggravate drags every town lemming to you).
-- Sell found chests at once (a +1 chest is 1,745, a +2 is 2,536): that is the d5 armour money. A potion of strength (1,500) sets STR to 12; giant ants and centipedes take it away again.
-- **Farm lemmings from a wall gap** (a doorway with walls on both sides, so only lemmings reach you): CL1 → CL6 with no damage in ~3,000 turns. Lemming XP is ~1: stop at CL5-6. Before leaving, missile the lemmings along lines to open a way out, and leave only at full SP.
-- **Smart non-flying monsters never step on a known pit or trap door.** A pit in a 1-wide corridor is the safest place to rest and cast from (the DEX 14 fall chance with a light pack is ~3%).
-- Regeneration at CL1: 1 SP per ~112 turns, 1 HP per ~29. Cast only from 2+ squares away; keep 4+ SP before stepping into unknown ground. Hobgoblins act only every other turn: step away on their off turn.
-- Never `explore` with `ignore_monsters=true` at d4: it walked one game into three hobgoblins.
-- At HP ≤ a monster's biggest blow, read unknown scrolls and drink unknown potions before swinging.
+**Difficulty 3 and up:** the per-difficulty early-game rules (numbers, the stealth opening, lemming fortresses, slow-monster timing, town, dark levels, unknowns) are consolidated in section 12 (d3-d9) and section 13 (d10+).
 
 **Other early-game knowledge**
 - **Brass lamp:** step on it and rub (`r`). ~20% per rub a genie teaches any spell by code; ask for `per` (permanence). ~10% of rubs cost half your HP and the lamp vanishes 15% of the time, so rub at full HP. Two of five d0 games found one on DL1; the winner used its `per` to make hold permanent for the climb.
 - **Magic missile is the early weapon.** At INT 12 it fails about 1 cast in 3, so never count on it as a rescue.
 - **Lemmings** never hurt you, and farming them with `fight` reach 2 gets you to CL6-7.
   - Every melee hit breeds another 40% of the time.
-  - Farm in an open room, never in a corridor (lemmings plug it permanently) and never near the stairs (they follow you into town, and shops won't open while a monster is adjacent).
+  - At d0-d3 farm in an open room, never in a corridor (lemmings plug it permanently). At d4+ farm only from a fortress (section 12). Lemmings don't follow you between levels, but shops won't open while a monster is adjacent, so never farm near them.
   - One magic missile kills a whole line of them without breeding.
 - **Giant ants and centipedes** drain STR permanently. Kill them at range. A potion of strength resets STR to 12.
 - **Rust monsters** (DL3+ at d3), **disenchantresses** and **gelatinous cubes** dull your weapon each time you hit them: any weapon, even at +0 (a +0 hammer went to -2; -10 disintegrates), and their hits rust armour (chain mail to -5). Rust monsters took a sunsword from +4 to +2 during one prayer session. Kill them with missiles or cone of cold, or unwield first, or walk away.
@@ -657,9 +390,323 @@ Read stealth at the top of the shaft in town. The landing square is random and c
 - **The engine depends on an altar on DL1-3.** Every win ran one. Without one (13004), XP and gold stall around CL7. The fallback is selling found chests, gems and unique weapons.
 - **The volcano is decided by never touching an awake prince, not by HP.** From about d7 his blow no longer grows. Stealth turns, hold scrolls and a climb scouted on the way down decide it.
 - **Store stock is the hard ceiling** on stealth and hold. Without permanence, wtw or hold-monster books, a climb has to fit inside 2 stealth + 2 hold + time warps. Read every book, and keep a teleport for V1.
-- From d10, read section 12.
+- For d3-d9 read section 12; from d10, section 13.
 
-## 12. Difficulty 10 and up
+## 12. Difficulty 3 to 9
+
+This section consolidates the notes from the d3-d9 games, 75 of which were in the December ladder (`POSTMORTEMS.md`). The seed in brackets is the game that taught the rule. Section 13 continues from d10.
+
+### How difficulty scales
+
+- **Blows.** A monster's blow is damage + rnd(damage) + its level − AC. From d4 it always lands, because the to-hit bias is k + 1. Base damage grows as (6+k)/5, capped at 127, so it stops growing around d7. Monster HP grows as (6+k)/6.
+- **Melee.** To-hit is `rnd(20) < monAC + CL + DEX + WC/4 − 12 − k`, where the monster's AC is already lowered by k (monster.py:1235). There is a flat floor of rnd(71) < 5, about 7%. A d4 Rogue at STR 8 hits ~45% for 2. A CL1 Rogue hits a d3 jackal about 1 swing in 5 and a d5 jackal 5.6% of the time. Melee stays at the floor through CL6 from d8. In the monster data, "AC" means how easy a monster is to hit (higher = easier): a jackal (7) is hard to hit but dies in one hit, and a kobold (15) is easy.
+- **Missiles.** Directed missile spells lose 3 + k/2 damage per square travelled (spell.py:1392), so 5 a square at d5 and 6 at d6. At CL1-3, cast `mle` only at an adjacent target. At CL6+ a missile pierces a lemming and kills what stands behind it.
+- **Fizzles.** At INT 12 `mle` fails a third to a half of the time (4 of 7 in one d5 game), with streaks of 3. Pumping a ring of cleverness to +9 (INT 22) ends the fizzles.
+- **Regeneration.** At CL1, HP comes back at 1 per ~29-31 turns and SP at 1 per ~112-116. At d9 SP takes 100 + 4·(9 − CL − energy) turns, so a fizzle costs 100+ turns. At d7 CL16 1 SP comes back every 56 turns.
+- **Level-up HP is tiny.**
+  - d6: (CON−6)>>1 = 2 per level (player.py:696).
+  - d7: rnd(3) + rnd((CON−7)>>1).
+  - d9: rnd(3)+1.
+  Level up while heroism runs (CON +11) for about 3× the HP, and raise CON first (sturdiness, increase ability, Fighter's Training) for ~6 a level. At full HP each potion of healing adds +1 max HP.
+- **Movement.**
+  - Outside stealth or aggravate, only monsters within ±5 columns / ±3 rows of you move (±10 / ±5 under aggravate).
+  - Dumb monsters step to the adjacent square nearest you in straight-line distance: one that trails you never attacks while each of your steps leaves it 2 squares away. Take corridor corners diagonally. In rooms they catch you, and they cannot pass closed doors.
+  - Smart monsters never step on a known pit or trap door.
+  - Slow monsters (hobgoblin, troglodyte) act only on even turns.
+- **Waking.** A miss never wakes a sleeper; only a hit does (hitm sets STEALTH_AWAKE). A monster that moves is awake for good (monster.py:684). The last monster you hit hunts you within x−6..x+7, y−4..y+5.
+- **Hits under hold.** A hit on any monster gives every awake monster a free move, even under hold. The hit sets Hold to 1, regen clears it after your action, and monsters move before any recast.
+
+### Blow and HP numbers by difficulty
+
+| d | Monster | Numbers |
+|---|---|---|
+| 3 | jackal | 1-5 a blow to a CL1 Rogue |
+| 4 | hobgoblin, jackal | 4-7 and 2-3 through AC 2; almost nothing at AC 8-10 |
+| 4 | spirit naga | 28-49 a turn through AC 30 |
+| 4 | nymph | steals through AC below ~18 |
+| 5 | jackal, kobold | 2-3 at AC 2, never missing; 1-2 at AC 3; 0 at AC 6 |
+| 5 | hobgoblin | 5-6 HP; 3-7 at AC 3 |
+| 5 | zombie (DL3+) | 7-12 at AC 3, every time |
+| 5 | rust monster | ~33 HP; strips the shield, then the armour (AC 8 → 1) |
+| 5 | type IV demon lord (DL12) | 67 in one blow through AC 35 (7043) |
+| 5 | DL7 mobs | 10-20 through AC 43 |
+| 6 | jackal, kobold, gnome | 4-5 raw, so 0 at AC 5 |
+| 6 | hobgoblin | 7-11 raw: 5-8 through AC 2, 2-5 through AC 5, 0-2 at AC 9 |
+| 6 | orc, quasit | 10-17 raw; an orc does 3-10 at AC 8; a quasit has 28 HP |
+| 6 | zombie | 4-11 at AC 8 |
+| 6 | hell hound | rnd(15)+8−AC every attack; ~40 HP; its breath ignores fire resistance (monster.py:466-473) |
+| 6 | demon prince | ~131 a blow; 189 in one blow seen |
+| 7 | demon prince | 127 + rnd(127) + 19 − AC: 95-221 even at AC 52 |
+| 8 | hobgoblin | 7 HP; 5-9, always lands |
+| 8 | snake | 8 HP; 4-6 at AC 2, always lands |
+| 8 | xvart | two did 28-45 a turn through AC 29 |
+| 8 | Lucifer | 256-537 through AC 45 |
+| 9 | jackal, gnome | 5-7 raw: 0-2 at AC 5, 0 at AC 7+ |
+| 9 | kobold | 3-5 at AC 6, always lands; 0 at AC 7 |
+| 9 | hobgoblin | 0-3 at AC 11; 3-5 at AC 8 |
+| 9 | floating eye | 6-12 |
+| 9 | orc | 4-13 through AC 7; on a dark DL2 it shows only when adjacent |
+| 9 | spirit naga | 45 + rnd(45) + 10 − AC (up to 54 through AC 46); AC −20; 57 in one turn |
+| 9 | red dragon | 34-37 a turn |
+| 9 | forvalaka | 14-29 a blow |
+| 9 | demon prince | 105 in one turn |
+| 9 | arrow trap | ~25 per turn you stand on it |
+
+AC thresholds that make the common DL1 monsters (jackal, kobold, gnome) do 0: AC 5 at d6, AC 6 at d5, AC 7 at d8-d9. AC 11 at d9 also zeroes snakes, jaculi and troglodytes. Specials (rust, nymph theft, centipede drain) land only when damage + 2k + 3 > AC, so they almost never land at AC 20+.
+
+### The opening: DL1 and town at CL1-6
+
+- **Stealth first (d5+).** Read the Rogue's starting stealth scroll on DL1 at once. Under stealth only monsters that are already awake move, and new monsters are created asleep. 353 turns looted DL1 and DL2 at d6 and paid for chain mail and a shield (AC 8) by T500. The store sells two more stealth scrolls for the volcano.
+  - Loot with `pick_up` (one call per item) or `tools/d6h1_sneak.py`, never the `explore` skill, which spent 141 stealth turns mapping and picked up nothing.
+  - Keep the loot close: `dexplore --radius 10` or a sneak within ~15-25 squares of the arrival square. Trap doors and hidden arrow traps lie near it (10003 died to a trap door at 5 HP; an arrow trap hit for 8 of 12).
+  - Look round the arrival square before any sneak run: an awake jackal can be beside it from turn 0. `d6h1_sneak` waits on a lemming in a 1-wide corridor (140 stealth turns burned), so step round it.
+  - Leave with a few turns to spare.
+- **The DL1 entrance is your retreat point, not a camp.** Monsters outside their window never move, so camping brings almost no XP, while town wanderers build up (7021).
+  - At CL1-2, stay within 6 squares of the entrance (MUST; `dexplore.py --radius 6`, started on the entrance square).
+  - Hunt in short hops from full HP and full SP. Come back between hops, and leave the level the moment anything shows up.
+- **Sniping from the entrance.** Step down, cast `mle` at whatever waits by the entrance, and if it fizzles step straight back up to town; rest ~120 turns for the SP and repeat (`tools/d8i4_snipe.py`). A camping hobgoblin takes about 250 turns a cycle, so budget 1,500 turns. If an awake non-lemming is within ~5 of the arrival, go up while the exit is clear and snipe from there.
+- **Armour first.** Go to town at 100-150+ gold. Buy studded leather (100), then ring mail (400), chain mail (850) and a shield (1,500), plus a healing potion (900).
+  - Sell gems at the bank at once and found chests at the trading post (+1 sells for 1,745, +2 for 2,536).
+  - Make the first purchase while town is empty, before ~T500-600.
+  - Swap armour (T, then W) the moment nothing is within 3 squares (7041 died carrying ring mail +1 unworn).
+  - Cheap early AC: a diamond (2,000) and a scarab (1,500) bought chain mail, a shield and a healing potion by T1000 at d5 (AC 8).
+- **A DL1 altar beats chain mail from d6** (11004).
+  - 50-gold prayers give Protect +3 for ~800 turns half the time.
+  - 25 prayers took studded leather +0 → +9, with ~7,700 turns of Protect 3 (AC 15 at CL3).
+  - A 20-gold store dagger prayed to +9 sells for ~4.7k and bootstraps the engine.
+  - Track Protect turns and pray again before they run out.
+  - Keep 50+ gold whenever you may have to cross an altar square.
+- **What a CL1 Rogue must not fight.**
+  - No melee except lemmings until ring or chain mail, healing and CL5+. A CL1 Rogue cannot kill a d9 kobold or a d6-d9 hobgoblin.
+  - Never stand next to two non-lemmings. Stop any melee loop at 60% HP or 2× the biggest blow taken.
+  - At d8-d9, any hobgoblin or snake at CL1 means leave. Never enter a dead-end pocket while one is awake nearby (10010).
+  - A sleeping 2-HP monster (kobold, jackal) can be killed under stealth by swinging until a hit lands: misses never wake it. Expect ~18 swings.
+- **Slow monsters** (hobgoblin, troglodyte) act only on even turns.
+  - Swing or cast on actions that end on an odd turn and step back on even ones, and they never land a blow (`tools/d6g5_slowalt.py`, `d9i5_slowcircle`, `d9i2_slowdance`).
+  - Set parity with `.` before stepping onto the entrance.
+  - Using an item you have just stepped onto, while 2+ squares from every monster, costs no blow.
+- **Lemming fortress: the zero-damage XP source.** Stand where all 8 neighbours are lemmings or wall: nothing else can reach you, and a swing can't breed without a free square (`tools/lemfarm.py --fortress --breedfill`).
+  - It took CL1 → CL7 at d5 (7022) and CL1 → 4 on DL1 / CL4 → 6 on DL2 at d9. It costs about 900 turns a level at CL5-7, and lemming XP is ~1.
+  - Farm from a 1-wide dead end or a wall gap (a doorway with walls on both sides). In open ground lemmings breed next to you without limit.
+  - Never farm in a corridor or on a route: one d3 swarm filled a maze DL1 and cost 12,000 of the 40,000 turns.
+  - Never farm in town at d4+: the plague blocks shop doors for the rest of the game.
+  - At d8 farming paid only under giant strength.
+  - Before leaving, missile the lemmings along lines to open a way out, and leave only at full SP.
+- **Never melee lemmings while your to-hit is low** (CL1-7, WC 0-3 at d4+): every swing that does not kill breeds one ~41% of the time. Two d5 games lost 10,000 turns to the resulting plague. Missile straight lines of them. Standing still is safe: adjacent lemmings don't move or breed.
+- **Lemmings in town** spawn there and breed when hit; they don't follow you up. Next to you they shut the bank and the trading post (70 held d5 town by T600). Missile them; never bump-kill them while walking.
+- **Retreating.**
+  - Retreat only over floor you have already walked this trip, in a straight line, so each step ends 2 squares from the chaser. Check the line is not a dead end first, and take corridor corners diagonally.
+  - Flee one key per call, never a pre-planned multi-key string (7023).
+  - `tools/retreat.py GAME X Y` re-plans each step and never ends next to a non-lemming, but plans only round monsters you can see.
+  - Lemmings trailing you take the square behind you and break the retreat; missile them or shed them first.
+  - Fleeing toward stairs works: stairs you pass shake a chaser. Kiting a same-speed chaser in a dark room does not (11002).
+  - Never flee down a long 1-wide corridor: a wanderer from the other side sandwiches you.
+- **Town is a short refuge, not a camp.**
+  - Wanderers build up: 6 at d5 by T1,200, 5 hobgoblins at d9 by T3,000. Once 2+ camp beside the town arrival square (21,10, next to the entrance at 22,10), town is closed: live on DL1.
+  - Never climb to town at 0 SP. Look for town monsters before calling `buy` or `travel_to`, because they walk you through the pack. Walk to the store square (45,11) yourself.
+  - Town kiting works only against one chaser and only in the middle rows (y 5-11). With 2+, every route ends at an edge, so below 6 HP go back down the entrance.
+  - Don't kite to refill 1 SP for a 36%-fizzle `mle` (11020).
+  - `tools/d9g4_circlekite.py` kites chasers round town until SP refills.
+- **Dark DL1 levels (d8+).** A monster shows only when adjacent, so an awake one always gets the first blow.
+  - Step into unseen ground only at full HP and SP.
+  - The first HP loss means head for town.
+  - Never run `d6h1_sneak` or `dexplore` while an awake monster is unaccounted for. The `monsters` list there is display memory: a monster shown on your own square means its position is unknown and it is probably adjacent.
+  - Check all 8 neighbours before reading even a known scroll.
+  - Without stealth, sleepers wake as you pass within a few squares (3 of 3 at d9), so plan routes 6+ squares from every known monster.
+  - Stairs are a one-way escape only: arriving next to an awake monster is not blow-free (11009).
+- **Doors.**
+  - On canned levels a failed open (7 in 11) with trap value 7-8 shocks for rnd(20), 6 adds rnd(400) aggravate, and 9 costs 1 STR. Each fires once, and a door whose open has already failed has lost its trap. Random-level doors are not trapped.
+  - The bridge refuses opening a door at HP ≤ 20 (`doors_ok`); 7044 died opening one at 12/12 HP.
+  - A sealed room behind a closed door is a safe place to rest and read.
+- **Rests and scripts.**
+  - Every wait or rest loop must check HP after each call and stop on any drop: a `.....` loop on an unknown arrow trap killed 7024. An arrow trap fires again after every action on its square, so step off at the first hit.
+  - In this build `s` does not pass a turn; `.` does.
+  - The bridge refuses 2+ `.` keys in one call while hurt, a second `rest` right after one stopped for a monster (`again_ok`), and every walking skill after an HP drop until get_state. The HP guard resets on every get_state, so a polling script must stop by itself.
+  - A loop calling `rest` must stop when the result is not "rested".
+  - Check the inventory after every multi-step script, and re-read it before every quaff or read: pickups re-letter the pack.
+
+### Unknown scrolls and potions
+
+- Read and drink unknowns only in town, at full HP, with AC ≥ 7 and nothing near. The bridge refuses them anywhere outside town unless `unknown_ok`.
+  - The arrival-square exception was withdrawn: it killed 11007 (aggravate, 799 turns) and 11009 (teleported DL1 → DL3 at CL1).
+  - A teleport scroll on DL1-2 can drop a CL1 character on DL3.
+  - Half Damage (from poison) halves your spell damage too, so a d5 `mle` then leaves a hobgoblin alive.
+- Never read them as a last resort at low HP. 12 of 81 make things worse (haste monsters, create monster, aggravate), and reading next to a chaser costs a blow. If you must gamble, do it while you still have HP for one more worst-case blow.
+- Never read unknowns in town with lemmings about: aggravate drags every one of them to you.
+- Take off armour at +9 or more before reading enchant armour or any unknown scroll: it destroys the armour 90% of the time (player.py:1165; stainless plate +9 lost, AC 34 → 13).
+- Buy identify (3,400) and read it with all your unknowns: one game wasted 3 healing potions, and found scrolls turned out to be hold and stealth. Drink found potions early in town: an unused raise level was found only at death (11020).
+- **Mirrors reflect your magic** (spell.py:1387 for bolts, :553 for direct spells). A mirror shows as '=' like a ring. Before any directional cast or direction-prompt scroll, check `objects` along the line (10002 died at full HP to its own pulverization). If a direction prompt appears in the dungeon, aim at bare wall.
+- **Bessman's flailing hammer sets INT to 3 while carried** (player.py:994), so spells fail ~85% of the time. `dexplore` and `sneak` pick it up silently (10007). The bridge warns on an INT drop of 3+. It is the best altar item (+9 sells for ~314k).
+
+### Below DL1
+
+- **Gate DL2+.** Stay on DL1 until CL5+, AC 8+ and 2+ healing potions (thieves steal one). At d9, don't explore DL2 without ~30+ HP and healing. Bank gold before DL3 (leprechauns took 2.7k).
+- **Hidden trap doors can't be detected.** `^` lists only revealed traps (ularn.py:502), and an unrevealed trap door fires 4 times in 17 per step onto it.
+  - Random levels get rund(2) trap doors plus arrow, teleport and dart traps (dungeon.py:613-618). Canned DL1 corridors hide trap doors too.
+  - `explore`, `travel_to` and ustep paths cross unwalked squares: 11011 fell DL1 → DL2 → DL3 in 315 turns, and 11014 fell DL3 → DL6. At d6, two trap doors in a row dropped a CL6 from DL2 to DL4.
+  - Below DL2 at under ~40 HP, don't explore. Go down by stairs when you mean to.
+  - After a forced fall, spend stealth only on finding the up stairs, over known ground.
+- **A DL1 teleport trap is no escape:** it sends you to level rnd(5)−2 (40% town, 20% each DL1-3; dungeon_obj.py:512).
+- **Leave the level** after one zombie hit (d5), when a quasit shows below CL7 (d6), when an orc or zombie appears at CL1-3 (d6), and when a white dragon or a level drainer appears.
+- **Hell hounds:** don't melee one below AC 23 or without healing. They vaporize `mle`, but `cld` kills them (check `spelweird` in spell.py before casting).
+- **Rust monsters, disenchantresses and cubes** dull the wielded item by 1 per hit, chests included (10012 lost 5 plusses, ~500k), and rust worn armour.
+  - Never fight one with a money item wielded, and never take armour off next to one.
+  - Kill them with missiles or `cld`, or walk away. A drained lance prays back (−3 → +9 in ~50 prayers; −8 → +9 in ~54).
+- **Nymphs** steal items that are not worn or wielded (they took an INT ring +9 and the orb even at AC 28), so wield your best ring and kill nymphs with missiles before they come adjacent. Ants and centipedes drain STR until about AC 22.
+- **Automated clearing on DL3+ wrecks kits** (11015, AC 28 → 5). Any loop must stop on an AC, WC, STR or inventory drop (`d9i5_clearlevel` does).
+- **Don't dive the dungeon.** Stop at about DL10 at d5: DL6-12 have trap doors, and an invisible type IV demon lord on DL12 killed a CL15 Rogue (7043). From d9, a spirit naga can do 54 a turn from DL7, so no `lance_dive` or reach-2 `fight` below DL6 under ~110 max HP (11010). Take XP from sleeping V1-V3 lairs under stealth instead.
+- **Below 50% HP after a fight on DL5+,** quaff instant healing or read teleport at once; don't rest there.
+- **Hold, then swing.** Cast `hld` with a dragon or spirit naga adjacent, then lance it (misses don't break hold). Spirit nagas have AC −20, so plan 30-50 swings; heroism (DEX +11) makes one hittable ~50% of the time.
+- **Canned map 3 (DL2/DL3):** the east and west halves connect only across an altar square. Bank the gold, or cross with `pj` (just pray).
+
+### The altar engine at d3-d9
+
+- **What it has paid for:**
+  - d4: amulet of invisibility +5 → +34 (~680 prayers) sold for 617,313; Vorpal Blade +0 → +11 in ~90 prayers for 657,151; sunsword +12 ~580k.
+  - d5: found chest to +9 (~15 prayers) → store amulet of invisibility +5 → +21/22 (617k, the sale cap) → lance by T5,550.
+  - d6: 18 prayers of 50 took a belt of striking +1 → +7 (WC 30), chain mail to +2 and 7,000 turns of Protect 3 (AC 15 at CL6 by T4,700). DL3 (8013): chest +3 → +10 in ~18 prayers; sunsword +0 → +9 in ~50; two-handed sword +0 → +11 in ~40.
+  - d7: a DL1 engine made ~1.5M by T3,700 from a found chest.
+  - d9: a found DL1 chest +17 sold for 430,620 after ~330 prayers by T3,300.
+- **Pumping past +9.** A sunsword stuck at +9 (each prayer then gains only ~2.4%), but chests and the amulet of invisibility keep climbing: a chest went +12 → +18 (603k) in ~160 prayers.
+- **Setup.**
+  - Wielding the item and wearing the armour (shield off) enchants both together. Wield your most valuable item, because nymphs steal the rest.
+  - Put the gold pile on the altar's other neighbour, so each refill is 2 steps. Any turn spent on the pile's square picks it up again, so wield items on the altar's neighbour square.
+  - The first prayers need no pile: gift gold÷10+1 (`d6h2_pray --auto`). `d8h3_altarrun` CYCLES means 50 rounds of 9 prayers each.
+  - Pump the cleverness ring first, and missile lemmings out of the altar pocket.
+- **Finding altars.** There are 0-2 per level. Enlightenment and magic mapping show altars; treasure finding (800) shows only gold and gems (potion.py:278). Read unknown DL1 scrolls early in town: one enlightenment found the d5 winner's altar. No altar on DL1-3 means no engine.
+
+### Shopping and the store at d3-d9
+
+- The store stocks only 2 hold scrolls, 2 stealth, 2 teleport and 1 extension, and never restocks; buy them early (the d7 store had run out by T21,000). Instant healing appears not to run out. 5 healing potions (900 each) add +1 max HP each when drunk at full HP.
+- Don't spend the store stealth on a long dungeon trip.
+- The College's 5 courses (1,250 gold, 65 mobuls) gave STR +4, INT +7 and DEX +3, and the time was free at d7. They cost 8,500 turns at d8.
+- Pack slots are 15 + CL/2 (20 at CL10), so plan the volcano kit for them. A chest weighs 30 + its plus.
+- The shaft slip uses base STR + STREXTRA, not ring bonuses: the limit is 45 + 3 × base STR lb. A potion of strength (1,500) sets STR to 12.
+- Monster detection costs 800; buy two.
+
+### The volcano at d3-d9
+
+- **Max HP and stealth.** A d6 prince killed a CL14 at 66 max HP in one turn, the turn stealth was gone. Max HP needs to be well over 200 at d6-d7 (about 230 at d7), or the whole climb must be under hold. 79 max HP was far too low for d9 V5. Never be in the volcano without stealth.
+  - Haste does not stretch stealth.
+  - A forward time warp read under stealth burned 100 stealth turns, so read time warps before stealth. A time warp moves time −8 to +1 mobuls and extends every running effect.
+  - Stealth comes only from scrolls, and the store never restocks.
+- **Don't take the shaft at d8 with under ~100 HP:** 10012 arrived at CL9 / 39 HP next to an awake silver dragon.
+- **V1 levels.** Under stealth the lance one-shots sleepers (a miss never wakes them). Two heroism potions during V1 sweeps took CL7 → 16 and HP 37 → 123 (9001). A V1 green urchin lair by the shaft gave CL10 → 12 in a few turns.
+- **Clear sleepers before stealth ends.** Before the cure grab, clear every sleeper inside your movement window: they all move on the turn stealth ends. Never strike anything inside an awake Lucifer's or prince's window.
+- **Never read or quaff unknowns in the volcano** (10006: aggravate woke a red dragon and two purple worms). With hold running and 2+ awake monsters adjacent, walk away or teleport: lancing one ends the hold, and the others' free blows (~112 at d8) went through life protection.
+- **Never rest in the volcano without hold or stealth** (10001); the bridge refuses it.
+- **Never stand still on V5 or DL15.** A hidden trap door re-rolls 4 in 17 every turn you stand on it (object.py:694), and on the bottom level that is instant death (10004 died at 100/100 HP waiting for hold to end). Pass turns by stepping between squares you have already crossed; the bridge refuses `.` and `rest` there unless `bottom_ok`.
+- **Carry the wand of wonder on V5:** owning it makes you escape every trap door (object.py:701). It also makes you float over pits (dungeon_obj.py:547), so drop it before a pit you mean to fall through, or descend by teleport, Z or trap door. Without it, every new V5 square is a gamble (11018).
+- **Going down below V2.** Only V1 and V2 have down stairs (dungeon.py:577), so V3 → V4 → V5 needs pits, trap doors or teleports.
+  - Pits on V5 and DL15 are bottomless.
+  - A pit fall does up to 3×level + 3 (V3 → V4 did 52 of 85), so cast `hld` before stepping on and again on landing, and have 60+ HP. Pressing `.` on a pit re-rolls the fall each turn.
+  - At DEX 38 a fall needs the flat 5% roll. Pack weight decides pit falls: drop spare chests and gold first.
+  - Volcano teleport traps can skip a level (V1 → V3).
+- **Z.**
+  - Z inside the volcano drifts down by rnd(4)−2 per press. It is no way home from V1, at about 51% death.
+  - Without `wtw`, each press costs ~1.3% death in rock (11003 died on the 14th press). Cap it at ~5 presses, or use teleport scrolls, which have no rock roll.
+  - Z under `wtw` went V2 → V5 in 2 presses with no rock risk (`tools/d7g1_zdown.py`). Hold keeps running through Z.
+- **Doors and walls.**
+  - Opening a door averages 2.75 tries (up to 10): budget 3 stealth turns per door.
+  - Spells blast doors without rolling the trap: lightning always (40 needed), `bal` always by CL15, `cld` 88% at CL16, and `mle` only ~27% at CL14.
+  - Lightning (rnd(25)+20+2·CL) crumbles V1/V2 walls (57+). Pulverization crumbles a V1/V2 wall cell but not V3+ (spell.py:1342); aimed diagonally at the wall beside a corridor-plugging prince, it opens a way round him (d5 win). `lit` knocks down DL8-10 maze walls. `vpr` tunnels through V1/V2 rock.
+  - Volcano doors and dragons are both 'D' in the map: check the monster list.
+- **Princes.**
+  - A bump hits a prince only ~4/71 at d7, and a miss leaves him asleep. With Slayer (10,000 to demons) keep swinging: 2-18 swings killed each one for ~500k XP (CL14 → 20). Keep Slayer wielded in the volcano, and strike visible monsters only with the lance (`tools/d7g3_vsweep.py`).
+  - After a bump-miss without Slayer:
+    - leave that level by the nearest known exit;
+    - never cast a bolt or cone through that square (`cld` wakes and hurts princes);
+    - re-run your BFS with the square blocked;
+    - never rest within 5 columns or 3 rows of it (11016, 11008).
+  - Sleeping princes plug 1-wide corridors on every volcano level: budget 6+ teleports or Z presses. Seen chokepoints: V2 map 11 at 64,5, and the V4 map 14 pit pocket at 51,11.
+  - A lured prince is awake for good and walks through walls: park him 12+ columns from the cure, the stairs and every route, or teleport away.
+  - See invisible does not reveal princes; only the Eye of Larn does, and it exists only on DL15.
+- **Spells and books.**
+  - `hld` gives rnd(10)+CL turns per SP, stacks, and carries across stairs: the best volcano tool.
+  - A `per` book can turn up on V1-V3. Cast it with stealth, dex, str and charm running and all become permanent; it fails below CL12.
+  - `tel` (1 SP) teleports nagas and dragons out of your way.
+  - `sle` kills sleeping adjacent non-demons with no to-hit roll (not xorns).
+  - `mle` passes through xvarts but still marks them as the last monster hit.
+  - `drl` costs half your HP even on an empty square.
+- **Life saving.** The amulet of life preservation only blocks drain; the scroll of life protection is what prevents death.
+
+### Lucifer at d3-d9
+
+- **Find him.** Drink monster detection on arriving at V5 (10005). Any revealed cell with no visible monster holds an invisible demon, and the one on '!' is Lucifer on the cure. It also tells canned maps apart (e.g. 8 vs 16). Every '!' on a canned V5 map has its own cure and its own Lucifer.
+- **Mark him.** Hold first, then a spell he is immune to, which makes him the last monster hit without waking him or breaking hold:
+  - `dry` (all demons immune, 1 SP; the best marker);
+  - `web` or `sle` ("no effect");
+  - `tel` ("resists").
+  Into an empty square these answer "There wasn't anything there!", a free probe. A magic missile at a suspected square bounces back without waking him, also a safe probe. Never use polymorph next to anything else: about 1 in 8 becomes a demon lord or prince (a d7 cube became a type IV demon lord, 125 a blow); the bridge refuses `cply` unless `ply_ok`.
+- **The d8 method (both d8 wins).**
+  1. Read hold next to him.
+  2. Mark him with `web` or `sle`.
+  3. Pace between two squares at distance 4-5 until the hold ends, then take one step so he steps off the cure. When Hold leaves `effect_turns` he has already stepped.
+  4. Read hold plus extension (~57 turns) at once.
+  5. Probe the cure square with `web`.
+  6. Take the cure and leave.
+  Hold carries over V5 → V4.
+- **The aggravate method (11019, the first d9 win), needing one hold and no marking spell.**
+  1. Stand at Chebyshev distance 3 on his row and read aggravate.
+  2. He takes one smart step, the first of S, E, N, W, NE, NW, SE, SW that lowers the distance (through walls), and so leaves the cure.
+  3. Read hold, then extension, then remove curse at once (remove curse also ends a running aggravate).
+  4. Take the cure and leave on a route you pre-walked from the stairs.
+- **Never melee him.** A melee miss doesn't wake him, but a hit wakes him and breaks hold (−28 HP and 2 levels drained under hold).
+- **Never let stealth run out within his reach** (distance ≤ 2). 10008 died 2 squares from the cure: on the first turn without stealth he closed and hit for 83+. Have hold already running, or stand 3+ squares away.
+- At d6 marking and covering the walk needs at least 3 holds, or the `hld` spell. Clear every sleeper on the exit corridor first: any hit cuts hold to 1.
+- **Know V5's up stairs before taking the cure** (11012). V5's stairs are random: bring 2 magic mapping or enlightenment scrolls for V5 alone. A teleport on V5 lands on V5 75% of the time. The bridge refuses `t` on a V5 potion until an up staircase is known (`exit_ok`).
+
+### The climb home at d3-d9
+
+- **Scout it on the way down** (11017). Stairs, pits and trap doors keep your x,y between levels. Going up from V5 → V4 → V3, you land on the down staircase above only where one exists (dungeon_obj.py:450).
+  - Before taking the V3 and V4 pits, map those levels, walk to their up stairs and record the route.
+  - Bring 7+ mapping or enlightenment scrolls: 2 for V5, plus 1 each for V4, V3 and spares. Read enlightenment from about row 7-8 (it covers ±7 rows).
+  - `tools/d9j2_walkedpath.py` plans over squares you have stood on; `tools/d9j2_vgo.py` walks to X,Y and stops on HP loss, demon messages or a failed step.
+- **On volcano levels, plan your own path with BFS over the known map.** `take_stairs` and `travel_to` wander and bumped an invisible prince. A path executor must stop on a failed step, not retry it: a failed step means something unseen is there.
+- **An invisible teleport trap on a V5 route** fires 6 in 11 until triggered, then every time: a route walked once is not proven safe.
+- **Teleports and elevators:**
+  - a teleport from V4 goes to V3 25%, stays 25%, and back to V5 50%;
+  - a V1 teleport can land on V1 again, so map V1 on arrival and know its shaft up;
+  - the V4 elevator reaches town only 25% of the time.
+- **Supplies.** Carry 4+ instant healing and 3+ magic mapping. HP regen at CL16 without a regeneration ring is ~6 HP per 150 turns. At d7 CL16 reach V5 with 8+ SP or an enlightenment for each level of the climb.
+- **V1's up stairs are a dead end.** The exit is the shaft base (26,8 on V1 map 14, through door 31,4).
+- **Prompts on the way.**
+  - Never send "r"+letter while standing on stairs: the stair prompt comes back after each action, and 'u' answers "go up". Send `s` first.
+  - Read stair prompts from the message ("(u) go up" / "(d) go down"), not from `input.answers`.
+  - Check `input.kind` before each key: silently closed prompts swallow keys.
+  - Send single keys in rooms with held or sleeping monsters: a failed diagonal shifts every later key in the batch.
+
+### Habits and small facts
+
+- `rest` stops at 200 turns, so loop it, and stop at the first `monster_appeared`. Under permanent stealth `rest` refuses at full HP; press `.` to wait for SP.
+- Wait for SP on a known safe square, not beside an adjacent lemming in a 1-wide corridor (it never moves off). A pit in a 1-wide corridor is the safest place to rest and cast from: smart monsters never step on it, and the DEX 14 fall chance with a light pack is ~3%.
+- With 0 SP and 6 HP or less, go back up rather than kite. Save your last SP for the awake threat.
+- Cast `chm` before a risky pass, not as a rescue.
+- `mle`'s direction is from you to the monster: read both positions before you cast.
+- Answering an item prompt with `t` costs no extra turn.
+- The lance hits a lemming only ~10% at d9: `web` them instead of swinging. A lance of death one-shots every non-demon at d8.
+- Heroism's +10 STR/DEX ends: plan pits and pack weight on base stats.
+- The bridge refuses `ignore_monsters` in the dungeon without stealth below 40 max HP. Never `explore` with `ignore_monsters=true` at d4: it walked one game into three hobgoblins.
+- `ustep.py path` prints "no known path" on failure, so never pipe its output into a key walker unchecked.
+- A hidden trap door you fell through stays, but isn't shown again: avoid it with `lemwalk --avoid`.
+- `tools/cexplore.py GAME MAP` explores a canned level from its Umaps map without stepping onto closed doors. `tools/dexplore.py` explores without opening doors and refuses below full SP.
+
+### Canned map notes (d3-d9 games)
+
+- **DL1 map 19:** the DL1 down stairs and DL2 up stairs open into a room (x42-57, rows 3-4) whose only exit is a trapped door at 53,2.
+- **DL1 map 6:** pick doors into object-only areas (behind 31,4 / 30,11 / 25,5).
+- **Umaps symbols:** `-` is an object. `.` is a monster spawn only on levels deeper than DBOTTOM−5 (dungeon.py:359), so canned DL1-10 `.` squares spawn nothing.
+- **V1 map 14:** the up stairs are a dead end; the shaft base is 26,8, through door 31,4.
+- **V3 map 4:** the teleport trap at 58,6 is the only east-west link; up stairs at 45,13. Climbing keeps x,y, so the V4 up stairs at 39,7 land in a sealed pocket on V3.
+- **V4 map 1 (spiral):** it hides its up stairs behind pits. Ring order: row 11 → col 5 → door 5,4 → row 3 → col 61 → row 13 → col 3 → door 3,2 → row 1 → col 64-65 → row 15 → col 1. Rows 11 and 13 don't join at the east end.
+- **V5 map 0:** the cure room is reached only via door 63,6, then 63,3, then the row 1-2 strip, which joins the rest only at door 3,3.
+- **V5 map 1:** a single-file spiral. Cure at 57,7, up stairs at 3,4, ~390 steps past ~70 sleepers.
+- **V5 map 3:** arriving at 37,4 puts you in the east part, whose only way out is the 1-wide square 53,1.
+- **V5 map 12:** the cure room's only exit is 13,5, then row 4, then the 1-wide x22 column; the west part is a dead end.
+- **V5 map 18:** the cure (51,6) and up stairs (40,3) share a pocket behind door 38,2. Waiting at 47,5 makes Lucifer step west into the wall.
+- **General:** gems render as '<' (not stairs). Work corners out from `map[y][x]`, never by counting columns on a printed map. Keep bumped prince squares in a file, since shell variables don't persist between calls.
+
+## 13. Difficulty 10 and up
 
 Distilled from the 25 games at d10-d11: 2 wins (12018 and 12019) and 23 losses. Each loss is in `POSTMORTEMS.md`. The seed in brackets is the game that taught the rule.
 
