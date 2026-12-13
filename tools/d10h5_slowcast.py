@@ -1,6 +1,6 @@
 """Kill one slow monster (hobgoblin, troglodyte...) with magic missile using turn parity, no blows taken.
 
-    python tools/d10h5_slowcast.py GAME MONSTER_NAME [MAXTURNS] [--goal X,Y] [--minhp N]
+    python tools/d10h5_slowcast.py GAME MONSTER_NAME [MAXTURNS] [--goal X,Y] [--minhp N] [--ignore gnome,jackal] [--boxed-ok]
 
 Slow monsters act only when the game turn is even. Each action:
   - monster adjacent, turn even (action ends odd: it cannot act), SP > 0: cast mle at it;
@@ -8,6 +8,8 @@ Slow monsters act only when the game turn is even. Each action:
     from every other non-lemming (prefer squares nearer --goal, e.g. the stairs, then more open floor);
   - monster not adjacent: wait '.' and let it come (it moves only on even turns, so it never gets a blow).
 With 0 SP it just keeps stepping away (toward --goal), and stops when it reaches the goal.
+--boxed-ok: when lemmings box you in, keep casting through the blows (stop only below --minhp).
+--ignore: monsters whose blows do 0 at your AC (they do not stop the run; any HP loss still does).
 STOPS (exit 2): any HP loss, a prompt, a fizzle with 0 SP left, no safe step, another non-lemming
 within 2. Exit 0 when the monster is dead. Uses only get_state, send_keys and ugame.py cast.
 """
@@ -32,6 +34,7 @@ def main(a):
     n = int(a[2]) if len(a) > 2 and a[2].isdigit() else 200
     goal = tuple(int(v) for v in a[a.index('--goal') + 1].split(',')) if '--goal' in a else None
     minhp = int(a[a.index('--minhp') + 1]) if '--minhp' in a else 0
+    ign = a[a.index('--ignore') + 1].split(',') if '--ignore' in a else []
     s = st(g)
     hp = s['stats']['hp']
     for _ in range(n):
@@ -42,7 +45,7 @@ def main(a):
             print('none within 8 (dead/gone)', s['messages'][-2:]); return 0
         m = min(tg, key=lambda m: cheb(p, (m['x'], m['y'])))
         mp = (m['x'], m['y'])
-        others = [(o['x'], o['y']) for o in s['monsters'] if o['name'] not in ('lemming', name)]
+        others = [(o['x'], o['y']) for o in s['monsters'] if o['name'] not in ['lemming', name] + ign]
         if any(cheb(p, o) <= 2 for o in others):
             print('other monster near', others); return 2
         d = cheb(p, mp)
@@ -65,14 +68,21 @@ def main(a):
                 sc = (-(cheb(q, goal) if goal else 0), free)
                 if best is None or sc > best[0]:
                     best = (sc, k)
-            if best is None:
+            if best is None and d <= 1 and s['stats']['spells'] > 0:
+                # boxed in (lemmings behind you): the blow comes anyway, so cast now
+                r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ugame.py'),
+                                    'cast', g, 'mle', K[(mp[0] - p[0], mp[1] - p[1])]], capture_output=True, text=True).stdout
+                print('boxed cast T', T, r.strip().splitlines()[-2:])
+                best = (None, None)
+            elif best is None:
                 print('no safe step'); return 2
-            ugame.request(g, 'send_keys', {'keys': best[1]})
-            print('step', best[1], 'T', T)
+            if best[1]:
+                ugame.request(g, 'send_keys', {'keys': best[1]})
+                print('step', best[1], 'T', T)
         else:
             ugame.request(g, 'send_keys', {'keys': '.'})
         s = st(g)
-        if s['stats']['hp'] < hp or s['stats']['hp'] < minhp:
+        if s['stats']['hp'] < minhp or (s['stats']['hp'] < hp and '--boxed-ok' not in a):
             print('HURT', s['stats']['hp'], s['messages'][-2:]); return 2
         hp = s['stats']['hp']
         if s['input']['kind'] != 'command':
