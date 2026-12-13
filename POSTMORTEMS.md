@@ -30,6 +30,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 10 | 1 | 12001-12005 | 0 (12005 reached V5) |
 | 10 | 2 | 12006-12010 | 0 |
 | 10 | 3 | 12011-12015 | 0 (12011 died on V1 holding the cure) |
+| 10 | 4 | 12016-12020 | 2 (12018, 12019) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -447,3 +448,22 @@ The altar engine now works reliably at d10: 3 of 5 games reached AC 46+ with a l
 - keep both store holds for Lucifer;
 - map V2-V4 on the way down;
 - carry stealth for every V-level arrival.
+
+## Difficulty 10, batch 4 (seeds 12016-12020): 2 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 12019 | **won** | 18,589 | home | 19 | Score 2,457,632. Sword of slashing + sunsword sold (667k), lance, rings, AC 29, College. V1 `sle` sweeps CL6 → 14. Slayer found on V2; `per` made stealth, see invisible and heroism permanent; Slayer killed 3 bumped sleeping princes. Z V3 → V5, Method A from inside rock with `wtw`, climb by wall-walk with a kept mapping for V4. |
+| 12018 | **won** | 15,845 | home | 15 | Score 944,712. DL1 altar: amulet of invisibility +24 (617k), lance, AC 42. `sle` book; V1 lairs CL8 → 15. Both store stealths read in town, 3 holds, V2-V4 mapped going down. V5 map 18: Lucifer invisible asleep on the cure; Method E with `sle` marker and probe; every door blasted with `mle`. Climb by Z/teleport; a V1 teleport reached town. |
+| 12017 | died | 16,696 | V1 | 14 | Vorpal +10 sold for 469k, lance, College. V1 lance sweep CL7 → 15, then its raw-send_keys loot walker stepped into an invisible sleeping prince (195). |
+| 12020 | died | 5,804 | DL1 | 6 | Corner fortress CL2 → 6, then opened a door at 1 SP; lemmings behind and a hobgoblin + jackal in front boxed it in the doorway. |
+| 12016 | died | 4,062 | DL1 | 6 | Three fortress pockets CL1 → 6, then explored at low SP; a gnome and jackals plugged both ends of a 1-wide row at AC 6. |
+
+Across d10 (20 games, 2 wins), what decided the winners:
+- the altar engine to 500k+;
+- the lance plus `sle` on V1 sleepers;
+- every stealth scroll and 3 holds;
+- the climb planned on the way down;
+- in 12019, Slayer and `per`.
+
+The CL1-6 DL1 phase still kills about half of all games.
