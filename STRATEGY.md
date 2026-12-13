@@ -22,7 +22,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 5 | 25 | 1 | 20261212-165815-s7042 (DL2 altar, Vorpal +9 sold for 335k, lance; ~25 V1 sleepers lanced under stealth; pulverization detour round a V2 prince; pits V3-V5 with mapping; V5 sleepers cleared, Method D + spell extension) |
 | 6 | 10 | 1 | 20261212-183259-s8012 (DL1 altar 887k, lance, AC 45; `vpr` tunnels through V1/V2 rock; Z-hops to a V5 landing 12 steps from the cure; web-marked Lucifer, 3 holds + spell extension) |
 | 7 | 5 | 2 | 20261212-193706-s9003 (best score yet, 2,928,585 at T8,744: DL2 altar ~655k; `per` from a genie lamp made stealth and heroism permanent; Slayer killed 5 sleeping princes after bump misses, CL14 → 20; lightning blasts doors and V1/V2 walls; Method E), 20261212-193659-s9001 (DL3 altar by the arrival stairs, sunsword +11 sold for 414k; the College for STR/INT/DEX; heroism during V1 lance sweeps CL7 → 16, HP 37 → 123; `wtw` book on V1; Z under `wtw` V2 → V5 in 2 presses; `tel` marks Lucifer; hold + spell extension) |
-| 8 | 15 | 1 | 20261212-225920-s10011 (score 2,376,706 at T14,682: DL1+DL3 altars, Bessman's hammer +12 sold at the 616k cap, lance, AC 45, College; Slayer killed 4 bump-missed sleeping princes on V2/V3, CL19; `per` book on V3 made stealth permanent; dropped the wand of wonder to fall through V3/V4 pits; monster detection + Method E at V5 map 18 (cure 51,6 next to up stairs 51,5); `bal` blasts doors trap-free) |
+| 8 | 15 | 2 | 20261212-225922-s10013 (score 1,287,457 at T16,107: sunsword ~580k, lance, AC 45, College; `vpr` tunnels into V1 lairs; Z across a prince-split V5 map 17; Lucifer marked with `web`, paced at distance 4-5, then hold + extension, cure square probed with `web` ("There wasn't anything there"), teleport under hold), 20261212-225920-s10011 (score 2,376,706 at T14,682: DL1+DL3 altars, Bessman's hammer +12 sold at the 616k cap, lance, AC 45, College; Slayer killed 4 bump-missed sleeping princes on V2/V3, CL19; `per` book on V3 made stealth permanent; dropped the wand of wonder to fall through V3/V4 pits; monster detection + Method E at V5 map 18 (cure 51,6 next to up stairs 51,5); `bal` blasts doors trap-free) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -197,6 +197,16 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - Cross an altar for free with `pj` (just pray).
   - A hidden trap door you fell through stays but isn't shown again; avoid it with `lemwalk --avoid`.
   - The altar pumps fast past +9: a chest went +12 → +18 (603k) in ~160 prayers.
+- **Lucifer, the d8 method (both d8 wins):**
+  1. Read hold next to him.
+  2. Mark him with `web` or `sle`. You get "no effect", but he becomes the last monster hit, without waking and without the hold breaking.
+  3. Pace between two squares at distance 4-5 until the hold ends, then take one step so he steps off the cure.
+  4. Read hold plus extension (57 turns).
+  5. Probe the cure square with `web`: "There wasn't anything there!" means it is free.
+  6. Take the cure and leave.
+  - Every '!' on a canned V5 map has its own cure and its own Lucifer.
+  - Spirit nagas have AC −20, so plan 30-50 lance swings; misses don't wake them.
+  - On volcano levels, plan your own path with BFS over the known map. `take_stairs` and `travel_to` wander and bumped an invisible prince.
 - **Going down below V2:** only V1 and V2 have down stairs (dungeon.py:577), so V3→V4→V5 needs pits, trap doors or teleports.
   - A wand of wonder in the pack makes you float over pits (dungeon_obj.py:547); drop it first.
   - Pits on V5 and DL15 are bottomless (instant death): never stand on one there.
