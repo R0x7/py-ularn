@@ -101,6 +101,16 @@ def serve(name, record):
                     "monster_adjacent and hurt. Pass \"again_ok\": true if you have checked." % why)}).encode())
                 continue
             (req.get("args") or {}).pop("again_ok", None)
+            if req.get("tool") == "take_stairs" and not (req.get("args") or {}).pop("stairs_ok", None):
+                try:
+                    st = json.loads("\n".join(c.get("text", "") for c in
+                                              rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
+                    why = stairs_guard(st)
+                except Exception:
+                    why = None
+                if why:
+                    _reply(conn, json.dumps({"ok": False, "text": "REFUSED by the bridge: " + why}).encode())
+                    continue
             if req.get("tool") == "rest" and not (req.get("args") or {}).pop("bottom_ok", None):
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
@@ -135,7 +145,7 @@ def serve(name, record):
                 except Exception:
                     why = None
                 (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flags
-                for f in ("unknown_ok", "bottom_ok", "exit_ok", "attack_ok"):  # bridge-only too, even when a guard returned early
+                for f in ("unknown_ok", "bottom_ok", "exit_ok", "attack_ok", "stairs_ok"):  # bridge-only too, even when a guard returned early
                     (req.get("args") or {}).pop(f, None)
                 if req.get("tool") not in LOCKED_TOOLS:  # hold_guard below still needs doors_ok
                     (req.get("args") or {}).pop("doors_ok", None)
@@ -319,6 +329,32 @@ def unknown_guard(state, keys):
                     "Carry it to town (at d9 read them in town once AC >= 7). The Rogue's starting stealth scroll also shows as 'a magic scroll': pass "
                     "\"unknown_ok\": true to override. (The cure also shows as 'a magic potion'.)" % e)
     return None
+
+
+def stairs_guard(state):
+    """Refuse take_stairs while already standing on a staircase with a non-lemming within 2:
+    with no prompt showing the skill steps off and back on (skills.py:937), two free turns,
+    and the monster can take the stair square (d10 seed 12015 died so on DL2)."""
+    if (state.get("input") or {}).get("kind") != "command":
+        return None
+    pos = state.get("position") or {}
+    here = [o for o in state.get("objects") or [] if (o.get("x"), o.get("y")) == (pos.get("x"), pos.get("y"))
+            and ("staircase" in o.get("name", "") or "shaft" in o.get("name", ""))]
+    near = [m["name"] for m in state.get("monsters") or []
+            if m.get("name") != "lemming" and m.get("distance", 99) <= 2]
+    if not (here and near):
+        return None
+    return ("take_stairs while standing ON the stairs with %s within 2: the skill would step off and back "
+            "on, giving it two free turns and maybe the stair square (d10 seed 12015 died so). Send '.' once "
+            "with send_keys to bring the stair prompt back, then answer it (u/d). Pass \"stairs_ok\": true "
+            "to override." % ", ".join(near))
+
+
+_ss = {"input": {"kind": "command"}, "position": {"x": 5, "y": 5},
+       "objects": [{"name": "a staircase leading upwards", "x": 5, "y": 5}],
+       "monsters": [{"name": "orc", "distance": 1}]}
+assert stairs_guard(_ss) and not stairs_guard(dict(_ss, monsters=[{"name": "lemming", "distance": 1}]))
+assert not stairs_guard(dict(_ss, position={"x": 6, "y": 5}))
 
 
 def bump_guard(state, keys):
