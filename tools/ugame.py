@@ -386,6 +386,7 @@ _bs = {"stats": {"hp": 5, "hp_max": 12}, "position": {"x": 50, "y": 10},
        "monsters": [{"name": "kobold", "x": 49, "y": 10}, {"name": "lemming", "x": 51, "y": 10}]}
 assert bump_guard(_bs, "h") and not bump_guard(_bs, "l") and not bump_guard(_bs, "k")
 assert not bump_guard(dict(_bs, stats={"hp": 12, "hp_max": 12}), "h")
+assert not bump_guard(_bs, "")  # move_guard passes "" for casts like "csleh"
 
 
 def cure_exit_guard(state, keys):
@@ -432,7 +433,8 @@ def move_guard(state, args):
     if not why and not args.pop("unknown_ok", None):
         why = unknown_guard(state, keys)
     if not why and not args.pop("attack_ok", None):
-        why = bump_guard(state, keys)
+        # "c" + a 3-letter spell code is a cast: its letters and direction are not a step (12018)
+        why = bump_guard(state, "" if keys[:1] == "c" and len(keys) >= 4 else keys)
     if why:
         return why
     if keys[:4] == "cply" and not args.get("ply_ok"):
