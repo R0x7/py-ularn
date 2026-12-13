@@ -31,6 +31,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 10 | 2 | 12006-12010 | 0 |
 | 10 | 3 | 12011-12015 | 0 (12011 died on V1 holding the cure) |
 | 10 | 4 | 12016-12020 | 2 (12018, 12019) |
+| 11 | 1 | 13001-13005 | 0 (13001 reached V5) — ladder stopped here |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -467,3 +468,15 @@ Across d10 (20 games, 2 wins), what decided the winners:
 - in 12019, Slayer and `per`.
 
 The CL1-6 DL1 phase still kills about half of all games.
+
+## Difficulty 11, batch 1 (seeds 13001-13005): 0 wins (ladder stopped here)
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 13001 | died | 20,602 | V5 | 15 | Score 500,011. DL2 altar (stand 28,7, pile 33,9): store chest +20 (603k), amulet +16, AC 29, lance; V1 lairs CL8 → 16. Stealth (~1,450 turns) ran out on a random V3 and a loot detour; Z-hopped V5 without stealth into a prince. |
+| 13004 | lost to the clock | 41,310 | town | 7 | Never found an altar on DL1-3; XP stalled at CL7 / 34 HP from T10,500. Waited out the mobul limit in town (should have kept trying). |
+| 13005 | died | 2,580 | DL1 | 5 | AC 8 by T526 from a rich map-15 stealth loot; lemming farm to CL5; walked a 1-wide corridor with 5 lemmings trailing into a hobgoblin. |
+| 13003 | died | 3,141 | DL1 | 1 | Arrow trap cut the sneak short; `mle` fizzled 8 of 15; used its last SP 40 squares from the exit and retreated into a 1-wide corridor. |
+| 13002 | died | 544 | DL1 | 1 | Stepped and rested in one call on a dark DL1 beside an unseen hobgoblin (6-11 a blow). Bridge now refuses `rest` beside a monster. |
+
+At d11, the DL1 phase and finding an altar decide the game. Once an altar engine runs, the d10 plan carries into the volcano, and stealth turns become the limit.
