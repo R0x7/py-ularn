@@ -27,6 +27,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 9 | 2 | 11006-11010 | 0 (11008 died holding the cure on V2) |
 | 9 | 3 | 11011-11015 | 0 (11012 died holding the cure on V5) |
 | 9 | 4 | 11016-11020 | 1 (11019) |
+| 10 | 1 | 12001-12005 | 0 (12005 reached V5) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -398,3 +399,22 @@ Across d9 (20 games, 1 win): 8 games reached V5, and 5 held the cure. The climb 
 - carry the wand of wonder on V5;
 - never rest near a bumped prince;
 - 110+ HP.
+
+## Difficulty 10, batch 1 (seeds 12001-12005): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 12005 | died | 22,106 | V5 | 15 | Best game. DL1 lemming fortress CL1 → 6; corridor altar on DL2 (pile at 46,3, stand 46,4): store chest +3 → +13 (157k), sunsword +0 → +12 (580k). Lance, heroism, V1 lairs CL8 → 15 (77 HP). Pit-hopped V3 → V5. Forced a stuck door ~15 times next to unexplored floor; a demon prince did 152 in one turn. |
+| 12004 | died | ~6,540 | DL2 | 5 | DL1 lemming fortress CL1 → 4, altars on DL1-3, slow-parity `mle` on hobgoblins. Rested in the open on DL2 after an orc; a second orc killed it. |
+| 12002 | died | 2,729 | town | 2 | Stair-dance killed both DL1 hobgoblins with no damage. An unchecked `.` loop beside a gnome (16 → 7 HP), then 2 jackals and a kobold in town; kited into a corner. |
+| 12003 | died | 399 | DL3 | 1 | A hidden teleport trap during the DL1 sneak dropped it to DL3; a giant ant chased it down (every d10 monster is smart). Last-resort unknowns: aggravate, blank, poison. |
+| 12001 | died | 346 | DL1 | 1 | Altar AC 7 opening, then slow-danced a hobgoblin into a 2-square dead end. |
+
+d10 lessons:
+- Every monster is smart (pathfinds to you), so the only escapes are stairs, loops and doors.
+- The CL1 killers are the DL1 hobgoblin and the DL2 orc.
+- What works:
+  - lemming fortresses;
+  - altars on DL1-3, best of all a corridor altar on DL2;
+  - slow-parity `mle`.
+- A demon prince hits ~150, so below V1 you need well over 160 max HP or must never be adjacent to an unexplored square.
