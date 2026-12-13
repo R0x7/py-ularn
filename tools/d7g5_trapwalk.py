@@ -4,8 +4,11 @@
                                           [--avoid X,Y ...] [--canned N] [--until-object NAME] [--kill] [--blast]
 
 Why: V3-V5 hold invisible trap doors (on V5 a fall is death) and invisible sleeping princes.
-`^` (identify traps, ularn.py ACTION_IDENTIFY_TRAPS) names any trap door / teleporter / dart or
-arrow trap / elevator in the 3x3 round you, known or not. Before stepping onto a cell that no
+WARNING (verified in ularn.py:502, d9 seed 11018 died on V5 using this tool): `^` names only
+REVEALED traps (OTRAPDOOR, ODARTRAP, OTRAPARROW, OTELEPORTER, elevators). It never reports a
+hidden OIVTRAPDOOR / OIVTELETRAP / arrow / dart trap, so "No traps are visible" does NOT clear a
+cell. The only protections against V5 trap doors are carrying the wand of wonder (object.py:701)
+or stepping only on cells already stood on. The checks below just avoid traps that already fired. Before stepping onto a cell that no
 `^` has cleared yet, this presses `^`: "No traps are visible" clears all 9 cells; a named trap
 marks every not-yet-cleared cell of that 3x3 as suspect (never stepped on) and it re-plans.
 Cleared/suspect cells are kept per level in --state (JSON, default none = this run only).

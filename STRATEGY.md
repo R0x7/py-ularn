@@ -171,7 +171,7 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
 - **Stairs, pits and trap doors keep your x,y between levels:** plan the climb from what you found on the way down. Lightning (rnd(25)+20+2·CL) always blasts a door (40 needed) and crumbles V1/V2 walls (57+); `mle` blasts a door only ~27% of the time at CL14. V5 map 18: the cure (51,6) and up stairs (40,3) share a pocket behind door 38,2. Waiting at 47,5 makes Lucifer step west into the wall.
 - `rest` under permanent stealth refuses at full HP; press `.` to wait for SP. The store's instant healing appears not to run out.
 - **A hit on any monster gives every awake monster a free move, even under hold.** The hit sets Hold to 1, regen runs after your action and clears it, and monsters move at the top of the next turn (ularn.py main loop) before any recast. Once Lucifer or a prince is awake, never strike anything inside his window. A d7 game died carrying the cure after lancing an xvart beside a moved Lucifer.
-- **The game's `^` key (identify traps) names hidden trap doors, teleporters and elevators in the 3×3 around you.** Pressing it before each unseen volcano step gave zero trap-door falls in about 600 V3-V5 cells (`tools/d7g5_trapwalk.py` does this with `hld` kept up and lightning door-blasting). Lightning-blasting a door never triggers its trap (spell.py:1355).
+- **CORRECTION: the `^` key does NOT detect hidden traps.** It lists only revealed ones (ularn.py:502). The earlier claim, zero falls in ~600 cells with `tools/d7g5_trapwalk.py`, was luck. 11018 died on V5 to a trap door the tool had not flagged. **On V5, carry the wand of wonder:** owning it makes you escape every trap door (object.py:701). Descend V3 → V4 → V5 by teleport, Z or trap door rather than dropping the wand for the pits. Without it, every new V5 square is a gamble: V5 has 1-2 hidden trap doors, each firing 4 in 17 per step onto it. Lightning-blasting a door never triggers its trap (spell.py:1355).
 - `per` needs CL ≥ 12; a V1 green urchin lair by the shaft gave CL10 → 12 in a few turns. Budget a mapping or enlightenment for V4 and V3 on the climb too: V4 map 1 (spiral) hides its up stairs behind pits.
 - **Monster detection on arrival at V5** (10005 took the cure with this, d8). Any cell it reveals with no visible monster holds an invisible demon; the one on '!' is Lucifer on the cure. It also tells canned maps apart (e.g. 8 vs 16). It costs 800; buy two.
   - Getting Lucifer off the cure: wake or mark him, step to distance 2 so he follows you off the potion, read hold, then take the cure from the next square.
@@ -233,6 +233,12 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - A teleport from V4 goes to V3 25%, stays on V4 25%, back to V5 50%.
   - At DEX 38 a pit fall needs the flat 5% roll (~3% a turn). Fall at full HP: V4 → V5 did 53.
   - `tools/d9j2_walkedpath.py` plans over squares you have stood on. `tools/d9j2_vgo.py` walks to X,Y and stops on HP loss, demon messages or a failed step.
+- **More d9 volcano lessons (11018):**
+  - Stealth comes only from scrolls, and the store never restocks. Don't spend the store stealth on a long dungeon trip.
+  - The shaft slip check uses base STR + STREXTRA, not ring bonuses: limit = 45 + 3 × base STR lb.
+  - Never send "r"+letter while standing on stairs: the stair prompt comes back after each action and 'u' answers "go up".
+  - A d9 arrow trap does ~25 per turn you stand on it.
+  - `sle` kills sleeping adjacent non-demons with no to-hit roll (not xorns). `lit` knocks down DL8-10 maze walls.
 - **Know V5's up stairs before taking the cure** (11012 died on V5 holding it, d9). V5's stairs are random: bring 2 magic mapping or enlightenment scrolls for V5 alone. A teleport scroll on V5 lands on V5 75% of the time.
   - Clear the exit route before taking the cure. On V5 map 12 the cure room's only exit is 13,5, then row 4, then the 1-wide x22 column; the west part is a dead end.
   - The bridge now refuses `t` on a V5 potion until an up staircase is known, unless `exit_ok`.
