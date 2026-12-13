@@ -115,7 +115,7 @@ def serve(name, record):
                 try:
                     st = json.loads("\n".join(c.get("text", "") for c in
                                               rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
-                    why = bottom_guard(st, ".") or volcano_rest_guard(st)
+                    why = bottom_guard(st, ".") or volcano_rest_guard(st) or rest_near_guard(st)
                 except Exception:
                     why = None
                 if why:
@@ -299,6 +299,24 @@ def hp_guard(state, seen_hp):
         return None
     return ("HP fell from %d to %d since you last looked. Call get_state, decide (flee, heal, "
             "missile), then act; this refusal clears once you have called get_state." % (seen_hp, hp))
+
+
+def rest_near_guard(state):
+    """Refuse `rest` with a visible non-lemming within 2 squares: d11 seed 13002 stepped back onto
+    the dark DL1 arrival square beside a hobgoblin it had not looked at, called rest, and died in
+    2 turns (d11 hobgoblin blow 6-11 through AC 2, from 8 HP). Pass "bottom_ok": true to override."""
+    p = state.get("position") or {}
+    for m in state.get("monsters") or []:
+        if m.get("name") != "lemming" and max(abs(m["x"] - p.get("x", -9)), abs(m["y"] - p.get("y", -9))) <= 2:
+            return ("rest with a %s at %d,%d within 2 squares: it gets free blows while you wait "
+                    "(d11 seed 13002 died so at CL1). Leave, missile it or flee first; "
+                    "pass \"bottom_ok\": true to override." % (m["name"], m["x"], m["y"]))
+    return None
+
+
+_rn = {"position": {"x": 33, "y": 15}, "monsters": [{"name": "hobgoblin", "x": 34, "y": 14}]}
+assert rest_near_guard(_rn) and not rest_near_guard(dict(_rn, monsters=[{"name": "lemming", "x": 34, "y": 14}]))
+assert not rest_near_guard(dict(_rn, monsters=[{"name": "hobgoblin", "x": 36, "y": 15}]))
 
 
 def volcano_rest_guard(state):

@@ -1,6 +1,8 @@
 """Stealth explorer: door-free frontier exploring while a stealth scroll runs (d5+ opening loot).
 
-    python tools/d6h1_sneak.py GAME [MAXSTEPS] [--minstealth N] [--home X,Y --radius R] [--noitems]
+    python tools/d6h1_sneak.py GAME [MAXSTEPS] [--minstealth N] [--home X,Y --radius R] [--noitems] [--avoid X,Y ...]
+
+--avoid: squares never stepped on (e.g. the DL1 exit to town, which the frontier search may pick).
 
 Under stealth only monsters that are already awake move, so sleepers can be walked past.
 Same planner as tools/dexplore.py (BFS over known cells; walls, closed doors, known
@@ -34,6 +36,7 @@ def main(a):
     if "--home" in a:
         home = tuple(int(v) for v in a[a.index("--home") + 1].split(","))
     radius = int(a[a.index("--radius") + 1]) if "--radius" in a else 999
+    avoid = {tuple(int(v) for v in a[i + 1].split(",")) for i, w in enumerate(a) if w == "--avoid"}
     seen = mons(s)
     waits = 0
     for _ in range(maxsteps):
@@ -53,7 +56,7 @@ def main(a):
                 print("awake monster", n, p)
                 return 2
         seen = now_m
-        blocked = set(now_m)
+        blocked = set(now_m) | avoid
         if waits >= 2:   # a sleeping lemming on the path: plan round lemmings (they never move under stealth)
             blocked |= {(m["x"], m["y"]) for m in s["monsters"]}
         blocked |= {(o["x"], o["y"]) for o in s["objects"]
