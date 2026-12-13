@@ -1,11 +1,11 @@
 """Careful goal walker for low-HP dungeon play: one key per call, re-plan each step.
 
-    python tools/d10h3_cwalk.py GAME X Y [--near N] [--max STEPS] [--statue] [--take] [--through-lemmings]
+    python tools/d10h3_cwalk.py GAME X Y [--near N] [--max STEPS] [--statue] [--take] [--minhp H]
 
 BFS over known squares (tools/ustep.path rules: walls, closed doors, altars, traps, fountains,
 statues, thrones avoided; --statue lets the route cross statues, which are walkable).
 STOPS (exit 2) BEFORE stepping when a non-lemming monster is within --near (default 2) squares,
-and AFTER any HP drop, a step that did not move, a level change, or a prompt other than an item
+and AFTER any HP drop (with --minhp H: only a drop that leaves HP below H), a step that did not move, a level change, or a prompt other than an item
 prompt (item prompts are answered 't' with --take, else 'i'). Exit 0 on arrival.
 Why (d10, coordinator tip after 12007): a get_state between keys acknowledges the bridge's HP
 guard, so the loop itself must break on HP loss or a monster within 2. Uses only get_state/send_keys.
@@ -29,6 +29,7 @@ def main(a):
     near = int(a[a.index("--near") + 1]) if "--near" in a else 2
     mx = int(a[a.index("--max") + 1]) if "--max" in a else 200
     take = "--take" in a
+    minhp = int(a[a.index("--minhp") + 1]) if "--minhp" in a else 999  # stop on HP loss only below this
     if "--statue" in a:
         ustep.AVOID_WORDS = tuple(w for w in ustep.AVOID_WORDS if w != "statue")
     s = st(g)
@@ -46,7 +47,7 @@ def main(a):
         if close:
             print("monster near", close, "at", x, y)
             return 2
-        p = ustep.path(s, (gx, gy), through="--through-lemmings" in a and False)
+        p = ustep.path(s, (gx, gy))
         if not p:
             print("no path from", x, y)
             return 2
@@ -57,7 +58,7 @@ def main(a):
             ugame.request(g, "send_keys", {"keys": "t" if take else "i"})
             s2 = st(g)
         nx, ny = s2["position"]["x"], s2["position"]["y"]
-        if s2["stats"]["hp"] < hp:
+        if s2["stats"]["hp"] < hp and s2["stats"]["hp"] < minhp:
             print("HP drop", hp, "->", s2["stats"]["hp"], s2["messages"][-2:])
             return 2
         if s2["dungeon_level"] != lvl:
