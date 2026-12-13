@@ -14,6 +14,8 @@ REFUSES to start below full SP (d5 seed 7014 died exploring at 0 SP after a fizz
 On a dark level you only see adjacent monsters, so the --near stop rarely fires before contact.
 --near is at least 2. --ignore NAME[,NAME]: don't stop for those monsters (a harmless follower),
 except when one is adjacent while another monster is visible.
+--harmless: with --ignore, never stop for the ignored monsters even when adjacent (only when your AC makes
+their blows 0, e.g. d9 DL1 at AC 12; any HP loss still stops the run).
 --radius R: only explore goals within Chebyshev distance R of where the run started (stand on the
 entrance first, or pass --home X,Y). Default 6 at CL <= 2 (d5 seed 7023 died 23 squares from the DL1 entrance at T90),
 otherwise unlimited.
@@ -90,7 +92,7 @@ def main(a):
             print("prompt", s["messages"][-2:])
             return 2
         bad = [m for m in s["monsters"] if m["name"] != "lemming" and m["distance"] <= near
-               and (m["name"] not in ignore or m["distance"] <= 1 and len(s["monsters"]) > 1)]
+               and (m["name"] not in ignore or m["distance"] <= 1 and len(s["monsters"]) > 1 and "--harmless" not in a)]
         if bad:
             print("monster", [(m["name"], m["x"], m["y"], m["distance"]) for m in bad])
             return 2

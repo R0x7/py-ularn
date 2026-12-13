@@ -1,6 +1,8 @@
 """Circle-kite ONE same-speed chaser round the middle of town until SP (and optionally HP) is full.
 
-    python tools/d9g4_circlekite.py GAME [MAXTURNS] [--hp] [--cx 33 --cy 8]
+    python tools/d9g4_circlekite.py GAME [MAXTURNS] [--hp] [--cx 33 --cy 8] [--multi]
+
+--multi: keep >= 2 squares from EVERY non-lemming within 6 instead of stopping on a second one.
 
 Why: tools/d5k1_townkite.py ran a d9 Rogue into the bottom edge (no safe step). This one only
 steps where the chaser ends at Chebyshev distance >= 2 (so it must move, not hit), keeps 2+
@@ -29,6 +31,7 @@ def main(a):
     want_hp = '--hp' in a
     cx = int(a[a.index('--cx') + 1]) if '--cx' in a else 33
     cy = int(a[a.index('--cy') + 1]) if '--cy' in a else 8
+    multi = '--multi' in a
     s = st(g)
     lvl = s['dungeon_level']
     for _ in range(maxt):
@@ -38,7 +41,7 @@ def main(a):
         p = s['position']; px, py = p['x'], p['y']
         mons = [m for m in s['monsters'] if m['name'] != 'lemming'
                 and max(abs(m['x'] - px), abs(m['y'] - py)) <= 6]
-        if len(mons) > 1:
+        if len(mons) > 1 and not multi:
             print('2+ chasers', [(m['name'], m['x'], m['y']) for m in mons]); return 2
         objs = {(o['x'], o['y']) for o in s['objects']}
         occ = {(m['x'], m['y']) for m in s['monsters']}
@@ -47,16 +50,17 @@ def main(a):
         n = math.hypot(tx, ty) or 1
         for (dx, dy), k in DIRS.items():
             nx, ny = px + dx, py + dy
-            if not (1 <= nx <= 65 and 1 <= ny <= 15):
+            if not (2 <= nx <= 64 and 2 <= ny <= 14):
                 continue
             if (nx, ny) in objs or (nx, ny) in occ or s['map'][ny][nx] == '#':
                 continue
-            if mons and max(abs(mons[0]['x'] - nx), abs(mons[0]['y'] - ny)) < 2:
+            dmin = min([max(abs(m['x'] - nx), abs(m['y'] - ny)) for m in mons] or [9])
+            if dmin < 2:
                 continue
             r = math.hypot(nx - cx, ny - cy)
             score = (dx * tx + dy * ty) / n - abs(r - 5) * 0.5
             if mons:
-                score += 0.3 * max(abs(mons[0]['x'] - nx), abs(mons[0]['y'] - ny))
+                score += 0.5 * min(dmin, 4)
             if best is None or score > best[0]:
                 best = (score, k)
         if best is None:

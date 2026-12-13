@@ -294,17 +294,18 @@ def volcano_rest_guard(state):
 
 
 def unknown_guard(state, keys):
-    """Refuse reading/quaffing an unidentified scroll or potion in the volcano: aggravate
+    """Refuse reading/quaffing an unidentified scroll or potion outside town: aggravate
     woke a red dragon and two purple worms next to d8 seed 10006 (CL16, died through life
     protection), and unknown scrolls killed or stranded earlier games too."""
-    if not str(state.get("dungeon_level", "")).upper().startswith("V") or len(keys) < 2 \
-            or keys[0] not in "rq":
+    lvl = str(state.get("dungeon_level", "")).upper()
+    if lvl in ("H", "0", "") or len(keys) < 2 or keys[0] not in "rq":
         return None
     for entry in state.get("inventory") or []:
         e = entry.strip()
         if e.startswith(keys[1] + ")") and e.rstrip().endswith(("a magic scroll", "a magic potion")):
-            return ("%s is unidentified and you are in the volcano: aggravate monsters, teleport or "
-                    "a direction prompt here has killed games. Carry it to town; pass "
+            return ("%s is unidentified and you are not in town: aggravate, create monster (d9 seed "
+                    "11004 died to an orc it made), teleport or a direction prompt here has killed games. "
+                    "Carry it to town (exception: on the DL1 arrival square under the starting stealth); pass "
                     "\"unknown_ok\": true to override. (The cure also shows as 'a magic potion'.)" % e)
     return None
 
