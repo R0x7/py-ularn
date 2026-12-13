@@ -191,6 +191,12 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - `cld` blasts closed doors open (88% at CL16) for 1 SP without rolling the door trap; failed hand opens can roll aggravate.
   - V5 map 0's cure room is reached only via door 63,6, then 63,3, then the row 1-2 strip, which joins the rest only at door 3,3.
   - `mle` passes through xvarts but still marks them as the last monster hit.
+- **Rust monsters and disenchantresses dull the wielded item by 1 per hit, chests included** (10012 lost 5 plusses, ~500k at sale). On DL3+, never fight with a money item wielded.
+  - Don't take the shaft at d8 with under ~100 HP: 10012 arrived at CL9 / 39 HP next to an awake silver dragon, teleported to V2, and died to a platinum dragon.
+  - Pack weight decides pit falls: a chest weighs 30 + its plus. Drop spare chests before crossing.
+  - Cross an altar for free with `pj` (just pray).
+  - A hidden trap door you fell through stays but isn't shown again; avoid it with `lemwalk --avoid`.
+  - The altar pumps fast past +9: a chest went +12 → +18 (603k) in ~160 prayers.
 - **Going down below V2:** only V1 and V2 have down stairs (dungeon.py:577), so V3→V4→V5 needs pits, trap doors or teleports.
   - A wand of wonder in the pack makes you float over pits (dungeon_obj.py:547); drop it first.
   - Pits on V5 and DL15 are bottomless (instant death): never stand on one there.

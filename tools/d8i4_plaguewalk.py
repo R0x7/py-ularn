@@ -47,6 +47,12 @@ def main():
             ugame.request(g, 'send_keys', {'keys': 'o' if 'door' in s['messages'][-1] else 'i'})
             s = st(g)
             continue
+        if s['input']['kind'] != 'command' and any(w in ' '.join(s['messages'][-2:]) for w in ('staircase', 'You find')):
+            # passing over stairs or an item: stay / ignore and keep walking
+            ugame.request(g, 'send_keys', {'keys': 's' if 'staircase' in s['messages'][-2] + s['messages'][-1] and 's' in s['input'].get('answers', []) else 'i'})
+            s = st(g)
+            if s['input']['kind'] == 'command':
+                continue
         if s['input']['kind'] != 'command':
             print('prompt', s['input'], s['messages'][-2:]); return 2
         strong = [m for m in s['monsters'] if m['name'] != 'lemming' and m['name'] not in weak
