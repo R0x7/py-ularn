@@ -92,7 +92,9 @@ def main():
                 cx = sum(q[0] for q in mons) / len(mons)
                 cy = sum(q[1] for q in mons) / len(mons)
                 spread = max(abs(x - cx), abs(y - cy))  # away from the pack, not only the nearest
-                score = (openn, min(d, 3), min(edge, 3), min(free, 5), spread, k == last)
+                # a blow-free step always beats openness: on a dark level few cells are known, so
+                # 'openn' is often False everywhere and ranked first it chose a d=1 step (d9 seed 11002 died)
+                score = (d >= 2, openn, min(d, 3), min(edge, 3), min(free, 5), spread, k == last)
                 if best is None or score > best[0]:
                     best = (score, k)
             if best is None:
