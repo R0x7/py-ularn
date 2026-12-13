@@ -250,6 +250,8 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - **Correction (11007):** reading found scrolls on the arrival square under stealth backfired. It was aggravate (799 turns), which drew 4 wanderers in town and killed the CL1 Rogue. At d9, read unknown scrolls only in town and only once AC ≥ 7, when DL1 blows do 0.
   - Arriving by stairs next to an awake monster is not blow-free (11009 died so); stairs are a one-way escape only. Check all 8 neighbours on a dark level before reading even a known scroll. A monster seen once on a dark level may be following you while the map still draws it where you last saw it.
   - A sleeping 2-HP d9 monster (kobold, jackal) can be killed under stealth by swinging until a hit lands: misses never wake it, and a dagger does 2. Expect ~18 swings.
+  - **AC 11 at d9 makes jackal, gnome, kobold, snake, jaculi and troglodyte blows 0** (11006). The hobgoblin still does 0-3, and a CL1 Rogue cannot kill it, so never enter a dead-end pocket while one is awake nearby. After the first altar prayers, go to town and sell the gems.
+  - After a forced fall to a dark DL2 at CL1, check that a side corridor has a second exit before entering it. `ustep.py path` prints "no known path" on failure, so never pipe its output into a key walker unchecked.
   - Read stair prompts from the message ("(u) go up" / "(d) go down"), not from `input.answers`.
   - Cap the opening sneak at ~25 squares from the arrival square. 240 of 325 stealth turns went down one dark corridor for 42 gold, and a hidden arrow trap there hit for 8 of 12 HP.
   - Town kiting works only against one chaser; with 2+, every route ends at an edge. Below 6 HP, head for the dungeon entrance.

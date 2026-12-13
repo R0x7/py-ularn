@@ -77,6 +77,7 @@ def serve(name, record):
     last_text = ""  # the previous action's reply, so messages still on screen are not new signs
     rest_stop = None  # why the last `rest` stopped early: the next rest is refused once
     last_int = None   # INT in the last reply that showed stats (int_warning)
+    pending_rq = ""   # "r"/"q" when the last send_keys ended on a bare read/quaff key
     seen_hp = None    # HP when the client last looked (get_state) or last passed the HP check
     while True:
         conn, _ = srv.accept()
@@ -119,8 +120,16 @@ def serve(name, record):
                                               rpc("tools/call", {"name": "get_state", "arguments": {}})["result"]["content"]))
                     why = hp_guard(st, seen_hp)
                     if not why and req.get("tool") == "send_keys":
-                        why = altar_guard(st, (req.get("args") or {}).get("keys", "")) or \
-                            move_guard(st, req.get("args") or {})
+                        a = req.get("args") or {}
+                        k = a.get("keys", "")
+                        # "r" then the letter in a separate call must not get round unknown_guard
+                        if pending_rq and k and not a.get("unknown_ok"):
+                            why = unknown_guard(st, pending_rq + k[0])
+                        if not why:
+                            why = altar_guard(st, k) or move_guard(st, a)
+                        pending_rq = k[-1] if (not why and k and k[-1] in "rq"
+                                               and (st.get("input") or {}).get("kind") == "command"
+                                               and len(k) == 1) else ""
                     if not why:
                         seen_hp = (st.get("stats") or {}).get("hp")
                 except Exception:
