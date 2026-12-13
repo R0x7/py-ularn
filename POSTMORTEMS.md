@@ -28,6 +28,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 9 | 3 | 11011-11015 | 0 (11012 died holding the cure on V5) |
 | 9 | 4 | 11016-11020 | 1 (11019) |
 | 10 | 1 | 12001-12005 | 0 (12005 reached V5) |
+| 10 | 2 | 12006-12010 | 0 |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -418,3 +419,15 @@ d10 lessons:
   - altars on DL1-3, best of all a corridor altar on DL2;
   - slow-parity `mle`.
 - A demon prince hits ~150, so below V1 you need well over 160 max HP or must never be adjacent to an unexplored square.
+
+## Difficulty 10, batch 2 (seeds 12006-12010): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 12010 | died | 13,747 | DL5 | 6 | AC 10 by T~3k (gems → chain mail + shield), ~10 hobgoblins by parity `mle` (new tools/d10h5_slowcast.py). A pick_up walk crossed a DL2 trap door; on DL3 an explore hit a teleport trap to DL5 beside a centaur. |
+| 12006 | died | 5,811 | DL1 | 5 | Arrival-square lemming fortress (`--gap 3`) CL1 → 5. A 4-fizzle `mle` streak left 0 SP; `ustep goto` routed home through a 1-wide stub, plugged by a hobgoblin and a gnome. |
+| 12009 | died | 2,364 | DL1 | 3 | AC 5 still took 1-6 a blow. Walked 50 squares home at 0 SP; a kobold, then a create-monster scroll read at 5 HP made an orc. |
+| 12008 | died | 1,832 | town | 1 | Dead-end arrival square camped by a kobold; 5 of 7 `mle` fizzled; trapped by its own lemming wall in the town corner. |
+| 12007 | died | 1,266 | town | 1 | A per-key shell loop with no HP stop walked into a kobold (three swings, 12 → −3). Bridge now refuses low-HP bump attacks. |
+
+The CL1-5 phase on DL1 is the d10 wall: 8 of 10 games died there or in town. What reaches CL5 safely is the arrival-square lemming fortress. Every death after that came from 0 SP, an unwalked retreat or an auto-walk over traps.
