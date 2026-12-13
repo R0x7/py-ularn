@@ -305,7 +305,7 @@ def unknown_guard(state, keys):
         if e.startswith(keys[1] + ")") and e.rstrip().endswith(("a magic scroll", "a magic potion")):
             return ("%s is unidentified and you are not in town: aggravate, create monster (d9 seed "
                     "11004 died to an orc it made), teleport or a direction prompt here has killed games. "
-                    "Carry it to town (exception: on the DL1 arrival square under the starting stealth); pass "
+                    "Carry it to town (at d9 read them in town once AC >= 7); pass "
                     "\"unknown_ok\": true to override. (The cure also shows as 'a magic potion'.)" % e)
     return None
 

@@ -247,7 +247,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - Jackal and gnome blows hit for 5-7 raw. AC 5 still takes 0-2 per blow; only AC 7+ makes them 0.
   - A level-up gives only rnd(3)+1 HP.
   - Without stealth, sleepers wake as you pass within a few squares (3 of 3 did). At CL1, plan unstealthed routes 6+ squares from every known monster, or don't go.
-  - The best use of loot found under the starting stealth: read the found scrolls on the DL1 arrival square (exit adjacent) while stealth still runs. A magic mapping there shows the altar while you can still reach it.
+  - **Correction (11007):** reading found scrolls on the arrival square under stealth backfired. It was aggravate (799 turns), which drew 4 wanderers in town and killed the CL1 Rogue. At d9, read unknown scrolls only in town and only once AC ≥ 7, when DL1 blows do 0.
+  - Cap the opening sneak at ~25 squares from the arrival square. 240 of 325 stealth turns went down one dark corridor for 42 gold, and a hidden arrow trap there hit for 8 of 12 HP.
+  - Town kiting works only against one chaser; with 2+, every route ends at an edge. Below 6 HP, head for the dungeon entrance.
   - A CL1 Rogue cannot kill even a d9 kobold: AC 6 puts melee at the 4/71 floor, and its blows of 3-5 always land. An awake non-lemming within ~5 of the arrival means go up to town at once while the exit is clear, then snipe from the entrance (`tools/d8i4_snipe.py`: rest in town, step down, `mle`, step up). Don't spend the single SP in the open. Look round the arrival square before any sneak run.
   - Kiting a same-speed chaser works only in a straight line toward a known exit or stairs; stairs you pass shake a chaser (11002 died kiting in a dark 3-row room at T43).
   - A d9 orc hits for 4-13 through AC 7 and shows only when adjacent on a dark DL2. Never explore DL2 at d9 without ~30+ HP and a healing potion. After a forced fall or teleport, go straight for the up stairs over known ground.
