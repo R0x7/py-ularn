@@ -218,6 +218,12 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - The lance hits a lemming only ~10% at d9, so never melee lemmings (it breeds a plague); `web` them.
   - Any turn spent on the gold-pile square picks the pile up again. Wield items on the altar's neighbour square.
   - `d8h3_altarrun` CYCLES means 50 rounds of 9 prayers each.
+- **The climb home with the cure (11008 died on V2 holding it, d9):**
+  - After any "You missed the demon prince" bump, leave that level by the nearest known exit at once. Never rest or detour nearby: an awake invisible prince did 105 in one turn.
+  - A path executor must stop on a failed step, not retry it: a failed step means something unseen is there.
+  - The `tel` spell (1 SP) teleports nagas and dragons out of your way. Keep SP for it.
+  - The V4 elevator reaches town only 25% of the time; a known stair route is better.
+  - Carry 4+ instant healing and 3+ magic mapping. HP regen at CL16 without a regeneration ring is ~6 HP per 150 turns.
 - **Going down below V2:** only V1 and V2 have down stairs (dungeon.py:577), so V3→V4→V5 needs pits, trap doors or teleports.
   - A wand of wonder in the pack makes you float over pits (dungeon_obj.py:547); drop it first.
   - Pits on V5 and DL15 are bottomless (instant death): never stand on one there.

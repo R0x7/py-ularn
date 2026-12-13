@@ -24,6 +24,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 8 | 2 | 10006-10010 | 0 |
 | 8 | 3 | 10011-10015 | 2 (10011, 10013) |
 | 9 | 1 | 11001-11005 | 0 |
+| 9 | 2 | 11006-11010 | 0 (11008 died holding the cure on V2) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -338,3 +339,21 @@ What changed for batch 2:
 - Agent tools: `d9g4_circlekite.py`, `dexplore --harmless`, and `d5i2_kite` now ranks a no-blow step first.
 
 Unresolved: agents' `ugame.py unlock` calls were denied by the permission system after false or real unseen-monster locks, so they worked around them with raw send_keys walkers.
+
+## Difficulty 9, batch 2 (seeds 11006-11010): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 11008 | died **holding the cure** | 13,872 | V2 | 16 | DL1 altar chest loop (+17 sold for 431k), AC 47-52, CL5 → 16 lancing V1 lairs under heroism. Lucifer handled with hold, `tel` mark, pace, then hold + extension. The V4 elevator landed on V3. On V2 a retried path step woke an unseen prince. It then rested and detoured nearby into a dead end: 105 in one turn. |
+| 11010 | died | 11,699 | DL7 | 10 | Best opening so far: AC 7 by T420, DL1 altar chest +17 sold for 430k, AC 46 by T4,000. A `lance_dive` fight on DL7 at 49 max HP met a spirit naga (up to 54 a blow). |
+| 11006 | died | 1,156 | DL2 | 1 | A long DL1 sneak fell through a trap door. It wandered 700 turns on a dark DL2 holding unsold gems, and two hobgoblins cornered it in a dead end at AC 11. |
+| 11009 | died | 338 | DL2 | 1 | An arrival-square scroll (the rule since withdrawn) was teleport, DL1 → DL3. Stair ping-pong between campers; arriving next to an awake snake is not blow-free. |
+| 11007 | died | 834 | town | 1 | An arrival-square scroll was aggravate. Four wanderers caught it in town. |
+
+What changed for batch 3:
+- The arrival-square scroll exception is withdrawn: read unknowns only in town, at AC 7+.
+- `ugame.py` also catches `r` and the letter sent as separate calls.
+- The prompt now describes the 11010 opening.
+- STRATEGY.md:
+  - spirit naga numbers and the HP rule;
+  - the cure-climb rules (leave a level after a prince bump, `tel`, supplies).
