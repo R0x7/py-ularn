@@ -29,6 +29,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 9 | 4 | 11016-11020 | 1 (11019) |
 | 10 | 1 | 12001-12005 | 0 (12005 reached V5) |
 | 10 | 2 | 12006-12010 | 0 |
+| 10 | 3 | 12011-12015 | 0 (12011 died on V1 holding the cure) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -431,3 +432,18 @@ d10 lessons:
 | 12007 | died | 1,266 | town | 1 | A per-key shell loop with no HP stop walked into a kobold (three swings, 12 → −3). Bridge now refuses low-HP bump attacks. |
 
 The CL1-5 phase on DL1 is the d10 wall: 8 of 10 games died there or in town. What reaches CL5 safely is the arrival-square lemming fortress. Every death after that came from 0 SP, an unwalked retreat or an auto-walk over traps.
+
+## Difficulty 10, batch 3 (seeds 12011-12015): 0 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 12011 | died **holding the cure** | 18,585 | V1 | 16 | DL1 corridor altar (27,9): AC 46, Sunsword +16 sold for 580k. V1 lairs CL12 → 16. Z V1 → V3 → V5, map 16. `pha` marked Lucifer; second hold, `pha` probe, cure taken. The climb crossed unmapped V2-V4 mazes with 2 stealth; six sleeping princes plugged corridors; the last teleport led to an awake invisible prince on V1 (212 + drain). |
+| 12012 | stopped | 32,723 | V4 | 12 | Ring of protection pumped to +185 (AC 221). Both store hold scrolls were spent escaping princes on V2-V3, who still drained it CL15 → 12. With no hold left for Lucifer it called end_game (now forbidden). |
+| 12013 | died | 20,214 | DL13 | 12 | DL1 altar: chest +20 (603k), sunsword +16, AC 46 at CL4. Dove DL3 → DL7 for XP; teleports went DL7 → 9 → 11 → 13; dragons, then a purple worm. |
+| 12015 | died | 8,841 | DL2 | 6 | Called take_stairs while on the stairs with an orc adjacent: the skill stepped off and the orc took the stair square. Bridge now refuses this. |
+| 12014 | died | 3,245 | DL1 | 2 | AC 20 by T1,430 (map 12's door-sealed strip with an altar), then passed `doors_ok` at 15 HP and a door shock rolled 20. |
+
+The altar engine now works reliably at d10: 3 of 5 games reached AC 46+ with a lance. The game is decided in the volcano:
+- keep both store holds for Lucifer;
+- map V2-V4 on the way down;
+- carry stealth for every V-level arrival.
