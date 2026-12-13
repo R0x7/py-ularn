@@ -63,6 +63,9 @@ def main():
         print('cycle', c, 'T', s['turns'], 'HP', s['stats']['hp'], [x for x in s['messages'][-3:]])
         if any('died' in x for x in s['messages'][-3:]):
             return 0
+        if s['input']['kind'] != 'command' and 's' in s['input'].get('answers', []) and 'stay here' in ' '.join(s['messages'][-2:]):
+            keys(g, 's')   # arrival square is a staircase (canned DL1 map 14): dismiss its prompt, no turn passes
+            s = st(g)
         if s['input']['kind'] != 'command':
             print('prompt', s['input']); return 2
         ugame.request(g, 'get_state', {})

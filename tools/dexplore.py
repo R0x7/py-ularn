@@ -1,6 +1,8 @@
 """Door-free frontier explorer for low-HP dungeon play (the bridge refuses explore at HP <= 20).
 
-    python tools/dexplore.py GAME [MAXSTEPS] [--near R] [--noitems]
+    python tools/dexplore.py GAME [MAXSTEPS] [--near R] [--noitems] [--avoid X,Y ...]
+
+--avoid X,Y (repeatable): never step on that square (e.g. the DL1 exit to town, which BFS routes through).
 
 Each step: BFS over known cells (walls '#', closed doors 'D', known altars/traps/pits/
 thrones/elevators/teleporters and visible non-lemmings are walls; a lemming on the next square is
@@ -85,6 +87,7 @@ def main(a):
 
     def inr(c):
         return max(abs(c[0] - home[0]), abs(c[1] - home[1])) <= radius
+    avoid = {tuple(int(v) for v in a[i + 1].split(",")) for i, w in enumerate(a) if w == "--avoid"}
     waits = 0
     stuck = set()
     for step in range(maxsteps):
@@ -99,6 +102,7 @@ def main(a):
         blocked = {(m["x"], m["y"]) for m in s["monsters"] if m["name"] != "lemming" or (m["x"], m["y"]) in stuck}  # a lemming that sat 3 turns: plan round it
         blocked |= {(o["x"], o["y"]) for o in s["objects"]
                     if any(w in o["name"].lower() for w in AVOID) and "open door" not in o["name"].lower()}
+        blocked |= avoid
         prev, order = bfs(s, blocked)
         items = set()
         if "--noitems" not in a:
