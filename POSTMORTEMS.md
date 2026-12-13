@@ -22,7 +22,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 7 | 1 | 9001-9005 | 2 (9001, 9003) |
 | 8 | 1 | 10001-10005 | 0 (10005 died holding the cure on V4) |
 | 8 | 2 | 10006-10010 | 0 |
-| 8 | 3 | 10011-10015 | 2 (10011, 10013), in progress |
+| 8 | 3 | 10011-10015 | 2 (10011, 10013) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -299,3 +299,19 @@ What changed for batch 3:
   - the dark-DL1 rules;
   - the hammer;
   - pits, mapping and the Eye of Larn.
+
+## Difficulty 8, batch 3 (seeds 10011-10015): 2 wins
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 10011 | **won** | 14,682 | home | 19 | Score 2,376,706. DL1+DL3 altars, Bessman's hammer +12 sold at the 616k cap, lance, AC 45, College. Slayer killed 4 bump-missed princes on V2/V3. A `per` book on V3 made stealth permanent. It dropped the wand of wonder to fall through the V3/V4 pits. Monster detection, then Method E at V5 map 18 (up stairs next to the cure). |
+| 10013 | **won** | 16,107 | home | 17 | Score 1,287,457. Sunsword ~580k, lance, AC 45, College. `vpr` tunnelled into V1 lairs. Z crossed a prince-split V5 map 17. Lucifer marked with `web`, paced off the cure, hold + extension, cure square probed with `web`, then a teleport under hold. |
+| 10014 | died | 29,842 | DL5 | 8 | It never built an engine. Nymphs stole the cleverness and protection rings, a rust monster cost 12 AC, and a pickup re-lettered the pack so the fight script quaffed the wrong letters. A troll chased it into an unexplored dead end. |
+| 10012 | died | 17,619 | V2 | 9 | Chest +18 sold for 603k, but it took the shaft at 39 HP. A silver dragon at the V1 landing; the teleport went to V2, next to a platinum dragon. A rust monster had earlier dulled the chest by 5. |
+| 10015 | died | 8,513 | V5 | 16 | A `cld` cone through the square of a bump-missed prince woke it. It then waited only 6 columns away. |
+
+Lessons for d9:
+- The d8 wins share the same pieces: an altar engine to ~600k, lance, AC 45, College, then heroism lance sweeps to CL15+ on V1. Next come monster detection and the web/sle marking method at V5.
+- Wield your most valuable ring: nymphs steal only items that are not worn or wielded.
+- Re-read inventory letters before every quaff or read.
+- Check spelweird immunities before casting.

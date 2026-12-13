@@ -191,6 +191,9 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - `cld` blasts closed doors open (88% at CL16) for 1 SP without rolling the door trap; failed hand opens can roll aggravate.
   - V5 map 0's cure room is reached only via door 63,6, then 63,3, then the row 1-2 strip, which joins the rest only at door 3,3.
   - `mle` passes through xvarts but still marks them as the last monster hit.
+- Nymphs steal only items that are not worn or wielded, so wield your best ring.
+- A pickup can re-letter the pack: re-read the inventory before every quaff or read.
+- Check spell.py `spelweird` before casting: hell hounds vaporize `mle`, but `cld` kills them.
 - **Rust monsters and disenchantresses dull the wielded item by 1 per hit, chests included** (10012 lost 5 plusses, ~500k at sale). On DL3+, never fight with a money item wielded.
   - Don't take the shaft at d8 with under ~100 HP: 10012 arrived at CL9 / 39 HP next to an awake silver dragon, teleported to V2, and died to a platinum dragon.
   - Pack weight decides pit falls: a chest weighs 30 + its plus. Drop spare chests before crossing.
