@@ -26,6 +26,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 9 | 1 | 11001-11005 | 0 |
 | 9 | 2 | 11006-11010 | 0 (11008 died holding the cure on V2) |
 | 9 | 3 | 11011-11015 | 0 (11012 died holding the cure on V5) |
+| 9 | 4 | 11016-11020 | 1 (11019), in progress |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 

@@ -23,6 +23,7 @@ This is how to win pyularn almost every game. It is distilled from about 50 reco
 | 6 | 10 | 1 | 20261212-183259-s8012 (DL1 altar 887k, lance, AC 45; `vpr` tunnels through V1/V2 rock; Z-hops to a V5 landing 12 steps from the cure; web-marked Lucifer, 3 holds + spell extension) |
 | 7 | 5 | 2 | 20261212-193706-s9003 (best score yet, 2,928,585 at T8,744: DL2 altar ~655k; `per` from a genie lamp made stealth and heroism permanent; Slayer killed 5 sleeping princes after bump misses, CL14 → 20; lightning blasts doors and V1/V2 walls; Method E), 20261212-193659-s9001 (DL3 altar by the arrival stairs, sunsword +11 sold for 414k; the College for STR/INT/DEX; heroism during V1 lance sweeps CL7 → 16, HP 37 → 123; `wtw` book on V1; Z under `wtw` V2 → V5 in 2 presses; `tel` marks Lucifer; hold + spell extension) |
 | 8 | 15 | 2 | 20261212-225922-s10013 (score 1,287,457 at T16,107: sunsword ~580k, lance, AC 45, College; `vpr` tunnels into V1 lairs; Z across a prince-split V5 map 17; Lucifer marked with `web`, paced at distance 4-5, then hold + extension, cure square probed with `web` ("There wasn't anything there"), teleport under hold), 20261212-225920-s10011 (score 2,376,706 at T14,682: DL1+DL3 altars, Bessman's hammer +12 sold at the 616k cap, lance, AC 45, College; Slayer killed 4 bump-missed sleeping princes on V2/V3, CL19; `per` book on V3 made stealth permanent; dropped the wand of wonder to fall through V3/V4 pits; monster detection + Method E at V5 map 18 (cure 51,6 next to up stairs 51,5); `bal` blasts doors trap-free) |
+| 9 | 20 | 1 | 20261213-032150-s11019 (score 1,240,665 at T14,920: two DL2 altars ~1.5M (store chest +24 sold for 603k), lance, AC 45, College; CON raised before heroism for ~6 HP/level; V1 lairs CL9 → 16; 5 prince bumps on V1-V5 handled with hold, teleport or Z; V5 map 5 route pre-walked from stairs to cure; **aggravate method**: at distance 3 on Lucifer's row, read aggravate so he steps off, then hold + extension and walk 56 squares out) |
 
 Here is where the 13 ladder games at d2-d3 were lost. Each cause now has a rule below.
 
@@ -224,6 +225,16 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - The `tel` spell (1 SP) teleports nagas and dragons out of your way. Keep SP for it.
   - The V4 elevator reaches town only 25% of the time; a known stair route is better.
   - Carry 4+ instant healing and 3+ magic mapping. HP regen at CL16 without a regeneration ring is ~6 HP per 150 turns.
+- **Lucifer, the aggravate method (11019, the first d9 win), needing one hold and no marking spell:**
+  1. Stand at Chebyshev distance 3 on his row and read aggravate.
+  2. He takes one smart step, the first of S, E, N, W, NE, NW, SE, SW that lowers the distance (through walls), and so leaves the cure.
+  3. Read hold, then extension (~56 turns), then remove curse at once.
+  4. Take the cure and leave on a route you pre-walked from the stairs to the cure.
+  - Sleeping princes plug 1-wide corridors on every volcano level (5 bumps that game): budget 6+ teleports or Z presses.
+  - V3 map 4: the teleport trap at 58,6 is the only east-west link; the up stairs are at 45,13.
+  - Climbing keeps x,y, so check where the V4 up stairs land on V3's canned map: 39,7 lands in a sealed pocket.
+  - Raise CON (sturdiness, increase ability) before heroism: ~6 HP per level instead of ~3.
+  - A time warp moves time −8 to +1 mobuls and extends every running effect.
 - **Scout the climb on the way DOWN** (11017 died on V4 holding the cure, the 4th d9 cure-holder death):
   - V3 and V4 have up stairs but no down stairs. Going up from V5 → V4 → V3 keeps your x,y; you land on the down staircase above only where one exists (dungeon_obj.py:450).
   - Before taking the V3 and V4 pits, map those levels and walk to their up stairs. Record the route from the pit-landing area to them.
