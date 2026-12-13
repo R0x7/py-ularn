@@ -11,12 +11,27 @@ default the current position) and with the most open floor within 2 squares, so 
 backs into a corner (the first version did, and took a blow);
 on odd-result actions it swings at the monster if adjacent, else waits '.'.
 Stops on any HP drop, a prompt, the monster gone, or no safe back step. Only get_state/send_keys.
+A back step must open onto 6+ cells reachable without passing next to a monster (no dead ends).
 """
 import sys, json
 sys.path.insert(0, '/home/user/py-ularn/tools'); import ugame
 a = sys.argv[1:]; name, mon, N = a[0], a[1], int(a[2])
 def st():
     t = ugame.request(name, 'get_state', {})['text']; return json.loads(t[t.index('{'):])
+def pocket(rows, x, y, others, need=6):
+    """True if fewer than `need` cells are reachable from x,y without passing next to a monster."""
+    seen, todo = {(x, y)}, [(x, y)]
+    while todo and len(seen) < need:
+        cx_, cy_ = todo.pop()
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                nx, ny = cx_ + dx, cy_ + dy
+                if (nx, ny) in seen or not (0 <= ny < len(rows) and 0 <= nx < len(rows[ny])): continue
+                if rows[ny][nx] in '# D^' or rows[ny][nx].isalpha(): continue
+                if any(max(abs(q['x'] - nx), abs(q['y'] - ny)) < 2 for q in others): continue
+                seen.add((nx, ny)); todo.append((nx, ny))
+    return len(seen) < need
+assert pocket(['###', '#.#', '###'], 1, 1, []) and not pocket(['.....', '.....'], 0, 0, [])
 D = {'h': (-1, 0), 'l': (1, 0), 'k': (0, -1), 'j': (0, 1), 'y': (-1, -1), 'u': (1, -1), 'b': (-1, 1), 'n': (1, 1)}
 s = st(); hp = s['stats']['hp']
 cx = int(a[a.index('--cx') + 1]) if '--cx' in a else s['position']['x']
@@ -40,7 +55,8 @@ for i in range(N):
             x, y = px + dx, py + dy
             if not (0 <= y < len(rows) and 0 <= x < len(rows[y])) or rows[y][x] in '# D^' or rows[y][x].isalpha(): continue
             if any(max(abs(q['x'] - x), abs(q['y'] - y)) < 2 for q in others): continue
-            room = sum(1 for yy in range(y - 2, y + 3) for xx in range(x - 2, x + 3)
+            if pocket(rows, x, y, others): continue   # d10g1 died backing into a 2-square dead end
+            room =sum(1 for yy in range(y - 2, y + 3) for xx in range(x - 2, x + 3)
                        if 0 <= yy < len(rows) and 0 <= xx < len(rows[yy]) and rows[yy][xx] in '.@')
             sc = 0.3 * (abs(x - cx) + abs(y - cy)) - room   # stay in open floor, never a corner
             if best is None or sc < best[0]: best = (sc, k2)
