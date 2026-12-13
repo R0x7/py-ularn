@@ -30,7 +30,12 @@ def st(g):
 def free(s, x, y, diag=False):
     if not (0 <= y < len(s["map"]) and 0 <= x < len(s["map"][y])):
         return False
-    if s["map"][y][x] not in (".@" if diag else ".@O"):   # open doors: no diagonal moves
+    ch = s["map"][y][x]
+    if ch in " #D^" or (diag and ch == "O"):   # walls, closed doors, unknown; open doors: no diagonal moves
+        return False
+    if any(o["x"] == x and o["y"] == y and any(w in o["name"] for w in
+           ("altar", "trap", "pit", "door", "elevator", "teleport", "throne", "fountain", "statue", "stair", "entrance"))
+           for o in s.get("objects", [])):
         return False
     return not any(m["x"] == x and m["y"] == y for m in s["monsters"])
 
@@ -41,6 +46,9 @@ def main(a):
     hp = s["stats"]["hp"]
     walked = set()
     for _ in range(n):
+        if s["input"]["kind"] != "command" and "i" in s["input"].get("answers", []) and "take it" in s["messages"][-1]:
+            ugame.request(g, "send_keys", {"keys": "i"})   # item underfoot: ignore (no turn)
+            s = st(g)
         if s["input"]["kind"] != "command":
             print("prompt", s["messages"][-1:]); return 2
         p = s["position"]; px, py = p["x"], p["y"]
