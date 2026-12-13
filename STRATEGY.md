@@ -224,6 +224,15 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - The `tel` spell (1 SP) teleports nagas and dragons out of your way. Keep SP for it.
   - The V4 elevator reaches town only 25% of the time; a known stair route is better.
   - Carry 4+ instant healing and 3+ magic mapping. HP regen at CL16 without a regeneration ring is ~6 HP per 150 turns.
+- **Scout the climb on the way DOWN** (11017 died on V4 holding the cure, the 4th d9 cure-holder death):
+  - V3 and V4 have up stairs but no down stairs. Going up from V5 → V4 → V3 keeps your x,y; you land on the down staircase above only where one exists (dungeon_obj.py:450).
+  - Before taking the V3 and V4 pits, map those levels and walk to their up stairs. Record the route from the pit-landing area to them.
+  - Bring 7+ mapping or enlightenment scrolls: 2 for V5, plus 1 each for V4, V3 and spares.
+  - An invisible teleport trap on a V5 route fires 6 in 11 until triggered, then every time. A route walked once is not proven safe.
+  - V4 map 1 (spiral) ring order: row 11 → col 5 → door 5,4 → row 3 → col 61 → row 13 → col 3 → door 3,2 → row 1 → col 64-65 → row 15 → col 1. Rows 11 and 13 don't join at the east end.
+  - A teleport from V4 goes to V3 25%, stays on V4 25%, back to V5 50%.
+  - At DEX 38 a pit fall needs the flat 5% roll (~3% a turn). Fall at full HP: V4 → V5 did 53.
+  - `tools/d9j2_walkedpath.py` plans over squares you have stood on. `tools/d9j2_vgo.py` walks to X,Y and stops on HP loss, demon messages or a failed step.
 - **Know V5's up stairs before taking the cure** (11012 died on V5 holding it, d9). V5's stairs are random: bring 2 magic mapping or enlightenment scrolls for V5 alone. A teleport scroll on V5 lands on V5 75% of the time.
   - Clear the exit route before taking the cure. On V5 map 12 the cure room's only exit is 13,5, then row 4, then the 1-wide x22 column; the west part is a dead end.
   - The bridge now refuses `t` on a V5 potion until an up staircase is known, unless `exit_ok`.
