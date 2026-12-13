@@ -135,7 +135,7 @@ def serve(name, record):
                 except Exception:
                     why = None
                 (req.get("args") or {}).pop("multi_ok", None)  # bridge-only flags
-                for f in ("unknown_ok", "bottom_ok", "exit_ok"):  # bridge-only too, even when a guard returned early
+                for f in ("unknown_ok", "bottom_ok", "exit_ok", "attack_ok"):  # bridge-only too, even when a guard returned early
                     (req.get("args") or {}).pop(f, None)
                 if req.get("tool") not in LOCKED_TOOLS:  # hold_guard below still needs doors_ok
                     (req.get("args") or {}).pop("doors_ok", None)
@@ -321,6 +321,37 @@ def unknown_guard(state, keys):
     return None
 
 
+def bump_guard(state, keys):
+    """At half HP or less, refuse a send_keys whose first movement key walks into a
+    visible non-lemming: that step is a melee swing and the monster answers it. d10
+    seed 12007 died in town (12 -> -3 HP) when a kobold stepped onto a scripted route
+    and three 'h' keys became swings. Override with "attack_ok": true."""
+    st = state.get("stats") or {}
+    if st.get("hp", 99) * 2 > st.get("hp_max", 0):
+        return None
+    step = {"h": (-1, 0), "l": (1, 0), "k": (0, -1), "j": (0, 1),
+            "y": (-1, -1), "u": (1, -1), "b": (-1, 1), "n": (1, 1)}
+    first = next((ch for ch in keys if ch.lower() in step), None)
+    if not first:
+        return None
+    pos = state.get("position") or {}
+    dx, dy = step[first.lower()]
+    tx, ty = pos.get("x", -9) + dx, pos.get("y", -9) + dy
+    hit = [m["name"] for m in state.get("monsters") or []
+           if m.get("name") != "lemming" and (m.get("x"), m.get("y")) == (tx, ty)]
+    if not hit:
+        return None
+    return ("'%s' at %d/%d HP walks into the %s at %d,%d: that is a melee swing and it hits back (d10 seed "
+            "12007 died so). Step elsewhere, use retreat.py, or pass \"attack_ok\": true to swing."
+            % (first, st.get("hp", 0), st.get("hp_max", 0), hit[0], tx, ty))
+
+
+_bs = {"stats": {"hp": 5, "hp_max": 12}, "position": {"x": 50, "y": 10},
+       "monsters": [{"name": "kobold", "x": 49, "y": 10}, {"name": "lemming", "x": 51, "y": 10}]}
+assert bump_guard(_bs, "h") and not bump_guard(_bs, "l") and not bump_guard(_bs, "k")
+assert not bump_guard(dict(_bs, stats={"hp": 12, "hp_max": 12}), "h")
+
+
 def cure_exit_guard(state, keys):
     """Refuse taking a potion on V5 (the cure) before an up staircase there is known: three
     d8/d9 games took the cure and died hunting for V5's randomly placed up stairs (d9 seed
@@ -364,6 +395,8 @@ def move_guard(state, args):
     why = None if args.pop("bottom_ok", None) else bottom_guard(state, keys)
     if not why and not args.pop("unknown_ok", None):
         why = unknown_guard(state, keys)
+    if not why and not args.pop("attack_ok", None):
+        why = bump_guard(state, keys)
     if why:
         return why
     if keys[:4] == "cply" and not args.get("ply_ok"):
