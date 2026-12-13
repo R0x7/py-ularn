@@ -26,7 +26,7 @@ Rules learned here are folded into `STRATEGY.md`.
 | 9 | 1 | 11001-11005 | 0 |
 | 9 | 2 | 11006-11010 | 0 (11008 died holding the cure on V2) |
 | 9 | 3 | 11011-11015 | 0 (11012 died holding the cure on V5) |
-| 9 | 4 | 11016-11020 | 1 (11019), in progress |
+| 9 | 4 | 11016-11020 | 1 (11019) |
 
 ## Difficulty 0, batch 1 (seeds 2001-2005): 1 win
 
@@ -381,3 +381,20 @@ What changed for batch 4:
   - track Protect turns;
   - the Umaps `.` correction;
   - V5 exit rules.
+
+## Difficulty 9, batch 4 (seeds 11016-11020): 1 win
+
+| Seed | Result | Turn | Where | CL | Cause |
+|---|---|---|---|---|---|
+| 11019 | **won** | 14,920 | home | 16 | Score 1,240,665. Two DL2 altars (~1.5M; store chest +24 sold for 603k), lance, AC 45, College. CON raised before heroism. V1 lairs CL9 → 16. 5 prince bumps handled with hold, teleport or Z. V5 map 5: route pre-walked from the stairs to the cure. **Aggravate method**: read aggravate at distance 3, Lucifer steps off, then hold + extension and walk out. |
+| 11016 | died **holding the cure** | 26,638 | V2 | 16 | Altar engine, sunsword 580k, AC 45, but 59 max HP. `dry` marked Lucifer and the cure was taken cleanly. The climb ran out of stealth, teleports and heals. It rested on the V2 stairs 3 squares from a bumped prince. |
+| 11017 | died **holding the cure** | 12,813 | V4 | 17 | Vorpal 335k, sunsword 580k, every College course, 110 HP. Method E at V5 map 4. A teleport trap on the V5 return route. On V4's spiral with no mapping, an unseen prince did 157 in one step. |
+| 11018 | died | 13,110 | V5 | 16 | AC 45, CL16, 98/98 HP. `d7g5_trapwalk` trusted `^`, which never reveals hidden trap doors: it fell "to HELL" ~40 squares from the cure. |
+| 11020 | died | 818 | town | 2 | 644 gold by T282, but a jackal camped the store. Four `mle` fizzles while circle-kiting; an unused raise level. |
+
+Across d9 (20 games, 1 win): 8 games reached V5, and 5 held the cure. The climb home is the d9 crux. The fixes found:
+- scout the V3 and V4 up stairs on the way down;
+- carry 7+ mapping scrolls;
+- carry the wand of wonder on V5;
+- never rest near a bumped prince;
+- 110+ HP.

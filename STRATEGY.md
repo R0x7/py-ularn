@@ -235,6 +235,10 @@ Play a Rogue. Survive DL1 on missiles and lemmings, and sell the first finds for
   - Climbing keeps x,y, so check where the V4 up stairs land on V3's canned map: 39,7 lands in a sealed pocket.
   - Raise CON (sturdiness, increase ability) before heroism: ~6 HP per level instead of ~3.
   - A time warp moves time −8 to +1 mobuls and extends every running effect.
+- **`dry` (dehydration, a volcano book) is the best Lucifer marker** (11016): all demons are immune, so it marks him for 1 SP. On an empty square it answers "There wasn't anything there!" (a free probe). `drl` costs half your HP even on an empty square.
+  - When Hold leaves `effect_turns`, Lucifer has already stepped, so read the second hold at once. Hold carries over V5 → V4.
+  - Never rest within 5 columns or 3 rows of a square where you bumped a prince: once stealth ends it walks in (11016 died so on V2 holding the cure, at 59 max HP).
+  - V1's up stairs are a dead end. The exit is the shaft base (26,8 on V1 map 14, through door 31,4).
 - **Scout the climb on the way DOWN** (11017 died on V4 holding the cure, the 4th d9 cure-holder death):
   - V3 and V4 have up stairs but no down stairs. Going up from V5 → V4 → V3 keeps your x,y; you land on the down staircase above only where one exists (dungeon_obj.py:450).
   - Before taking the V3 and V4 pits, map those levels and walk to their up stairs. Record the route from the pit-landing area to them.
