@@ -1,0 +1,65 @@
+{
+ "line": "speed-teleport",
+ "goal": "speed",
+ "class": "Rambo",
+ "seed": 178,
+ "turns": 70,
+ "score": 176169,
+ "keys": 132,
+ "rewinds": 1,
+ "how": [
+  "Rambo: town start -> shaft in 5 steps; on V1 walk 7 steps to (28,3) (this wakes a platinum dragon), wait for it at (28,2), one lance swing kills it at turn 19 (first RNG draw of the level; CL 13 = innate Z); it drops a book under you; Z to town (turn 20).",
+  "Z-taxi to the trading post (book sold for 137,727), Z-taxi to the DND store (hold monsters, cookies, 2 potions of confusion, remove curse, burner scrolls), Z-taxi to the shaft; slip down it with the gold (HP 42 -> 8), V1 at turn 35.",
+  "Unprotected descent by Z + burners (fizzled casts, cookies) found by fork-trial BFS, landing on V5 (map 12) inside Lucifer's window at turn 47; he steps off the cure, read hold monsters, walk 6 steps, take the cure (turn 54).",
+  "Climb under the same hold: quaff confusion, then every Z is steered by confused wall bumps (1-2 RNG draws, mostly no turn; scripts/zsearch.py): V5 to town in 10 turns instead of 13 (turn 64).",
+  "Read remove curse (ends the confusion), walk 5 steps home, g (turn 70). Meta rewinds 1 in this game (back to the V1 mark after a trial descent); earlier games of the line: 1 rewind + forks. All steering by fork trials (swarm/tools/forklab.py), which the meta does not count."
+ ],
+ "verify": {
+  "actions": 15,
+  "keys": 132,
+  "mismatch": null,
+  "meta": {
+   "rewinds": 1,
+   "discarded_actions": 1,
+   "marks": {
+    "storedoor": 7,
+    "shopped": 8,
+    "v1": 10,
+    "v5window": 11,
+    "cure": 12,
+    "town": 13,
+    "homedoor": 14
+   }
+  },
+  "new_game": {
+   "seed": 178,
+   "character_class": "rambo",
+   "difficulty": 0
+  },
+  "turns": 70,
+  "outcome": {
+   "result": "won",
+   "won": true,
+   "reason": "a winner",
+   "killer": null,
+   "score": 176169,
+   "seed": 178,
+   "character_class": "Rambo",
+   "difficulty": 0,
+   "dungeon_level": "H",
+   "deepest": {
+    "dungeon": 0,
+    "volcano": 5
+   },
+   "turns": 70,
+   "mobuls_left": 399,
+   "character_level": 13,
+   "experience": 25000,
+   "has_cure": false
+  },
+  "score": {
+   "now": 93026,
+   "if_won": 176169
+  }
+ }
+}
