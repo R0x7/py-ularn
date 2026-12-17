@@ -9,7 +9,9 @@
         map N with rulers.
   python3 swarm/tools/levelgen.py near X Y
         the maps whose cure (and Eye) lies nearest to X,Y: which V5 to steer for
-        when a pit or trap door at X,Y on V4 is your way down.
+        when a pit or trap door at X,Y on V4 is your way down.  First line: straight
+        distance (through walls); second line: steps and doors on foot from the
+        square you land on.
   python3 swarm/tools/levelgen.py scout NAME [--at N] [--keys KEYS] [--calls 40]
         LEGAL (keys only, reads only what the player sees): plays a throw-away
         copy of lab game NAME (its first N actions), presses KEYS (for example
@@ -222,6 +224,20 @@ def cmd_near(x, y):
     for what, ch in (("cure (V5)", "!"), ("Eye (DL15)", "~")):
         rows = sorted((max(abs(sq[0] - x), abs(sq[1] - y)), i, sq) for i, m in enumerate(maps()) for sq in find(m, ch))
         print("%s nearest to %d,%d: %s" % (what, x, y, "  ".join("map %d at %d,%d (%d)" % (i, sx, sy, d) for d, i, (sx, sy) in rows[:6])))
+        print("  by WALKING from where you land: %s" % "  ".join(
+            "map %d (%s steps, %s doors, land %d,%d)" % (i, s, d, lx, ly) for s, d, i, (lx, ly) in sorted(walk(x, y, ch))[:6]))
+
+
+def walk(x, y, ch):
+    """[(steps, doors, map, landing)]: the walk to glyph ch on each map after a fall or teleport to x,y.
+    Landing = positionplayer's choice (player.py:830): the nearest ' ' square by straight distance, lowest x
+    then y ('.' squares hold sleepers and '-' squares items on DL15/V5; random objects are not known here)."""
+    out = []
+    for i, m in enumerate(maps()):
+        land = min((((x - lx) ** 2 + (y - ly) ** 2), lx, ly) for lx in range(MAXX) for ly in range(MAXY) if m[ly][lx] == " ")[1:]
+        d = bfs(land, lambda a, b: m[b][a] == "#", lambda a, b: m[b][a] == "D")
+        out.append(d.get(find(m, ch)[0], (999, 99)) + (i, land))
+    return out
 
 
 def main(argv):
@@ -253,6 +269,8 @@ def main(argv):
         grid = ["#####", "#  D#", "#####"]
         d = bfs((1, 1), lambda x, y: grid[y][x] == "#", lambda x, y: grid[y][x] == "D")
         assert d[(3, 1)] == (2, 1) and (4, 1) not in d
+        assert min(walk(33, 9, "!")) == (2, 0, 3, (34, 10))      # from 33,9 map 3 is best: land at 34,10, 2 steps, no door
+        assert walk(37, 7, "!")[4][:2] == (999, 99)              # map 4: 36-38,7-8 is a sealed pocket
         print("ok")
     else:
         print(__doc__)

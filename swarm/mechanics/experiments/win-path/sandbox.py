@@ -30,7 +30,7 @@ def show(g):
             elif dungeon.mitem[x][y].mon: r+='m'
             elif dungeon.item[x][y]==itm.OWALL: r+='#'
             elif dungeon.item[x][y]==itm.OPOTION and dungeon.iarg[x][y]==21: r+='!'
-            elif dungeon.item[x][y]==0: r+=' '
+            elif dungeon.item[x][y]==itm.ONOTHING: r+=' '
             else: r+='?'
         rows.append(r)
     return '\n'.join(rows)

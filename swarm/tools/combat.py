@@ -106,6 +106,8 @@ def main():
     a = ap.parse_args()
 
     if a.cmd == 'tohit':
+        if not a.arg:
+            ap.error('tohit needs a monster name')
         mon = find(a.arg)
         p, tmp = tohit(mon, a.cl, a.dex, a.wc, a.hard)
         hp, dam, ac, exp = scaled(MON[mon], a.hard)
@@ -118,6 +120,7 @@ def main():
         for name, hp, ac, exp, lo, hi, sp, need, att in attack_table(a.hard):
             print('%-20s %6d %5d %8d %4d-%-4d %7s %d' % (name, hp, ac, exp, lo, hi, sp or '-', need))
         print('"hit" is before AC; the blow lands if hit + difficulty + 1 > AC (or 1 time in AC) and does hit - AC.')
+        print('A monster with a special does the special and then its normal hit in the same move (AC off each).')
         print('Wielding Slayer cuts a demon\'s hit to 10-50%. Non-damage specials (drain, steal, rust) ignore AC.')
     elif a.cmd == 'spell':
         idx = spell.spelcode.index(a.arg)
@@ -138,7 +141,7 @@ def main():
     elif a.cmd == 'cre':
         ids = [i + 8 for i in makemonst_ids(int(a.arg) + 1)]
         exp = [MON[i].experience for i in ids]
-        print('cre on level %s makes one of (uniform; in DL1-15 10%% a jaculi instead):' % a.arg)
+        print('cre on level %s makes one of (uniform; in DL1-15 9%% a jaculi instead):' % a.arg)
         print(', '.join('%s %d' % (MON[i].name, MON[i].experience) for i in ids))
         print('mean experience %.0f' % (sum(exp) / len(exp)))
     else:

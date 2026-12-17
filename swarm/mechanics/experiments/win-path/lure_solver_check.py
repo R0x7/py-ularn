@@ -9,7 +9,7 @@ import lure
 def run(idx):
     sol = lure.solve(lure.load(idx), doors=True)
     out = []
-    for goal in ('grab', 'away'):
+    for goal in ('grab', 'away', 'hold'):
         if goal not in sol:
             out.append('%s none' % goal); continue
         n, s, keys, end, luc = sol[goal]
@@ -28,6 +28,7 @@ def run(idx):
         c[player.HP] = c[player.HPMAX] = 5000; c[player.STEALTH] = 0
         player.playerx, player.playery = s
         for k in keys:
+            if k == 'R': c[player.HOLDMONST] = 30; k = '.'   # stands for reading hold monsters (one turn)
             g.send(k)
             if 'take it' in g.screen.split('\n')[-1] or 'magic potion' in ''.join(g.screen.split('\n')[-3:]): g.send('t')
         has = any(player.iven[i] == itm.OPOTION and player.ivenarg[i] == 21 for i in range(26))
