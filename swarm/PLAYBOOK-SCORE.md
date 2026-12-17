@@ -1,8 +1,11 @@
 # SCORE playbook: win with the highest score
 
-Record: **27,964,263,926** (Rogue, seed 14, won at turn 39,586,
-`records/score-volcano.json`). Runner-up 14,207,115,981 (seed 18, won at
-turn 20,391, `records/score-free.json`).
+Record: **38,900,220,079** (Rogue, seed 14, won at turn 39,090,
+`records/score-2.json`): score-volcano's game forked at level 100, with 15
+floor time warps harvested from levels made to order and each read steered
+to -8 mobuls, for a second farm of about 12,000 turns. Its lessons and
+tools are in `lessons/score-2.md`. Before it: 27,964,263,926
+(`records/score-volcano.json`) and 14,207,115,981 (`records/score-free.json`).
 
 ## What the score is
 
@@ -63,9 +66,15 @@ under 1,000,000. **The score is experience per clock turn times the clock.**
 The clock is the limit: 40,000 turns at about 726,000 experience a turn is
 about 29 billion. To go past it:
 
-- **More clock**: each time warp steered to -8 is 800 more turns (about 580
-  million). The shop has 2. Find a renewable source: a monster drop or a
-  floor scroll steered to time warp.
+- **More clock**: each time warp steered to -8 is 800 more turns (about 620
+  million at 780,000 a turn). The shop has 2. score-2 found the renewable
+  source: every new level rolls rnd(5)+3 floor scrolls, each a time warp
+  with 4/81, and `k` x `cpro` burners before the `Z` that enters a level
+  pick which level you get (`harvest.py`, 1-2 time warps a level). More
+  levels harvested, or create artifact steered to time warp, is more clock.
+  Read a warp only with the clock at 800 or more: it floors at 0.
+- **Two altars**: `vpr` on an altar next to a second altar makes 8 princes,
+  not 4. A DL7 with two adjacent altars was found; untested as a farm.
 - **More experience a turn**: haste parity (two actions a turn), fewer missed
   Slayer swings (enchant it at the altar), more princes per `vpr`, or a
   better spot.

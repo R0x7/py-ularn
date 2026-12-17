@@ -11,9 +11,11 @@ USER=agent PYULARN_LAB=/tmp/rec python3 -m pyularn.lab verify NAME
 
 | Record | Goal | Class, seed | Turns | Score | Keys | Replays |
 |---|---|---|---|---|---|---|
-| speed-teleport | SPEED | Rambo, 178 | **70** | 176,169 | 132 | yes |
+| speed-2 | SPEED | Rambo, 178 | **68** | 176,169 | 122 | yes |
+| speed-teleport | SPEED | Rambo, 178 | 70 | 176,169 | 132 | yes |
 | speed-walk | SPEED | Rogue, 446 | 178 | 47,376 | 278 | yes |
-| score-volcano | SCORE | Rogue, 14 | 39,586 | **27,964,263,926** | 129,577 | yes |
+| score-2 | SCORE | Rogue, 14 | 39,090 | **38,900,220,079** | 173,249 | yes |
+| score-volcano | SCORE | Rogue, 14 | 39,586 | 27,964,263,926 | 129,577 | yes |
 | score-free | SCORE | Rogue, 18 | 20,391 | 14,207,115,981 | 80,742 | yes |
 
 All at difficulty 0. "Replays" was checked by the coordinator in a separate

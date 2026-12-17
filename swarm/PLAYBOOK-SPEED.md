@@ -1,6 +1,9 @@
 # SPEED playbook: win in the fewest game turns
 
-Record: **70 turns** (Rambo, seed 178, 132 keys, `records/speed-teleport.json`).
+Record: **68 turns** (Rambo, seed 178, 122 keys, `records/speed-2.json`): the
+70-turn route below (`records/speed-teleport.json`) with a wider beam on the
+climb, which lands in town 2 squares from home instead of 5. Its lessons, and
+the no-town idea it measured and dropped, are in `lessons/speed-2.md`.
 Time warp is not allowed on this goal (see the rulings in `README.md`).
 
 ## The route that holds the record
@@ -55,7 +58,10 @@ Time warp is not allowed on this goal (see the rulings in `README.md`).
 ## Where the remaining turns are
 
 From `labs/speed-teleport/NOTES.md`: the town trip (turns 20-35), the descent
-(35-47) plus the cure (7), the climb (54-64) and the walk home (6). Ideas not
+(35-47) plus the cure (7), the climb (54-64) and the walk home (6). speed-2
+cut the climb and walk to 54-68; a width-400 beam from the same cure state
+found nothing better, so a new climb needs a new root (`Z` or `cmle` before
+the quaff). Ideas not
 yet played:
 
 - A seed with the trading post, store, shaft and home close together.

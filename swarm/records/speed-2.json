@@ -1,0 +1,64 @@
+{
+ "line": "speed-2",
+ "goal": "speed",
+ "class": "Rambo",
+ "seed": 178,
+ "turns": 68,
+ "score": 176169,
+ "keys": 122,
+ "rewinds": 1,
+ "how": [
+  "Same opening, town trip, descent and cure as speed-teleport's 70-turn record (its log up to action 12: cure taken on V5 (15,6) at turn 54); this game is a fork of it there.",
+  "Climb re-searched: quaff confusion (qg), then every Z steered by free confused wall bumps, beam width 200 depth 11 (labs/speed-teleport/scripts/zsearch.py up, scoring turns + distance home).",
+  "qgkkkZjZZZlllllZZkkkkkkZ: V5 -> town (48,5) in 11 turns (turn 65), 2 squares from home instead of 5.",
+  "ro (remove curse ends the confusion), ln: 2 steps onto home (50,6), g: won at turn 68.",
+  "Search for the home walk: labs/speed-2/scripts/finish.py (beam over step keys after each town landing, with/without remove curse)."
+ ],
+ "verify": {
+  "actions": 14,
+  "keys": 122,
+  "mismatch": null,
+  "meta": {
+   "rewinds": 1,
+   "discarded_actions": 1,
+   "marks": {
+    "storedoor": 7,
+    "shopped": 8,
+    "v1": 10,
+    "v5window": 11,
+    "cure": 12,
+    "homedoor": 13
+   }
+  },
+  "new_game": {
+   "seed": 178,
+   "character_class": "rambo",
+   "difficulty": 0
+  },
+  "turns": 68,
+  "outcome": {
+   "result": "won",
+   "won": true,
+   "reason": "a winner",
+   "killer": null,
+   "score": 176169,
+   "seed": 178,
+   "character_class": "Rambo",
+   "difficulty": 0,
+   "dungeon_level": "H",
+   "deepest": {
+    "dungeon": 0,
+    "volcano": 5
+   },
+   "turns": 68,
+   "mobuls_left": 399,
+   "character_level": 13,
+   "experience": 25000,
+   "has_cure": false
+  },
+  "score": {
+   "now": 93026,
+   "if_won": 176169
+  }
+ }
+}
