@@ -6,4 +6,5 @@ dist/
 .venv/
 .pytest_cache/
 runs/
+.ugame/
 labs/
