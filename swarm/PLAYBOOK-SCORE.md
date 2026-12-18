@@ -1,11 +1,16 @@
 # SCORE playbook: win with the highest score
 
-Record: **38,900,220,079** (Rogue, seed 14, won at turn 39,090,
-`records/score-2.json`): score-volcano's game forked at level 100, with 15
-floor time warps harvested from levels made to order and each read steered
-to -8 mobuls, for a second farm of about 12,000 turns. Its lessons and
-tools are in `lessons/score-2.md`. Before it: 27,964,263,926
-(`records/score-volcano.json`) and 14,207,115,981 (`records/score-free.json`).
+Record: **85,155,805,830** (Rogue, seed 14, won at turn 39,922,
+`records/score-2.json`): score-volcano's game forked at level 100, then about
+105,000 clock turns of prince farm bought with time warps. The first 24
+came from floor scrolls on levels made to order. The rest came from the
+**drop factory**: in town, a steered `cre` makes a troglodyte or nymph (they
+always drop something), and a steered killing swing makes the drop a time
+warp, read steered to -8 mobuls (+800 turns). About 60 game turns per time
+warp; each round of about 55 adds about 30 billion. Earlier: 54.9 and 38.9
+billion (same line), 27,964,263,926 (`records/score-volcano.json`),
+14,207,115,981 (`records/score-free.json`). Lessons, numbers and tools:
+`lessons/score-2.md`.
 
 ## What the score is
 
@@ -63,16 +68,13 @@ under 1,000,000. **The score is experience per clock turn times the clock.**
 
 ## What would beat the record
 
-The clock is the limit: 40,000 turns at about 726,000 experience a turn is
-about 29 billion. To go past it:
+The clock is no longer the limit: the drop factory turns about 60 game turns
+into 800, so the score grows with wall-clock time (about 30 billion a round
+of roughly 2.5 hours). What raises it faster:
 
-- **More clock**: each time warp steered to -8 is 800 more turns (about 620
-  million at 780,000 a turn). The shop has 2. score-2 found the renewable
-  source: every new level rolls rnd(5)+3 floor scrolls, each a time warp
-  with 4/81, and `k` x `cpro` burners before the `Z` that enters a level
-  pick which level you get (`harvest.py`, 1-2 time warps a level). More
-  levels harvested, or create artifact steered to time warp, is more clock.
-  Read a warp only with the clock at 800 or more: it floors at 0.
+- **More clock per wall-clock hour**: faster drop steering, reads in
+  batches (the pack holds 26 items and scrolls do not stack: at most 20
+  time warps at a time), fewer trips between town and the farm.
 - **Two altars**: `vpr` on an altar next to a second altar makes 8 princes,
   not 4. A DL7 with two adjacent altars was found; untested as a farm.
 - **More experience a turn**: haste parity (two actions a turn), fewer missed

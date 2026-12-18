@@ -59,3 +59,64 @@ level 100). Idea: more clock from FLOOR time-warp scrolls, harvested from levels
   (action 77,543, turn 39,000) and read all 15 again: every one -8 (k = 1..25 cpro burners, one needed k=132).
 - Result of leg 1: at turn 39,000 the main game had 29.64 billion exp (already above the record if won then),
   then 15 time warps took the clock to ~27,000 for a second farm to 39,000 (~ +9.4 billion).
+
+## Leg 2
+
+Result: verified wins 38,900,220,079 (turn 39,090), 48,744,246,637 (turn 39,864) and **54,902,268,909** (turn 39,911), both in forks of the
+main game; record in swarm/records/score-2.json (+ .log.jsonl.gz, gzip: the log is 20+ MB).
+
+### Mechanics and numbers (checked in play)
+- Endgame from the V3 farm spot to the win in 64-88 turns (`labs/score-2/scripts/eg.py`): steered Z (k x cpro) to
+  V5 directly from V3, `calt` (moves Lucifer off the cure), enl tour, trial-walk onto every potion, steered Z
+  V5->V4->V3->V2->V1->town (each 0-15 burners), go home. So farm to 39,800 or later, not 39,300.
+- Every DL level (1-15) can be made to order once; leg 1 + 2 took 2-3 TW from most levels. DL15 (canned map) still
+  has random objects: 2 TW + 1 CA at k=46. All DL levels are now visited in this game.
+- Create-artifact -> time warp: `createitem` puts the item on a random NON-WALL, ITEM-FREE neighbour; with none
+  free nothing is made. Gold piles count as items: on the farm spot (26,1) the steering failed 500 times until the
+  gold on (25,1), (27,1), (27,2) was walked over (picked up); then 7 of 7 CA hit within k <= 270 (311 turns total).
+- Timed effects run per ACTION and a farm turn is 2 actions under haste: after 16 more time warps (+12,800 to every
+  effect) the level-94..99 perks had 22,000 actions left for 12,600 farm turns (25,000 actions). `cper` made them
+  permanent (a single cast; per is then forgotten). Check effect_turns before a long farm.
+- RENEWABLE TIME WARPS: monsters orc, nymph, elf, troglodyte, troll, rothe, violet fungus, platinum dragon, gnome king
+  and red dragon ALWAYS drop something(level) when killed (monster.py dropsomething): 4/37 scroll x 4/81 time warp =
+  0.53% per kill (0.62% on DL1-3, where 4 in 32 objects are scrolls), steerable by burners before the killing swing.
+  The drop also needs a free non-wall item-less neighbour of the dead monster's square: the sleeping dragons around
+  the V3 spot sit among walls and gold and 3 of 4 gave nothing in 400 tries. At V3 `cre` makes makemonst(12):
+  ids 47-56, 2 of 9 are dragons that drop.
+- V3 after a long absence is full of sleeping wanderers (dragons, nagas, worms): walking back to the spot cost
+  73-96 turns of hits on sleepers.
+
+### Tools (labs/score-2/scripts/)
+- At 100k+ actions every game load (daemon or ForkLab) costs ~2 minutes: put many steps in ONE process.
+  `zchain.py GAME STEP...` (steered Z to level lists, DUNGEON, VOLCANO, SPOT, KEYS:.., CA/CAHERE:K, TW, MARK:x),
+  `harv2.py` (whole DL harvest in one process: 6 levels in ~25 min), `eg.py` (endgame), `droptw.py` (drop TW),
+  `cycle.sh` (droptw -> spot + reads -> farm, in rounds).
+- To fork a game whose daemon is busy (farm running), call `Game.fork` on an object made with Game.__new__ and
+  .dir set: fork only reads log.jsonl.
+- A Bash tool call is cut at ~2 minutes: nohup everything longer and poll.
+- THE DROP FACTORY (best clock source found): on DL1 stand on open floor, steer `cre` (k x cpro, k 0-10) until
+  it makes a troglodyte or nymph next to you (cre = makemonst(level+1)+8: ids 9-19 on DL1, 2 in 11 drop; at V3 it
+  makes ids 55-64, mostly invisible demons: useless there), then steer k x cpro + the killing swing (one swing at
+  level 100) + a step into its square; a new scroll on a neighbour, step + `t`, the trial checks the pack's
+  time-warp count. Measured: 10 time warps in ~600 turns on DL1 (~60 turns each, 61-862 keys), each worth 800 farm
+  turns (~620 million). Wall clock ~30-60 s a time warp. `labs/score-2/scripts/droptw.py GAME N KMAX`.
+  The area fills with junk drops: move on to fresh open floor (droptw does; an item square's neighbours are useless).
+- PITFALL that cost a pipeline: standing ON an item square, every turn-taking key brings its take-prompt back and
+  the NEXT key is eaten (so k x "cpro" + "Z" or + "r?" steers garbage: "no -8 within 400", "zto: none"). Step off
+  item squares before any steering (zchain.py and droptw.py now do a check trial and step off).
+
+## Leg 3
+- RECORD 85,155,805,830 (turn 39,922, fork score-2-win4, verified): one more round of the drop factory, 56 time warps
+  made IN TOWN (clock 41,674 -> 985), farm 1,016 -> 39,800 at ~779,000 exp a turn, endgame 121 turns.
+- THE PACK HOLDS 26 ITEMS (player.IVENSIZE) and scrolls do not stack: with a full pack the drop factory cannot pick
+  up its time warp and every target fails "no TW within 400" (~3 min wall clock each).  Read the time warps in
+  batches of <= 20 (labs/score-2/scripts/round3.sh loops: droptw <= 20, read at -8, until the clock is spent).
+- The drop factory works in TOWN: cre there makes troglodytes too, and the town has large open floor.  DL1 is a maze
+  (little open floor around the stairs): only 3 TW there before "no open floor reached".  Use town.
+- cre in town leaves lots of small monsters about (lemmings, kobolds, gnomes, hobgoblins, jackals).  The kit's town
+  walks (enter_volcano, enter_dungeon, go_home) refuse with monster_adjacent / stop with monster_appeared: kill the
+  adjacent monster (one swing at level 100) and call the walk again, in a loop (zchain.py, eg.py do it now, <= 25
+  tries; the walk to the volcano took 27 turns, go_home 6 tries).
+- A platinum dragon can wander next to the farm spot and stop farm.py ("no kill with n"); a restart clears it.
+- Wall clock per round (~55 TW): drops ~1-1.5 h, farm ~40 min, fork + endgame + verify ~15 min.  Each round adds
+  ~30 billion; the number of rounds is limited only by wall clock.

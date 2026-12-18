@@ -2,47 +2,44 @@
  "line": "speed-2",
  "goal": "speed",
  "class": "Rambo",
- "seed": 178,
- "turns": 68,
- "score": 176169,
- "keys": 122,
- "rewinds": 1,
+ "seed": 21053,
+ "turns": 52,
+ "score": 70491,
+ "keys": 126,
+ "rewinds": 0,
+ "game": "labs/speed-2-w21053",
  "how": [
-  "Same opening, town trip, descent and cure as speed-teleport's 70-turn record (its log up to action 12: cure taken on V5 (15,6) at turn 54); this game is a fork of it there.",
-  "Climb re-searched: quaff confusion (qg), then every Z steered by free confused wall bumps, beam width 200 depth 11 (labs/speed-teleport/scripts/zsearch.py up, scoring turns + distance home).",
-  "qgkkkZjZZZlllllZZkkkkkkZ: V5 -> town (48,5) in 11 turns (turn 65), 2 squares from home instead of 5.",
-  "ro (remove curse ends the confusion), ln: 2 steps onto home (50,6), g: won at turn 68.",
-  "Search for the home walk: labs/speed-2/scripts/finish.py (beam over step keys after each town landing, with/without remove curse)."
+  "Seed 21053 (labs/speed-2/scripts/lootscan.py over 15000+): uukkkk to the town shaft, c, wait, u: one lance swing kills a platinum dragon on V1 at turn 8 (level 13, innate Z); its book lies 1 step south: jt, turn 9.",
+  "Town by beam (scripts/town2.py): cmle Z cmle Z lnnnn = trading post (18,7), sell; Z bb = store (9,4), the speed-teleport list (same pack letters); Z bbbbbb, drop all gold, j, c: V1 at turn 30, HP 35.",
+  "Confused descent with Lucifer tracked across V5 landings (scripts/zd2.py, then cw2.py): qg l Z kkkkk Z kkkkkkk Z jj Z = V5 map 12 at (17,6) at turn 38, Lucifer stepped to (16,6); rm (hold), by (2 confused steps), t: cure at turn 41.",
+  "Climb still confused (zs.py up 10 200, home 8 10): kZlllZkkkkZZkkkkkZyyyZjjZ lands in town at (10,10), 2 squares east of home, at turn 49.",
+  "ro (remove curse), hh: home prompt at turn 52, g: won at turn 52."
  ],
  "verify": {
-  "actions": 14,
-  "keys": 122,
+  "actions": 6,
+  "keys": 126,
   "mismatch": null,
   "meta": {
-   "rewinds": 1,
-   "discarded_actions": 1,
+   "rewinds": 0,
+   "discarded_actions": 0,
    "marks": {
-    "storedoor": 7,
-    "shopped": 8,
-    "v1": 10,
-    "v5window": 11,
-    "cure": 12,
-    "homedoor": 13
+    "v1": 3,
+    "cure": 4
    }
   },
   "new_game": {
-   "seed": 178,
+   "seed": 21053,
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 68,
+  "turns": 52,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 176169,
-   "seed": 178,
+   "score": 70491,
+   "seed": 21053,
    "character_class": "Rambo",
    "difficulty": 0,
    "dungeon_level": "H",
@@ -50,15 +47,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 68,
+   "turns": 52,
    "mobuls_left": 399,
    "character_level": 13,
    "experience": 25000,
    "has_cure": false
   },
   "score": {
-   "now": 93026,
-   "if_won": 176169
+   "now": 45471,
+   "if_won": 70491
   }
  }
 }

@@ -1,9 +1,18 @@
 # SPEED playbook: win in the fewest game turns
 
-Record: **68 turns** (Rambo, seed 178, 122 keys, `records/speed-2.json`): the
-70-turn route below (`records/speed-teleport.json`) with a wider beam on the
-climb, which lands in town 2 squares from home instead of 5. Its lessons, and
-the no-town idea it measured and dropped, are in `lessons/speed-2.md`.
+Record: **52 turns** (Rambo, seed 21053, 126 keys, `records/speed-2.json`):
+the route below on a better seed. One swing kills a platinum dragon on V1 at
+turn 8 with its book one step away; town by beam (21 turns); a confused
+descent that tracks Lucifer across V5 landings, so hold and two steered
+confused steps take the cure at turn 41; a confused climb lands 2 squares
+from home at turn 49. Earlier: 56 (seed 4653), 68 and 70 (seed 178). How each
+was found is in `lessons/speed-2.md`.
+
+**Seeds win turns.** Every big gain came from a new seed, not a deeper
+search on the old one: `labs/speed-2/scripts/lootscan.py` finds about one
+useful book-kill seed per 15-20k scanned, and `town2.py` (the town in 3-5
+minutes) is the filter to run on each hit. Judge a seed by its town, not by
+its kill turn.
 Time warp is not allowed on this goal (see the rulings in `README.md`).
 
 ## The route that holds the record
