@@ -1,0 +1,9 @@
+{"new_game":{"seed":47,"character_class":"rogue","difficulty":0}}
+{"tool":"travel_to","args":{"target":"entrance"},"keys":["u","n"],"s":{"turn":2,"lvl":0,"x":33,"y":14,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":0,"seen":0}}
+{"tool":"send_keys","args":{"keys":"g","stop_when_hurt":true},"keys":["g"],"s":{"turn":2,"lvl":1,"x":33,"y":15,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":0,"seen":0}}
+{"tool":"travel_to","args":{"x":58,"y":8,"through_unknown":true},"keys":["l","l","l","l","l","l","l","l","l","\u001b","l","l","l","l","u","u","l","u","u","k","k","u","y","y","b","n","n","b","j","n","j","j","n","l","l","l","u"],"s":{"turn":38,"lvl":1,"x":56,"y":14,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":72,"seen":1}}
+{"tool":"fight","args":{"min_hp":0.3},"keys":["y"],"s":{"turn":39,"lvl":1,"x":56,"y":14,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":1,"gold":72,"seen":0}}
+{"tool":"travel_to","args":{"x":58,"y":8,"through_unknown":true},"keys":["y","y","k","k","n","\u001b","n","l","l","l","l","u","o","u","o","u","o","u","o","y","h","h","h","y","u","l"],"s":{"turn":60,"lvl":1,"x":58,"y":8,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":1,"gold":86,"seen":0}}
+{"tool":"send_keys","args":{"keys":"t","stop_when_hurt":true},"keys":["t"],"s":{"turn":60,"lvl":1,"x":58,"y":8,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":1,"gold":86,"seen":0}}
+{"tool":"travel_to","args":{"x":5,"y":12,"through_unknown":true},"keys":["h","b","n","l","l","l","n","b","h","h","b","b","b","h","h","h","y","y","h","h","b","b","h","h","h","h","\u001b","h","h","h","h","h","h","h","h","h","h","y","h","b","h","h","h","h","h","h","h","h","h","h","h","h","h","h","h","h","h","h","y","y","k","k","k","j","b","\u001b","h","h","h"],"s":{"turn":127,"lvl":1,"x":5,"y":12,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":1,"gold":116,"seen":0}}
+{"tool":"send_keys","args":{"keys":"d","stop_when_hurt":true},"keys":["d"],"s":{"turn":127,"lvl":1,"x":5,"y":12,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":1,"gold":116,"seen":0}}

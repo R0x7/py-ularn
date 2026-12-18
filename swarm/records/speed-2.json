@@ -1,0 +1,69 @@
+{
+ "line": "speed-2",
+ "goal": "speed",
+ "class": "Rambo",
+ "seed": 21053,
+ "turns": 36,
+ "score": 71891,
+ "keys": 142,
+ "rewinds": 0,
+ "game": "labs/speed-2-w36",
+ "how": [
+  "Seed 21053 as the old 52 record: uukkkk to the town shaft, c, wait, u: lance kills a platinum dragon on V1 at turn 8 (CL 13, innate Z); jt takes its book, t9.",
+  "HASTE: Dealer McDope's pad at (31,8), 2 squares from the kill, 1500 gold at (31,10) on the way: u (gold) k k (pad) c a <esc> (Killer Speed, 100 gold, no turn), h (off), dc (drop it), cmleh (one turn on the square: dropflag skips the prompt once), s (snort): Haste Self 213 actions from turn 15; the clock then moves every 2nd action.",
+  "Town = the 52 record's keys, which replay identically under haste: cmle cmle Z lnnnn gby = post t19; Z bb + shop = store t20; Z bbbbbb, drop gold, j, c = V1 (3,6) t25.",
+  "Descent = the 52 record's keys again: qg l Z kkkkk Z kkkkkkk Z jj Z rm b y t: cure t30.",
+  "Climb re-searched under haste (zs.py up 10 200, finish.py): k Z l Z j Z jjjj Z kkkkkkkk Z yyy Z jj Z = town (10,10) t34; ro hh = home prompt t36; g: won at 36."
+ ],
+ "previous_records": {
+  "52": "labs/speed-2-w21053",
+  "37": "labs/speed-2-w37"
+ },
+ "verify": {
+  "actions": 9,
+  "keys": 142,
+  "mismatch": null,
+  "meta": {
+   "rewinds": 0,
+   "discarded_actions": 0,
+   "marks": {
+    "haste": 2,
+    "post": 3,
+    "store": 4,
+    "v1": 5,
+    "cure": 6,
+    "town": 7
+   }
+  },
+  "new_game": {
+   "seed": 21053,
+   "character_class": "rambo",
+   "difficulty": 0
+  },
+  "turns": 36,
+  "outcome": {
+   "result": "won",
+   "won": true,
+   "reason": "a winner",
+   "killer": null,
+   "score": 71891,
+   "seed": 21053,
+   "character_class": "Rambo",
+   "difficulty": 0,
+   "dungeon_level": "H",
+   "deepest": {
+    "dungeon": 0,
+    "volcano": 5
+   },
+   "turns": 36,
+   "mobuls_left": 399,
+   "character_level": 13,
+   "experience": 25000,
+   "has_cure": false
+  },
+  "score": {
+   "now": 46101,
+   "if_won": 71891
+  }
+ }
+}

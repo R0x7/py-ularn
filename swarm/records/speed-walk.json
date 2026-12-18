@@ -1,0 +1,74 @@
+{
+ "line": "speed-walk",
+ "goal": "SPEED",
+ "class": "Rogue",
+ "seed": 446,
+ "turns": 178,
+ "score": 47376,
+ "keys": 278,
+ "rewinds": 1,
+ "rewinds_note": "1 rewind of the main game (the pure walk attempt on V4, 43 actions, kept as game speed-walk-v4pure); about 900 fork/copy trials were used for steering",
+ "how": [
+  "Rogue, seed 446, never in DL1-15, no time warp. Read the stealth scroll, shaft 2 steps from the start, V1 book at (23,3), shaft up: town at turn 38.",
+  "Trading post: book 137,727. Store: raise level, 2 teleport, 2 stealth, 2 hold, 3 remove curse, 2 confusion, 2 instant healing, aggravate. Dropped 70,000 gold (weight), shaft at turn 79.",
+  "V1 stairs (turn 87), V2 stairs (turn 127), V3: floor scroll of pulverization at (16,3), one ray kills a sleeping purple worm at (21,7): level 12, innate Z, 8 spell points (turn 139).",
+  "Z and missile casts as steering, chosen by fork trials: cmlel Z cmlel cmlel Z lands on V5 (map 19) next to the cure at turn 144.",
+  "Three steps away, aggravate (Lucifer steps off the cure), hold, walk between the frozen lair monsters, take the cure, remove curse: turn 153.",
+  "Beam search over Z / cmlel / teleport scroll / stealth read: V5 to town in 13 turns (turn 166), 12 steps to the home: won at turn 178."
+ ],
+ "verify": {
+  "actions": 116,
+  "keys": 278,
+  "mismatch": null,
+  "meta": {
+   "rewinds": 1,
+   "discarded_actions": 43,
+   "marks": {
+    "v1-landed": 1,
+    "v1-book": 27,
+    "town-with-book": 40,
+    "at-store": 45,
+    "shopped": 46,
+    "shaft2": 47,
+    "v1-second": 48,
+    "v1-stairs": 56,
+    "v2-arrived": 57,
+    "v2-stairs": 99,
+    "v3-arrived": 100,
+    "v3-cl12": 101,
+    "v5-cure": 102,
+    "town-with-cure": 103
+   }
+  },
+  "new_game": {
+   "seed": 446,
+   "character_class": "rogue",
+   "difficulty": 0
+  },
+  "turns": 178,
+  "outcome": {
+   "result": "won",
+   "won": true,
+   "reason": "a winner",
+   "killer": null,
+   "score": 47376,
+   "seed": 446,
+   "character_class": "Rogue",
+   "difficulty": 0,
+   "dungeon_level": "H",
+   "deepest": {
+    "dungeon": 0,
+    "volcano": 5
+   },
+   "turns": 178,
+   "mobuls_left": 398,
+   "character_level": 12,
+   "experience": 15010,
+   "has_cure": false
+  },
+  "score": {
+   "now": 29575,
+   "if_won": 47376
+  }
+ }
+}

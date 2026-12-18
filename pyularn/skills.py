@@ -25,6 +25,7 @@ only time the engine's globals may be read.
 """
 
 import heapq
+import functools
 import importlib
 
 ESC = "\x1b"
@@ -96,6 +97,7 @@ E = _Engine()
 
 # ====================================================================== the map
 
+@functools.lru_cache(None)   # item ids are constants; the lookup is most of a walk's time
 def _ids(*names):
     return frozenset(getattr(E.itm, n) for n in names)
 

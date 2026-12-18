@@ -1,0 +1,7 @@
+{"new_game":{"seed":42,"character_class":"rogue","difficulty":0}}
+{"tool":"travel_to","args":{"target":"entrance"},"keys":["u","u","u","u","u","u","u","u","u","l","l","l","l","l","l","l","l","l","l","l","l","l","l","l","l","l","n","n","n","n","n","n","n"],"s":{"turn":33,"lvl":0,"x":35,"y":7,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":0,"seen":0}}
+{"tool":"send_keys","args":{"keys":"g","stop_when_hurt":true},"keys":["g"],"s":{"turn":33,"lvl":1,"x":33,"y":15,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":0,"seen":0}}
+{"tool":"explore","args":{"max_steps":60},"keys":["h","h","h","h","h"],"s":{"turn":38,"lvl":1,"x":28,"y":15,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":0,"seen":1}}
+{"tool":"explore","args":{"max_steps":60},"keys":["l","l","l","l","l","l","u","y","y","y","y","y","k","y","k","b","y","k","k","k","k","k","l","l","l","l","l","l","l","h","h","h","h","b","j","l","l","j","j","l","u","u","l","h","b"],"s":{"turn":83,"lvl":1,"x":33,"y":4,"hp":12,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":42,"seen":2}}
+{"tool":"explore","args":{"max_steps":60},"keys":["j"],"s":{"turn":84,"lvl":1,"x":33,"y":5,"hp":11,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":42,"seen":2}}
+{"tool":"explore","args":{"max_steps":60},"keys":["l"],"s":{"turn":85,"lvl":1,"x":34,"y":5,"hp":10,"hpmax":12,"sp":1,"xl":1,"exp":0,"gold":42,"seen":2}}

@@ -532,6 +532,76 @@ one server process runs one game at a time. `new_game` resets the engine
 Saving with `S` writes the save file. The next game started with the same
 user name resumes it, as in the original.
 
+## Records and strategies
+
+Swarms of agents played the game with tools for two goals: **speed** (win in
+the fewest game turns) and **score** (win with the highest score). They
+played through `pyularn.lab`, which saves each game as its keys. A game can
+be rewound, forked, and tried out on throw-away copies before a move is
+played for real. Every record below replays from its seed to the same win.
+
+| Goal | Record | Class, seed |
+|---|---|---|
+| Speed | **36 turns** | Rambo, 21053 |
+| Score | **115,183,302,559** | Rogue, 14 |
+
+### Speed: 36 turns
+
+1. **One swing for level 13.** Rambo's lance of death kills any non-demon
+   in one hit. Seed 21053 puts a platinum dragon in reach on volcano level
+   V1, and it dies at turn 8. Level 13 unlocks the innate teleport (`Z`),
+   and the dragon drops a spell book one step away.
+2. **Haste from a drug dealer.** The same V1 has Dealer McDope's pad two
+   squares away, with a pile of 1,500 gold on the way. Buy the drug
+   *speed* for 100 gold, drop it, and snort it at turn 15. For the next 213
+   actions the clock moves only every second action, so everything after
+   this costs half.
+3. **One trip to town** (back on V1 at turn 25). Sell the book for about
+   106,000 gold. Buy a hold monster scroll, remove curse and two potions of
+   confusion. Drop the gold before the shaft: Rambo is too weak to carry it.
+4. **Steered teleports down** (cure at turn 30). Drink confusion. A confused
+   walk into a wall costs no turn but uses up a random number, so wall
+   bumps re-roll where the next `Z` lands. A beam search over bump-and-`Z`
+   strings lands on V5 next to the cure. Hold Lucifer and pick it up.
+5. **Steered teleports up** (town at turn 34), then two steps home: won at
+   turn 36.
+
+Before haste, most of the gains came from new seeds rather than deeper
+searches (about one seed in 15,000-20,000 gets an early kill with the book
+in reach). Haste took the record from 52 to 36.
+
+### Score: 115 billion
+
+1. **Level 100 by turn 503.** Sit on a throne that has lost its gem (a
+   dead throne). Every sit has a 4-in-101 chance of a free level, and the
+   rolls are steered by trial.
+2. **A demon-prince farm.** Vaporize rock (`vpr`) next to an altar makes 4
+   demon princes, and the Slayer sword kills each in one blow. Standing on a wall square next to *two*
+   altars (dungeon level 7) makes 8 a cast: about 877,000 experience a turn.
+3. **Buying back the clock.** A time warp scroll read on the right roll
+   turns the clock back 800 turns. The game ends at turn 40,000, so the
+   agents made time warps on demand. In town, a steered create monster
+   (`cre`) summons a troglodyte or nymph, which always drop an item. A
+   steered killing blow makes that item a time warp: about 60 turns of work
+   for 800 turns of farming.
+4. **Go home** before the clock runs out, with the cure from V5.
+
+With time warps on demand, the score grows with how long the farm runs.
+Each round of about 55 time warps adds about 30 billion.
+
+### More detail
+
+- [swarm/PLAYBOOK-SPEED.md](swarm/PLAYBOOK-SPEED.md) and
+  [swarm/PLAYBOOK-SCORE.md](swarm/PLAYBOOK-SCORE.md): the routes, the rules
+  learned in play, and the ideas not tried yet.
+- [swarm/records/](swarm/records/README.md): every record, and how to replay
+  one.
+- [swarm/README.md](swarm/README.md): the rules the swarms played by. For
+  example, speed forbids time warps, and reading the engine's hidden state
+  or predicting its random numbers outside the game is not allowed.
+- `swarm/lessons/` and `swarm/mechanics/`: what each line of play learned,
+  and the game's rules as read from the source.
+
 ## Embedding
 
 ```python
