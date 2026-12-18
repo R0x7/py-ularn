@@ -11,8 +11,10 @@ USER=agent PYULARN_LAB=/tmp/rec python3 -m pyularn.lab verify NAME
 
 | Record | Goal | Class, seed | Turns | Score | Keys | Replays |
 |---|---|---|---|---|---|---|
-| speed-2 | SPEED | Rambo, 21053 | **36** | 71,891 | 142 | yes |
-| speed-3 | SPEED | Rambo, 21053 | **36** | 70,932 | 140 | yes |
+| speed-4 | SPEED | Rambo, 1040499 | **9** | 50,325 | 293 | yes |
+| speed-5 | SPEED | Rambo, 21053 | 17 | 66,125 | 251 | yes |
+| speed-2 | SPEED | Rambo, 21053 | 36 | 71,891 | 142 | yes |
+| speed-3 | SPEED | Rambo, 21053 | 36 | 70,932 | 140 | yes |
 | speed-teleport | SPEED | Rambo, 178 | 70 | 176,169 | 132 | yes |
 | speed-walk | SPEED | Rogue, 446 | 178 | 47,376 | 278 | yes |
 | score-2 | SCORE | Rogue, 14 | 39,923 | **115,183,302,559** | 565,942 | yes |

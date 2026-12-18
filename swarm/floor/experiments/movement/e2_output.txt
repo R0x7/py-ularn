@@ -1,0 +1,16 @@
+  t=0   L=0  TS=0   HP=1    @(7,6) start (Rambo)
+  t=1   L=0  TS=0   HP=1    @(7,7) stepped on the shaft (A1)
+  t=1   L=16 TS=0   HP=1    @(13,12) shaft answered: V1
+  t=2   L=16 TS=0   HP=2000 @(13,12) A2 (stands in for the swing); CL 13, screen asks: True
+  t=2   L=16 TS=0   HP=2000 @(13,12) book read from the floor prompt (0 turns)
+  t=2   L=16 TS=26  HP=2000 @(13,12) cast stp
+  t=2   L=20 TS=20  HP=2000 @(39,3) V5 after 6 Z presses under time stop
+  t=2   L=20 TS=0   HP=2000 @(3,1) lure 1: Lucifer (5, 3) -> (4, 2) (cure (5, 3))
+  t=2   L=20 TS=39  HP=2000 @(3,1) cast stp
+  t=2   L=20 TS=0   HP=2000 @(2,1) lure 2: Lucifer (4, 2) -> (3, 2) (cure (5, 3))
+  t=2   L=20 TS=40  HP=2000 @(2,1) cast stp
+  t=2   L=20 TS=0   HP=2000 @(5,3) cure taken when time stop ended on its square; Lucifer at (4, 2)
+  t=2   L=20 TS=33  HP=2000 @(5,3) cast stp
+  t=2   L=0  TS=28  HP=2000 @(23,12) town after 5 Z presses under time stop
+  t=2   L=0  TS=14  HP=2000 @(37,7) walked 14 steps onto the home square under time stop
+died() called with [8] (DIED_WINNER = 8 ) | Congratulations seen: False | clock at the win: 2

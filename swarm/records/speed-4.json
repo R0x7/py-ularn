@@ -1,0 +1,58 @@
+{
+ "line": "speed-4",
+ "goal": "speed",
+ "class": "Rambo",
+ "seed": 1040499,
+ "turns": 9,
+ "score": 50325,
+ "keys": "ukckkulrcstpcstpcstpZZZllllllllllllllllll.g  a<esc>cstpZjjjjj..............................cqbhhhcstphZhhhhhhhhZhZhhZllll...............................cstp........................kkkkkkkkcstpkkkZZhhh........................tcstpZhhZjjjjjZjjjjjjjjjjZhZjjjjjjjjjjjjjjjjjjjjjZnluy..................g",
+ "rewinds": 0,
+ "game": "labs/speed-4-w",
+ "how": [
+  "ukck: lance kill of a silver dragon on V1 at t3 (CL11, SP 8); kul walks over 700 gold onto a book, r at its prompt gives stp (t6); cstp fails, fails, works: Time Stop 22 at t8.",
+  "Under the stop ZZZ lands in town; walk to the DND store, burn the stop; at the boundary go in and buy a potion of confusion (350, free); the recast works (n=3 Zs chosen so it does): TS 36.",
+  "Z + jjjjj onto the town volcano shaft, burn the stop, c climbs down to V1 (37,13) at TS 0; qb quaffs confusion (the only paid turn, t9; an urchin hits, HP 3), hhh free confused bumps steer cstp: TS 40.",
+  "Steered Zs hZhhhhhhhhZhZ make V5 canned map 12; hhZllll to (18,4) above the cure room (6 walls, Lucifer 3 away, in his window); two boundaries there (steered recasts) lure the invisible Lucifer 2 steps off the cure.",
+  "kkkZZ lands in the cure room, hhh onto the cure, burn the stop, t takes it, cstp (TS 41, SP 0); steered Zs climb V5->V4->V3->V1->town (9,14), nluy onto home (13,13), burn the stop, g: won at gtime 9."
+ ],
+ "verify": {
+  "actions": 10,
+  "keys": 293,
+  "mismatch": null,
+  "meta": {
+   "rewinds": 0,
+   "discarded_actions": 0,
+   "marks": {}
+  },
+  "new_game": {
+   "seed": 1040499,
+   "character_class": "rambo",
+   "difficulty": 0
+  },
+  "turns": 9,
+  "outcome": {
+   "result": "won",
+   "won": true,
+   "reason": "a winner",
+   "killer": null,
+   "score": 50325,
+   "seed": 1040499,
+   "character_class": "Rambo",
+   "difficulty": 0,
+   "dungeon_level": "H",
+   "deepest": {
+    "dungeon": 0,
+    "volcano": 5
+   },
+   "turns": 9,
+   "mobuls_left": 399,
+   "character_level": 11,
+   "experience": 10000,
+   "has_cure": false
+  },
+  "score": {
+   "now": 28146,
+   "if_won": 50325
+  }
+ }
+}
