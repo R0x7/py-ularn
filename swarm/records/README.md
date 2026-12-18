@@ -14,7 +14,7 @@ USER=agent PYULARN_LAB=/tmp/rec python3 -m pyularn.lab verify NAME
 | speed-2 | SPEED | Rambo, 21053 | **52** | 70,491 | 126 | yes |
 | speed-teleport | SPEED | Rambo, 178 | 70 | 176,169 | 132 | yes |
 | speed-walk | SPEED | Rogue, 446 | 178 | 47,376 | 278 | yes |
-| score-2 | SCORE | Rogue, 14 | 39,922 | **85,155,805,830** | 428,687 | yes |
+| score-2 | SCORE | Rogue, 14 | 39,923 | **115,183,302,559** | 565,942 | yes |
 | score-volcano | SCORE | Rogue, 14 | 39,586 | 27,964,263,926 | 129,577 | yes |
 | score-free | SCORE | Rogue, 18 | 20,391 | 14,207,115,981 | 80,742 | yes |
 

@@ -1,14 +1,15 @@
 # SCORE playbook: win with the highest score
 
-Record: **85,155,805,830** (Rogue, seed 14, won at turn 39,922,
+Record: **115,183,302,559** (Rogue, seed 14, won at turn 39,923,
 `records/score-2.json`): score-volcano's game forked at level 100, then about
 105,000 clock turns of prince farm bought with time warps. The first 24
 came from floor scrolls on levels made to order. The rest came from the
 **drop factory**: in town, a steered `cre` makes a troglodyte or nymph (they
 always drop something), and a steered killing swing makes the drop a time
 warp, read steered to -8 mobuls (+800 turns). About 60 game turns per time
-warp; each round of about 55 adds about 30 billion. Earlier: 54.9 and 38.9
-billion (same line), 27,964,263,926 (`records/score-volcano.json`),
+warp; each round of about 55 adds about 30 billion. The last stretch farmed on DL7 between two altars
+(see below), at 877,000 a turn. Earlier: 85.2, 54.9 and 38.9 billion (same
+line), 27,964,263,926 (`records/score-volcano.json`),
 14,207,115,981 (`records/score-free.json`). Lessons, numbers and tools:
 `lessons/score-2.md`.
 
@@ -75,8 +76,9 @@ of roughly 2.5 hours). What raises it faster:
 - **More clock per wall-clock hour**: faster drop steering, reads in
   batches (the pack holds 26 items and scrolls do not stack: at most 20
   time warps at a time), fewer trips between town and the farm.
-- **Two altars**: `vpr` on an altar next to a second altar makes 8 princes,
-  not 4. A DL7 with two adjacent altars was found; untested as a farm.
+- **Two altars**: standing on a wall square next to two altars (DL7 (33,12),
+  altars (32,11) and (33,11) in seed 14's levels), one `vpr` makes 8
+  princes, not 4: 877,000 experience a turn against 780,000 at the V3 spot.
 - **More experience a turn**: haste parity (two actions a turn), fewer missed
   Slayer swings (enchant it at the altar), more princes per `vpr`, or a
   better spot.

@@ -145,3 +145,101 @@ Seed notes
   If arrivals really converge, burners in town cannot re-roll the descent; only the arrival turn/square does.
 - 36973 (red dragon t8, book under you) and 33740 (t10, HP 7): the book pickup is a turn for the monsters next
   to you: `t` with a silver dragon adjacent killed at once (36973); 33740 reaches V1 only at t33 with HP 8.
+
+## Leg 5
+
+Result: no new record (52 stands). Leg 4 was killed by a container restart; its scans and town2 runs were folded
+into labs/speed-2/NOTES.md.  This leg scanned ~90k+ more seeds and triaged 12 kill+loot hits: none reaches V1
+before turn 33 alive, so none can beat the record's V1 at turn 30.
+
+What the hits died of (it is rarely the kill): a monster adjacent to the loot square.
+- The book/chest step is a turn for every monster next to you: silver dragon (36973, 132886), red dragon + spirit
+  naga (90274, kill at turn 2!), red dragon (106920, 57174).  Answering the loot prompt with `i` also costs that
+  turn; every 1-3 key answer died (trial sweeps).  A spirit naga next to you STEALS the book on the take and
+  teleports (171043; it took slot b, the inventory then held only the lance) and every lance swing at it missed
+  and died (DEX 3).  A cheap filter: after the take, `Z` must survive (labs/speed-2/scripts/triage.py does it).
+- CHESTS COUNT AS BOOKS: a V1 chest sells for ~275-307k (137290: drop of 275,519 after shopping).  Its weight
+  (30 + arg = 46) only matters at the town shaft (drop the gold anyway).  Two chest hits (110138, 19121) had bad
+  towns; 110138 also showed that the first Z from some kill squares has no town outcome within 5 tokens.
+- Town is the real filter: post at dt 12-16 from V1 is typical, store +6..8, shaft +7..10 -> V1 23-30 turns after
+  the take.  The record's 21 and 33399's 14 were lucky first landings.  The town2 runs of this leg: 117445 V1 t30,
+  121125 t35 (fast shaft arrivals all land beside a red dragon at (44,2)), 137290 t33, 208718 t39, 210242 t37.
+
+Mechanics observations (evidence: trials, seed 33399, labs/speed-2/scripts/v1var.py)
+- The V1 arrival from the town shaft is not a simple function of the draws spent in town: with 0, 2 (cmle) or
+  4 draws (cmle cmle) before the shaft the arrival was (36,13) every time; with a cookie (1 draw) or cookie+cmle
+  (3 draws) it was (65,1).  The `c` itself takes 48 draws (sandbox draw count).  Burners in town give very few
+  distinct V1 states: do not count on them to re-roll a descent.
+- Climb trees converge on very few town squares: zu21053 + zuw21053 (5,666 town landings) hold about 25 distinct
+  squares; (10,10) at dt 8 is reached by 28 strings, at dt 9 by 87.  Same square, same state.
+- V1 is dark: after the kill the player sees only the 8 squares around him, so V1's up shaft (which lands next to
+  the town shaft, weight limit 70 lb) cannot be planned for without exploring.
+
+Tools (labs/speed-2/scripts)
+- lootscan3.py FIRST LAST JOBS OUT [MAXD 7] [MAXS 30]: lootscan2 + town spread filter (post->store + store->shaft,
+  Chebyshev).  ~600-700 seeds/min on 3 jobs when the box is not saturated; ~1 kill+loot hit per 15k seeds.
+- triage.py LOOT.jsonl [POLL]: per hit: mkseed, take the loot, check a Z survives, town2 (TOKS with cmleh/cmlej),
+  one summary line in out/triage.log.  Run it next to the scan and only read triage.log.
+- killbfs2.py GAME DEPTH: killbfs that only counts a book/chest take at level >= 10 that survives the next Z and
+  was not stolen.
+- town2.py: a seed whose cmle can succeed needs TOKS=Z,cmle,cmleh,cmlej, else 'candidates 0'.
+- WHY TOWN ROUTES CONVERGE (sandbox check, RNG state hashed in a copy of the games, not in play): two town
+  routes of seed 226535 with different walks and turn counts (V1 at turn 30 and 31: `cmleZ yyyhbbbb ... ZZZ unn`
+  and `cmleZZ bbjnnnnnn ... ZZ unn`) arrive on V1 with the IDENTICAL Mersenne state (md5 of getstate equal).
+  Walking in town draws nothing and each town Z/cmle draws a fixed count, so the V1 state depends only on how
+  many draw-taking tokens the route used, never on their order or the walks.  zd2 from both gave the same tree
+  (same keys, same landings).  Consequence: a town search finds at most one V1 "ticket" per token count; to get
+  a new descent lottery you must spend a different number of Z/cmle (or a cookie), i.e. usually another turn.
+- CORRECTION / STRONGER: it is not the token count either.  Seed 21053 town routes with 6, 8 and 10 Z/cmle
+  tokens (V1 at turn 30, 30 with the slip, 31) all reach V1 with the identical RNG state (md5 equal, sandbox
+  copies) and zd2 gives the same tree.  Nothing reseeds (srand only at new game).  Explanation that fits every
+  observation: the shaft arrival (`c`, ~48 draws on V1 revisit) contains rejection loops that draw (x, y) PAIRS
+  until a free square; V1 is mostly rock, so two streams whose offsets differ by an EVEN number of draws fall
+  into the same accepted pair and continue identically.  33399 fits: 0/2/4 extra draws -> arrival (36,13), 1/3
+  (a cookie = 1 draw) -> (65,1).  So per seed there are only TWO V1 tickets: even and odd parity of the town's
+  draws.  Flip the parity with one cookie (`ec` off any building square, 1 turn).  21053's odd ticket lands at
+  (61,8) next to a spirit naga: dead.  The same resync surely explains why Z landings and climb trees converge
+  (a Z on a rocky level also rejects squares): steering by bumps mostly moves between a few parity classes.
+- Pitfall (226535, trials): a turn spent on the square where you just dropped your gold picks the gold up again
+  (`d.105727<enter>` then `ec` then the shaft: slip, dead in town).  Burn the cookie BEFORE the drop.
+  226535's odd-parity ticket `...n ec d.105727<enter> n c` arrives at V1 (41,5) at t31, HP 33 (game
+  labs/speed-2-d226535c, zd2 started at the end of leg 5).
+- Pitfall: `lab keys` and Game.keys default to stop_when_hurt=True: a long key string stops at the first hit
+  without an error.  For forks use ForkLab(name).keys(k, stop_when_hurt=False) and check the turn afterwards.
+
+## Leg 6
+
+Result so far: no new record (52 stands).  The scan (lootscan3 + triage) kept running; one hit beat the record's V1
+arrival (271953: V1 at turn 27) and still lost on the descent and the climb.
+
+- **V1 tickets are not just parity (correction of Leg 5).**  Seed 271953, town routes from the same store state:
+  `...<esc>ZcmleZj d nc` -> V1 (27,15) t27 (also with cmleh/cmlej, and with TWO cookies at t29); the same with ONE
+  cookie -> (56,6) t28; a walk-only route `...<esc>bbbbb d nc` -> (19,6) t28 with 0, 1 or 2 cookies (no flip);
+  `ZcmleZk d uc` / `ZZZbb d jc` -> (22,10) t32.  So the last Z's landing / the approach also selects the ticket.
+  Seeds have a handful of tickets, not 2.  Tool: labs/speed-2/scripts/ticket.py lists the distinct V1 arrival
+  squares from store-state prefixes (tokens x cookie x every approach square of the shaft).  For 21053 it finds only
+  (3,6) at <= t31, so the record's V1 is still final.
+- 271953 descent (zd2 depth 9 width 300 on 3 tickets): realized cure t42 at best.  Its best landing, map 16 (14,9)
+  dt 5 'jjjj', has a demon prince unseen in the dark corridor: the confused step bumps into him, which is an attack,
+  which ends hold monsters (monster.py:1331: any hit sets HOLDMONST to 1), and he kills for 117.  A model landing
+  with a free walk is not a free walk: check the corridor in a trial.  Another landing had a purple worm in the walk.
+- Cure-state variants (scripts/roots.py: 0-3 free bumps before each confused step): 21053's cure at t41 has 394
+  variants in exactly 3 RNG classes, and they are shifts of each other by one bump (class 2's `Z` = class 1's `kZ`),
+  so zs up from them re-finds the same climb (best dt 8 dist 2 again).  Climb roots do not multiply that way.
+- Climbs from the two 271953 cure states (different tickets, same cure square and turn) gave IDENTICAL climb trees:
+  more resync evidence.
+- The town filter is CPU-bound (0.14 s CPU per seed for Local(...).state()); with the score line busy the scan does
+  ~400 seeds/min on 3 workers.  Pausing it with kill -STOP / -CONT lends CPU to a descent search without losing work.
+- The big untested lever (needs a seed with a book AND a chest/second book near the kill): read one book steering
+  for `has` (haste self: the clock moves every second action, 7+CL = 19 turns, spell extension doubles) or `stp`,
+  sell the other for the store gold.  INT 3 makes a cast succeed 3/18, so the cast needs steering too.  Rambo cannot
+  sell the lance ("You don't *really* want to sell that") and knows only mle; the store book teaches no haste.
+  No 2-loot seed was found in ~320k scanned seeds.
+- 331327 (kill t4, V1 t27, HP 15): the model's best landings were all blocked (dragons/xvart on the walk; every
+  confused key attacked the monster at (28,7): "You missed the xvart"), yet cw2 over the top 60 rows (spare 3)
+  realized a cure at t40 through closed doors (`rmkkkkluykhyt`, map 12 (14,9)); cw2 top 8 had missed it.  Then the
+  climb (home at (65,1), far east) was hopeless: zs up 10 200 best dt 14 dist 8.  The climb depends on the seed's
+  home: the record's home (8,10) happened to sit beside a converged climb landing.  Two V1-t27 seeds in a row died
+  on descent+climb: V1 is only a third of the lottery.
+- auto.py (labs/speed-2/scripts) now runs ticket -> zd2 -> cw2 top 40 -> zs up for every triage hit with V1 <= t29
+  and writes one line per ticket with the estimated win turn: the scan pipeline is unattended end to end.

@@ -120,3 +120,37 @@ main game; record in swarm/records/score-2.json (+ .log.jsonl.gz, gzip: the log 
 - A platinum dragon can wander next to the farm spot and stop farm.py ("no kill with n"); a restart clears it.
 - Wall clock per round (~55 TW): drops ~1-1.5 h, farm ~40 min, fork + endgame + verify ~15 min.  Each round adds
   ~30 billion; the number of rounds is limited only by wall clock.
+
+## Leg 4
+- RECORD 86,756,308,837 (turn 13,678, fork score-2-alt, verified): a short test fork of the main game (town, turn 11,630,
+  85.16 billion) went to DL7, farmed 400 batches with two altars and went home: the farm test itself beat the record.
+- TWO-ALTAR FARM, measured: on DL7 (altars at (32,11),(33,11)) stand at (32,12), a wall square next to BOTH altars
+  (wall walk).  The first vpr vaporizes the walls around (dungeon levels allow it; V3-V5 do not), and each altar in the
+  3x3 makes 4 princes: 8 sleeping invisible princes on all 8 neighbours.  878,638 exp a turn (400 batches, 4.55 turns
+  a batch of 8 = vpr + 8 swings + dex upkeep) against 779,968 at the V3 spot: +12.6%, ~+3.8 billion a 38,800-turn farm.
+  Do not stand ON the altar: its pray/desecrate prompt comes back after every action and eats keys.
+  labs/score-2/scripts/farm2.py = score-volcano farm.py with SPOT/FKEYS from the environment (8 directions).
+- That farm is near the ceiling: 9 actions per 8 princes (1.125 actions a prince), DEX makes every swing land, haste
+  gives 2 actions a turn.  The only lever left is the clock (time warps = wall clock).
+- Home from DL7 costs ~150 turns (steered Z 7->5/6->3/4->1/2->town, the town walk to the volcano through the cre
+  leftovers, then eg.py from V1): zchain.py G 5,6 3,4 1,2 H VOLCANO, then eg.py (labs/score-2/scripts/t_eg7.sh).
+- The order of drops and farm does not matter for the final score: every time warp read at >= 800 adds 800 farm turns
+  (~700 million at 878k) whenever it is made.  So bank a win whenever a farm stretch ends; drops can wait.
+- Wall clock under load (the box at load 9-10): a game load of 220k actions takes 2-5 min, a drop-factory time warp
+  ~6-9 min (was ~1 min).  The town walk to the dungeon ran out of 25 tries once in the crowded town: now 60.
+- Tools: never edit a running bash script (bash reads it as it runs): copy it under a new name, kill the old parent shell,
+  and have the new one wait (pgrep) for the old one's running python step.  record.py writes the record only if verified
+  and higher.  zchain.py has WALK:x,y.
+- RECORD 115,183,302,559 (turn 39,923, fork score-2-win5, verified): 9 more drop TW (clock 12,627 -> 5,524), then the
+  DL7 two-altar farm from turn 5,569 to 39,802: 877,491 exp a turn over 34,233 turns (+30.0 billion), endgame 121 turns.
+- Under a lighter load the two-altar farm did 3,269 batches (~15,000 turns) in one 280 s chunk.
+- A collect()/WALK onto a wall square next to an altar can end ON the altar (the walk stops at the prompt square): check
+  the position after any walk before farming; (33,12) works as well as (32,12) (both touch both altars).
+- eg.py once arrived on V5 where the potion walk was blocked at the first step ("blocked at (50,6)", no cure).  Rewinding
+  the fork to the action before that Z and pressing one `cpro` burner gave another V5 arrival and a 51-turn cure walk
+  (labs/score-2/scripts/eg_retry.sh).  Keep >= 150 turns of margin for the endgame from DL7 (used 121).
+- Drop factory in the much-used west of town: 9 TW vs 33 failures ("no TW within 400"); leg 3's batches there ran
+  18-20 vs 8-12.  An area gets used up: move to fresh floor.
+- Round 6 (started end of leg 4, east town x 50-62): 5 TW vs 12 failures in the first 45 min at load ~10.  The drop
+  factory's success rate fell from ~70% (legs 2-3) to ~30-45% this leg in both town halves; the cause is not found (pack
+  had room; hp full).  Worth a look: log the k-range and whether any scroll appeared at all in the failed 400 trials.
