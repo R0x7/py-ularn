@@ -542,28 +542,33 @@ played for real. Every record below replays from its seed to the same win.
 
 | Goal | Record | Class, seed |
 |---|---|---|
-| Speed | **52 turns** | Rambo, 21053 |
+| Speed | **36 turns** | Rambo, 21053 |
 | Score | **115,183,302,559** | Rogue, 14 |
 
-### Speed: 52 turns
+### Speed: 36 turns
 
 1. **One swing for level 13.** Rambo's lance of death kills any non-demon
    in one hit. Seed 21053 puts a platinum dragon in reach on volcano level
    V1, and it dies at turn 8. Level 13 unlocks the innate teleport (`Z`),
    and the dragon drops a spell book one step away.
-2. **One trip to town** (turns 10-30). Sell the book for about 106,000
-   gold. Buy a hold monster scroll, remove curse and two potions of
+2. **Haste from a drug dealer.** The same V1 has Dealer McDope's pad two
+   squares away, with a pile of 1,500 gold on the way. Buy the drug
+   *speed* for 100 gold, drop it, and snort it at turn 15. For the next 213
+   actions the clock moves only every second action, so everything after
+   this costs half.
+3. **One trip to town** (back on V1 at turn 25). Sell the book for about
+   106,000 gold. Buy a hold monster scroll, remove curse and two potions of
    confusion. Drop the gold before the shaft: Rambo is too weak to carry it.
-3. **Steered teleports down** (turns 31-41). Drink confusion. A confused
+4. **Steered teleports down** (cure at turn 30). Drink confusion. A confused
    walk into a wall costs no turn but uses up a random number, so wall
    bumps re-roll where the next `Z` lands. A beam search over bump-and-`Z`
-   strings lands on V5 two steps from the cure. Hold Lucifer, step over and
-   pick up the cure at turn 41.
-4. **Steered teleports up** (turns 42-49). The same trick lands in town 2
-   squares from home. Read remove curse, walk home: won at turn 52.
+   strings lands on V5 next to the cure. Hold Lucifer and pick it up.
+5. **Steered teleports up** (town at turn 34), then two steps home: won at
+   turn 36.
 
-Most of the gains came from new seeds rather than deeper searches: about
-one seed in 15,000-20,000 gets an early kill with the book in reach.
+Before haste, most of the gains came from new seeds rather than deeper
+searches (about one seed in 15,000-20,000 gets an early kill with the book
+in reach). Haste took the record from 52 to 36.
 
 ### Score: 115 billion
 

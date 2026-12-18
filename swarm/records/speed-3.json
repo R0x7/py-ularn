@@ -1,0 +1,62 @@
+{
+ "line": "speed-3",
+ "goal": "speed",
+ "class": "Rambo",
+ "seed": 21053,
+ "turns": 36,
+ "score": 70932,
+ "keys": 140,
+ "rewinds": 0,
+ "game": "labs/speed-3-w36",
+ "how": [
+  "Seed 21053 (speed-2's record seed): uukkkkc.u kills a platinum dragon on V1 at t8; jt book t9.  V1 holds Dealer McDope's pad at (31,8), with 1500 gold at (31,10) on the way.",
+  "uk (gold) k (pad, t12) c a <esc> (buy speed, 0 turns), j (off the pad), dc (drop it), cmle (a burner that stays on the square), s (snort at the floor question): Haste Self 213 from t15; every later action costs half a turn.",
+  "Town hasted: cmlecmleZ lnnnn post sell; Z bb store (speed-2's list); Zbbbbbb d.107127<enter> j c: V1 (3,6) at t25.",
+  "Descent = speed-2's string with qf: qflZkkkkkZkkkkkkkZjjZ -> V5 map 12 (17,6) t29; with this haste parity Lucifer has stepped off the cure: rm b y t: cure t30.",
+  "Climb (zsearch up): kZlZjZjjjjZkkkkkkkkZyyyZjjZ -> town (10,10) t34; hhh still confused -> home prompt t36, g: won at 36."
+ ],
+ "verify": {
+  "actions": 7,
+  "keys": 140,
+  "mismatch": null,
+  "meta": {
+   "rewinds": 0,
+   "discarded_actions": 0,
+   "marks": {
+    "haste": 3,
+    "v1": 4,
+    "cure": 5
+   }
+  },
+  "new_game": {
+   "seed": 21053,
+   "character_class": "rambo",
+   "difficulty": 0
+  },
+  "turns": 36,
+  "outcome": {
+   "result": "won",
+   "won": true,
+   "reason": "a winner",
+   "killer": null,
+   "score": 70932,
+   "seed": 21053,
+   "character_class": "Rambo",
+   "difficulty": 0,
+   "dungeon_level": "H",
+   "deepest": {
+    "dungeon": 0,
+    "volcano": 5
+   },
+   "turns": 36,
+   "mobuls_left": 399,
+   "character_level": 13,
+   "experience": 25000,
+   "has_cure": false
+  },
+  "score": {
+   "now": 45669,
+   "if_won": 70932
+  }
+ }
+}

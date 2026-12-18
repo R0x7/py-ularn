@@ -1,14 +1,30 @@
 # SPEED playbook: win in the fewest game turns
 
-Record: **52 turns** (Rambo, seed 21053, 126 keys, `records/speed-2.json`):
-the route below on a better seed. One swing kills a platinum dragon on V1 at
-turn 8 with its book one step away; town by beam (21 turns); a confused
-descent that tracks Lucifer across V5 landings, so hold and two steered
-confused steps take the cure at turn 41; a confused climb lands 2 squares
-from home at turn 49. Earlier: 56 (seed 4653), 68 and 70 (seed 178). How each
-was found is in `lessons/speed-2.md`.
+Record: **36 turns** (Rambo, seed 21053; `records/speed-2.json` and
+`records/speed-3.json`, two lines that found it independently). It is the
+52-turn route below plus **haste**. Seed 21053's V1 also holds Dealer
+McDope's pad, two squares from the kill, with a 1,500-gold pile on the way:
 
-**Seeds win turns.** Every big gain came from a new seed, not a deeper
+- `uk` (gold), `k` (onto the pad, turn 12), `c a <esc>`: buy the drug
+  speed for 100 gold (0 turns).
+- Step off, drop it (`dc`), spend one more turn on that square (`cmle` or
+  `.`; the drop skips the floor question once), then `s` to snort it.
+- Haste Self runs for 213 actions from turn 15: the clock moves only every
+  second action, and monsters act only every second action.
+- The 52-turn route's town and descent keys replay to the same squares
+  under haste, at half the cost: V1 at turn 25, cure at turn 30. The climb
+  was searched again: town at turn 34, home at 36.
+
+Earlier: 52 (seed 21053 without haste), 56 (seed 4653), 68 and 70 (seed
+178). How each was found is in `lessons/speed-2.md` and `lessons/speed-3.md`.
+
+**Look for the pad.** V1 is the first level of index 4 or more that a
+shaft-first route makes, so it gets the pad 25% of the time. V1 is dark: the
+pad shows only from an adjacent square, so explore a throw-away fork
+(`explore(until="dealer")`). Haste parity is a free lever: swapping `.` for a
+`cmle` on a waiting turn changes which actions Lucifer acts on.
+
+**Seeds win turns.** Before haste, every big gain came from a new seed, not a deeper
 search on the old one: `labs/speed-2/scripts/lootscan.py` finds about one
 useful book-kill seed per 15-20k scanned, and `town2.py` (the town in 3-5
 minutes) is the filter to run on each hit. Judge a seed by its town, not by

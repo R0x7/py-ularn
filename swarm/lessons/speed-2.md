@@ -243,3 +243,39 @@ arrival (271953: V1 at turn 27) and still lost on the descent and the climb.
   on descent+climb: V1 is only a third of the lottery.
 - auto.py (labs/speed-2/scripts) now runs ticket -> zd2 -> cw2 top 40 -> zs up for every triage hit with V1 <= t29
   and writes one line per ticket with the estimated win turn: the scan pipeline is unattended end to end.
+
+## Leg 7
+
+Result: **verified win in 36 turns** (was 52; 37 first), Rambo seed 21053, 142 keys, 0 rewinds, game
+labs/speed-2-w36, record swarm/records/speed-2.json (+ .log.jsonl, .gz; the 52's files are in
+labs/speed-2/out/record52.*).  Split: kill 8, pre-haste shopping 7 (haste at t15), town 10 (V1 t25), descent 5
+(cure t30), climb 4 (town t34), finish 2 (home prompt t36).  speed-3 found the same pad in parallel (38).
+
+HASTE FROM DEALER McDOPE'S PAD (store.py opad, object.py OSPEED) - the lever that took 16 turns off
+- The pad is generated (25%) on the first new level of index >= 4 that rolls it (dungeon.py:647), so for a
+  shaft-first route it is V1's.  Seed 21053's V1 has it at (31,8), two squares from the kill, and a 1500-gold
+  pile at (31,10) on the way (V1 piles: 1500 here).  Found by explore(until="dealer") in a throw-away fork
+  (labs/speed-2/scripts/padhunt.py): that is play, not engine reading.
+- Buying: step on the pad (a turn), `c`, `a` (Killer Speed, 100 gold), Esc: 0 turns.  It goes to the pack and
+  can only be used from the floor: step off (1), `d<letter>` (1), then ONE more turn on that square (the drop
+  sets dropflag, which skips the next lookforobject), then the prompt "(s) snort" -> `s` (0 turns).
+- Snort: HASTESELF += 200 + CL (213 at CL 13), HALFDAM += 300+rnd(200); STR/INT/WIS/CON/DEX -2 but they stick at
+  3 (adjust_ability), so a Rambo with 3s loses nothing.  Timers (haste, confusion, hold) run down per ACTION,
+  the clock per 2 actions: 213 actions covered the whole rest of the game (~45 actions).
+- Remove curse ends Half Damage but not Haste Self (the record's `ro` before the last steps is safe).
+- RESYNC AGAIN: under haste the 52 record's town keys (from the post on) and its whole descent replayed to the
+  SAME squares (post (18,7), store (9,4), V1 (3,6), V5 map 12 (17,6), cure) though monsters move every 2nd
+  action; only the climb diverged (re-searched with zs.py up 10 200: town (10,10) at dt 4, the record's square).
+  So on a hasted seed, first replay the unhasted route's keys, then re-search only what diverges.
+- The town shaft slip (gold not dropped) did 34 to a 35-HP hasted character (V1 at t24 with HP 1, the odd
+  ticket (61,8) beside a spirit naga, which then only steals a scroll and teleports): Half Damage did not halve it.
+
+Tools (labs/speed-2/scripts): padhunt.py (explore a fork for the pad), hpost.py (town2 stage 1 after several
+pre-haste prefixes), hrest.py (stages 2-3 from hpost rows; its shaft stage ranks the slipping no-drop endings
+first and returned 0 rows: use hshaft.py), hshaft.py (shaft stage ranked for haste, both endings), writerec.py.
+- Searches for 35 (all failed, numbers for the next try): 28 pre-haste variants -> post t19 every time; shaft
+  stage -> V1 t24 only by slipping to HP 1 at (61,8), whose best descent (zd2 d5 w300 + cw2) also gives cure t30
+  (map 0, `qgjjZyZhZkkkkkkkkkZrmjuubt`); zd2 d5 w300 from the record's V1 t25 under haste: only the record's
+  descent realizes (dt-3 landings on maps 3 and 0 are blocked); climb zs up d9 w200: best (10,10) dt 4 dist 2.
+- For other seeds: a SPEED seed now wants a pad (25% of V1s) within a few squares of the kill plus a gold pile;
+  find it by exploring the fork, then replay the unhasted route and re-search what diverges.

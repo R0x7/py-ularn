@@ -3,28 +3,36 @@
  "goal": "speed",
  "class": "Rambo",
  "seed": 21053,
- "turns": 52,
- "score": 70491,
- "keys": 126,
+ "turns": 36,
+ "score": 71891,
+ "keys": 142,
  "rewinds": 0,
- "game": "labs/speed-2-w21053",
+ "game": "labs/speed-2-w36",
  "how": [
-  "Seed 21053 (labs/speed-2/scripts/lootscan.py over 15000+): uukkkk to the town shaft, c, wait, u: one lance swing kills a platinum dragon on V1 at turn 8 (level 13, innate Z); its book lies 1 step south: jt, turn 9.",
-  "Town by beam (scripts/town2.py): cmle Z cmle Z lnnnn = trading post (18,7), sell; Z bb = store (9,4), the speed-teleport list (same pack letters); Z bbbbbb, drop all gold, j, c: V1 at turn 30, HP 35.",
-  "Confused descent with Lucifer tracked across V5 landings (scripts/zd2.py, then cw2.py): qg l Z kkkkk Z kkkkkkk Z jj Z = V5 map 12 at (17,6) at turn 38, Lucifer stepped to (16,6); rm (hold), by (2 confused steps), t: cure at turn 41.",
-  "Climb still confused (zs.py up 10 200, home 8 10): kZlllZkkkkZZkkkkkZyyyZjjZ lands in town at (10,10), 2 squares east of home, at turn 49.",
-  "ro (remove curse), hh: home prompt at turn 52, g: won at turn 52."
+  "Seed 21053 as the old 52 record: uukkkk to the town shaft, c, wait, u: lance kills a platinum dragon on V1 at turn 8 (CL 13, innate Z); jt takes its book, t9.",
+  "HASTE: Dealer McDope's pad at (31,8), 2 squares from the kill, 1500 gold at (31,10) on the way: u (gold) k k (pad) c a <esc> (Killer Speed, 100 gold, no turn), h (off), dc (drop it), cmleh (one turn on the square: dropflag skips the prompt once), s (snort): Haste Self 213 actions from turn 15; the clock then moves every 2nd action.",
+  "Town = the 52 record's keys, which replay identically under haste: cmle cmle Z lnnnn gby = post t19; Z bb + shop = store t20; Z bbbbbb, drop gold, j, c = V1 (3,6) t25.",
+  "Descent = the 52 record's keys again: qg l Z kkkkk Z kkkkkkk Z jj Z rm b y t: cure t30.",
+  "Climb re-searched under haste (zs.py up 10 200, finish.py): k Z l Z j Z jjjj Z kkkkkkkk Z yyy Z jj Z = town (10,10) t34; ro hh = home prompt t36; g: won at 36."
  ],
+ "previous_records": {
+  "52": "labs/speed-2-w21053",
+  "37": "labs/speed-2-w37"
+ },
  "verify": {
-  "actions": 6,
-  "keys": 126,
+  "actions": 9,
+  "keys": 142,
   "mismatch": null,
   "meta": {
    "rewinds": 0,
    "discarded_actions": 0,
    "marks": {
-    "v1": 3,
-    "cure": 4
+    "haste": 2,
+    "post": 3,
+    "store": 4,
+    "v1": 5,
+    "cure": 6,
+    "town": 7
    }
   },
   "new_game": {
@@ -32,13 +40,13 @@
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 52,
+  "turns": 36,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 70491,
+   "score": 71891,
    "seed": 21053,
    "character_class": "Rambo",
    "difficulty": 0,
@@ -47,15 +55,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 52,
+   "turns": 36,
    "mobuls_left": 399,
    "character_level": 13,
    "experience": 25000,
    "has_cure": false
   },
   "score": {
-   "now": 45471,
-   "if_won": 70491
+   "now": 46101,
+   "if_won": 71891
   }
  }
 }
