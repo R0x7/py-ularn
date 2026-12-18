@@ -24,9 +24,10 @@ pyularn = "pyularn.__main__:main"
 pyularn-mcp = "pyularn.mcp_server:main"
 pyularn-runs = "pyularn.runs:main"
 pyularn-coach = "pyularn.coach:main"
+pyularn-lab = "pyularn.lab:main"
 
 [tool.setuptools]
-packages = ["pyularn"]
+packages = ["pyularn", "pyularn.kit"]
 
 [tool.setuptools.package-data]
 pyularn = ["data/*"]
