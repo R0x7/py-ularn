@@ -56,3 +56,109 @@
   at the kill prompt, after 1-4 walks or waits, or after drinking the potion. The read is fixed for the seed.
 - stp sources (code): the book (V-level 1/29), the lamp genie (7/120 that V1 has a lamp), CL100, wizard mode.
   The DND store's book has arg 2: spells 0-7 only, never stp or has. No store sells a confusion potion.
+
+## Leg 4
+
+No new record (line 17; swarm 8 by speed-4).  Angle A2 (lamp seeds), played as LAMP FIRST: rub a lamp next to the
+V1 arrival at CL1 before the kill, so the stop could come at t_kill + f.  Gate not met.
+- lampscan.py (shaft <= 5, lamp seen from the arrival or a 1-step fork): 20 lamps in ~391k seeds (1 per 20k).
+  lampplay.py fork BFS (moves, swings, waits, r/i, genie -> `stp`, casts) to t7: 5 genies at CL1 by t6-t7
+  (3238753, 3353144, 3390348 at t6), 0 kills, 0 stops.  Output labs/speed-5/lamp4.jsonl, lampplay4.jsonl.
+- Sandbox (lamprate.py, engine state, seeds never played): V1 lamp 6.8% of arrivals; within Chebyshev 2 of the
+  arrival 0.45%, within 5 1.35%.
+- CL1 rub: angry genie (rnd(100) > 90) kills at HP 1; genie 18% a rub; after 'nothing happened' 15% the lamp
+  is gone.  A wait on the lamp re-prompts for 1 turn.  With no fight the rub results are one fixed list per seed
+  (3031929: rubs 1-4 nothing, 5 genie; `i` draws nothing).
+- Lamp-first dies to the kill: 15 of 20 lamps had no monster in reach; the other 5 killed you at CL1 (missed
+  fixed swing; a dragon reaching you in the same loop top as the genie, since the floor prompt runs before
+  movemonst; green dragon breath from 3 squares, HP -145).  Joint odds about 1e-7 a seed: not a route.
+- Kill-first lamps (A2 proper) are covered by the speed-4 line's bookpipe; nearpipe is stopped (next 92501); lampscan stopped at #done 393000 (next 3393001).
+
+## Leg 5
+
+No new record (line 17; swarm 8 by speed-4).  Angle A2 (faster scan): **gate met, ~11x**.  labs/speed-5/scripts/
+fastpipe.py runs the speed-4 leg-4 bookpipe.work unchanged behind two cheap filters in a forked child per seed.
+- Where bookpipe's 0.24 s went: every seed paid a full Local start = module reloads (engine.reset, ~15 ms),
+  21 level allocations (init_cells: 25k struct_mitem objects, ~40 ms), the welcome help page (~100 ms of
+  Printc/wrefresh), state() (~16 ms: skills goes through importlib on every attribute), log/home/scoreboard
+  files; the 12% with a close shaft paid a second start in scan.one.
+- faststart.town (19-22 ms): the MCP start (ms.SESSION.start + the intro keys of tool_new_game) with the game's
+  own `-n` flag (no welcome page), one home, and in a fork of a parent that imported every module (mcp_server,
+  skills and scan too: importing them in each child cost ~13 ms) and allocated the levels once but never played,
+  so the child skips reset and init_cells.  Start square = the cursor, shaft = the 'V' on the screen.
+- faststart.opening: scan.one's own opening (walk, `c`, <= 7 waits, one swing) on that same cheap game, read
+  from what the screen shows (visible monsters, level name, HP, XL).  Only 1-2% of seeds (a swing that levels
+  you, or >= 2 adjacent: kept) reach bookpipe.work.  Checks: town vs Local 0 diffs / 600 seeds; opening vs
+  scan.one 0 missed kills / 388 close shafts (4000 seeds, 8 kills); whole output identical to bookpipe.py on
+  7000001-7001000; `fastpipe.py test` -> stop t8 on 1040499.
+- Rates: bookpipe 3.9 seeds/s a process; fastpipe v3 44.6 seeds/s a process over 30 min (80,200 and 80,600 seeds,
+  4 busy cores).  1000-seed bench: 216 s -> 33 s.  What is left: the game start (thread, ULarnSetup, makeplayer's
+  screen draws) ~19 ms, bookpipe.work on the 1-2%.
+- This is the compliant way per the README ruling ("choosing a seed by playing its opening is fine", not by
+  reading level contents from the engine): every filter plays keys on a real start and reads the screen.  The
+  speed-4 leg-5 fasttown (makeplayer + newcavelevel called directly, 0.7 ms; its v1() reads V1 monsters) rebuilds
+  the town outside the game; the coordinator may want to rule on it.  faststart.opening would give their
+  bookpipe2 the same cut (scan.one on 1-2% of seeds instead of 12%).
+- FP_N11=1 adds N11 lines (c = 1..7-t `cmlehi` burners before the read) and a one-turn-token cast tree after
+  any stp read (tree(): 1040499 limit 8 -> t8, limit 7 -> none, as FLOOR).  5058123: c=1 stp t6, no stop by 7.
+- Background (fp/fpA.jsonl, fpB.jsonl, seeds 7.0M-9.0M): ~180k seeds by 09:47, 8 kills with a book read by t7,
+  0 stp, 0 stops.  Book read by t7 ~1 per 22k seeds; with N11 and 1/29 stp, t_stop <= 7 stays ~1 per 1-2M seeds.
+- **FLOOR open question 2 answered: burner KINDS matter.**  On 5058123 (green dragon kill t5, book under you,
+  burnkinds.py): at c=1 cmle -> stp, stay -> drl (no draw), a step onto gold with the dragon's attacks -> none;
+  at c=2 the reads are pha (cmle+cmle), stp (cmle+stay, stay+cmle), hld (cmle+swing l), alt (stay+swing l), drl
+  (stay+stay): 5 streams where cmle counts give 3.  Monster attacks and swings draw differently from a cast, so
+  with a monster next to you each extra turn buys several reads (each costs HP: the dragon hit for 22-35).
+  Over the 15 read rows of this leg (n11kinds.jsonl) c=1 gives 2-3 distinct reads and c=2 3-5.  fastpipe's n11
+  now tries every combination of KINDS (cmleh, stay, 8 moves/swings) for c <= 2.  No stp at t <= 7 among them
+  except 5058123 (stp at t7 by cmle+stay: the t7 cast fails, HP 2).
+- End of leg 5 (10:30): ~413k seeds scanned (7.0M-7.21M, 8.0M-8.21M), 761 CL>=9 kills by t7, 21 book reads by t7,
+  0 stp, 0 stops.  The two fastpipe scans keep running (restart: labs/speed-5/scripts/fprestart.sh).
+
+## Leg 6
+
+Result: verified win in **6 turns** (swarm record was 8), Rambo seed 7570577, 0 rewinds, 14 actions, 366 keys,
+score 65173, game labs/speed-5-m12, swarm/records/speed-5.json (+ speed-5.log.jsonl).  Found by the fastpipe
+scan (A2 + N11 burner kinds); the whole chain was played the same day with fork searches.
+- **N11 paid off**: the c=0 read was `tel`; one `cmleh` burner turn made it `stp` at t6, and the first cast worked.
+  Kill at t5 (shaft 4), so the seed floor is 6 and the win meets it.
+- **Family N' before V5 (FLOOR N5/N12) exists in play**: the fixed chain first enters V5 at Z9; a spirit naga on V4
+  at Z8 confused you at the boundary (HP 35 -> 9), so V5 was still a choice.  ztreen (2 7 12 60) found it in ~10 min.
+- **The boundary RNG depends only on the COUNT of confused move keys** (each draws rnd(30), maybe rund(9), whatever
+  the direction).  At TS 0 the free-bump chain is short where floor is near (a corridor gave 1 free bump); instead
+  press j extra keys under the stop before the stays (offs.py): every j is a new recast draw, keep those that leave
+  you on the boundary square.  Every recast in the win (6 of them) was found this way in 1-40 keys.
+- **Identify V5 by probing**: a 5-wall fit confused map 0 with map 12 (identical around the cure room's top).  Union
+  the walls seen by a dozen probe Zs from each arrival (v5id.py): unique fits, ~15 map-12 arrivals out of ~300.
+- **Clear the cure's neighbours**: a red dragon next to the cure kills at the cure boundary.  One extra lure boundary
+  from (16,9) moved it one step out of the cure's 8 neighbours (1 SP).  SP used after the first stop: 5 of 11.
+- The climb to town and the walk home are routine (climb.py beam: 13 keys; home in 21 keys + 18 stays).
+
+## Leg 7
+
+No new record (line and swarm stay at 6).  Angle A2 (zero-turn knobs before the read): **gate not met; closed.**
+- a2walk.py (labs/speed-5/scripts): all 79 logged rows with a CL>=10 kill and a book readable by t5 (fpA, fpB,
+  speed-4's bp2a/b/c, bp8, bp8b, bp1).  Every walk of one-turn tokens (8 moves, '.', cmleh) that can still reach
+  a book by t5; at every floor prompt on the way, ignore and every other answer; every read logged; stp reads ->
+  fastpipe.tree().  2 s for all rows (labs/speed-5/a2walk2.jsonl).
+- Only 4 of 79 rows have any prompt object on a usable walk (3 potions, 1 scroll, all ON the kill square or one
+  step off it); no door, altar, fountain, throne or chest anywhere on those walks.  None of the 4 uses drew
+  (treasure finding; an unnamed potion; a scroll; one row dies to the read anyway): reads with and without the
+  use are identical.  Code: ~15/41 potion kinds and ~half the scroll kinds draw, so items add <= 2% more streams.
+- Walk paths add nothing over fastpipe's N11 burner kinds (identical distinct reads on every fp row).
+- stp by t5 among the 79: the known 8254860, 8351989, 10512399, 11136982 (c=0, fixed), 10672764, 11385279;
+  every t5 cast fails.  No new stop.
+- Side test (walkkill.py): CL1 Rambo has 0 SP and dies to any blow, so nothing draws between the V1 arrival and
+  the swing: the swing's rolls are a fixed sequence per seed, and only the KIND of monster swung at changes the
+  outcome (to-hit uses the monster's AC, the kill its HP).  A walk BFS before the swing on 397 close-shaft seeds
+  (7000001-7006000): 6 kills by t5 by waiting (scan.one), 7 with walks (7005407: bronze dragon t4 via `ll`).
+  ~+15% kills at ~7x the per-seed cost: not worth it in the scan.
+- Replay rows only inside fastpipe.run (fresh PYULARN_HOME): a plain Local start with the default home replayed
+  8084915 to a different V1 (a silver dragon at (25,7), not the row's red dragon at (35,11)).
+- Scans: A (7.0M-8.0M) finished, B ends at 8999999 (~1.6M seeds since leg 5 between them), C 20M-21M started,
+  D 21M-22M starts when B ends (scripts/startD.sh).  fastpipe.n11 now tries every burner kind to c=3 on t2 reads.
+  Throughput (24 ms a seed) is the only lever left: faststart.town is ~22 ms, ~40% of it screen drawing.
+- Throughput ~1.4x (FP_LAZY=1, faststart.lazy_town): defer ularn_win.wrefresh during the start, flush each window
+  once (last-refresh order) before every screen read, and do ClearText's 1,920 mvwaddch calls as direct cell
+  writes (the last cell through mvwaddch for the cursor).  Start 21-23 -> 14-15 ms; whole fastpipe 43.5 -> 29.6 s
+  per 1000 seeds; rows identical to bookpipe's on 7000001-7001000; `fastpipe.py same` 0 bad on 800 seeds.  Still
+  plays keys and reads the screen (only the drawing is batched).

@@ -2,53 +2,48 @@
  "line": "speed-5",
  "goal": "speed",
  "class": "Rambo",
- "seed": 21053,
- "turns": 17,
- "score": 66125,
- "keys": 263,
- "rewinds": 77,
- "game": "labs/speed-5",
+ "seed": 7570577,
+ "turns": 6,
+ "score": 65173,
+ "keys": "yyyychicmlehrcstpZZZZZZZZjjnlllu.............jhhcstphhhhhhhhZhhhhhhhhhhhhhhZhhhZhZhhhhhhhhhhhZlllllllllllkkkkkk..................cstpkkkkk.............................................cstpkkkZZjjjjj........................................cstpjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjZykkkkkk.............................tcstphZhhhZjZkZZlZjjjjjjjjjjjjjjjjZhhb..................g",
+ "rewinds": 0,
+ "game": "labs/speed-5-m12 (forked from speed-5-c, itself forked from speed-5-w at action 3)",
  "how": [
-  "Seed 21053: uukkkkc.u kills the V1 platinum dragon at t8 (CL13, Z); jt takes the book t9; ukk to McDope's pad t12, buy SPEED and ACID (c a b <esc>).",
-  "j off the pad t13, drop speed t14, '.' t15 + snort (Haste), drop LSD (hasted t15), cmle as the stay (t16) + eat LSD (confused); 1 free wall bump, rb reads stp at t16 (hasted, still 16), 1 bump, cstp: Time Stop 41 at t16.",
-  "Steered Zs under the stop (llllllZ V3, hhhhhhhhhZ V5 = canned map 12, hhZ jjjjZ into the sealed cure pocket at (20,6)); steered walk to (15,9), 3 squares S of the cure.",
-  "Haste Self stays 210 (even) through the stop chain, so movemonst skips every boundary. At (15,9): run the stop out, '.' (paid: t17, Haste 209 odd, Lucifer steps S off the cure), '.' (free, parity even again), kk cstp.",
-  "Walk u k y onto the cure, run the stop out, t takes it (nothing moves: parity even), cstp; climb hhhZ jjZ jjjjjjjjZ Z Z to town, walk to home (8,10), run the stop out, g: won at t17."
+  "yyyy c h: lance kill of a platinum dragon on V1 at t5 (CL13) with a book under you; i (ignore the prompt), cmleh (one burner turn), r reads stp at t6 (FLOOR N11); cstp works at once: Time Stop at t6 (TS 28, SP 11, HP 35).",
+  "Under that unconfused stop: 8 Zs (V1 V1 V1 V2 V2 V1 V3 V4; the fixed chain first meets V5 at Z9), jjnlllu + stays next to a spirit naga (59,10) on V4: at the boundary its blow confuses you (HP 9, 0 turns, family N'), V5 still unbuilt.",
+  "Confused wall bumps at TS 0 (jhh, free, each draws) steer the recast: cstp works, TS 44, t6.  Bump/Z descent hhhhhhhhZhhhhhhhhhhhhhhZhhhZ makes V5 canned map 12 (identified by unioning walls seen on probe Zs: v5id.py).",
+  "Map 12: Z to the corridor (13,4), walk to (18,4); lures 1-2 there (bump offsets before the stays pick a working recast) move Lucifer off the cure; a third lure at (16,9) pulls a red dragon from (16,7) (next to the cure) to (16,8); Z to (16,7), y onto the cure (15,6), 6 bumps + 29 stays, t takes it at the boundary, cstp works (TS 37, SP 6).",
+  "Climb hZhhhZjZkZZlZ (V5..V1, town (12,13)), Z to (41,10), hhb onto home (40,10), 18 stays to the boundary, g: won at gtime 6."
  ],
  "verify": {
-  "actions": 47,
-  "keys": 263,
+  "actions": 14,
+  "keys": 366,
   "mismatch": null,
   "meta": {
-   "rewinds": 77,
-   "discarded_actions": 1,
+   "rewinds": 0,
+   "discarded_actions": 0,
    "marks": {
-    "kill8": 1,
-    "stop16": 15,
-    "v5land": 17,
-    "pocket": 19,
-    "lure1": 25,
-    "b1": 26,
-    "lured17": 27,
-    "oncure": 30,
-    "cure17": 31,
-    "town17": 32,
-    "home17": 44
+    "stop6": 1,
+    "cstop": 3,
+    "lure1": 6,
+    "lure2": 7,
+    "lure3": 9,
+    "cure6": 11
    }
   },
   "new_game": {
-   "seed": 21053,
+   "seed": 7570577,
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 17,
+  "turns": 6,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 66125,
-   "seed": 21053,
+   "score": 65173,
+   "seed": 7570577,
    "character_class": "Rambo",
    "difficulty": 0,
    "dungeon_level": "H",
@@ -56,15 +51,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 17,
+   "turns": 6,
    "mobuls_left": 399,
    "character_level": 13,
    "experience": 25000,
    "has_cure": false
   },
   "score": {
-   "now": 43506,
-   "if_won": 66125
+   "now": 43078,
+   "if_won": 65173
   }
  }
 }

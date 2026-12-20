@@ -2,41 +2,50 @@
  "line": "speed-4",
  "goal": "speed",
  "class": "Rambo",
- "seed": 1040499,
- "turns": 9,
- "score": 50325,
- "keys": "ukckkulrcstpcstpcstpZZZllllllllllllllllll.g  a<esc>cstpZjjjjj..............................cqbhhhcstphZhhhhhhhhZhZhhZllll...............................cstp........................kkkkkkkkcstpkkkZZhhh........................tcstpZhhZjjjjjZjjjjjjjjjjZhZjjjjjjjjjjjjjjjjjjjjjZnluy..................g",
+ "seed": 16887484,
+ "turns": 5,
+ "score": 54169,
+ "keys": "kc..ljrcstpZZuuulllllllllllllllllll......dhhcstphZZhhhZhhhhZhhhhl.....................cstpj...................................cstpkkkkkkkhhhh.......................cstphhhhhhhhhhhhhhhhhhhhhjhhhjhhjjhhhnhhlhhjuh..........................tcstpZjjjjjjjZjjjZlllZhhhhhhhhhhZjjjjjjjjZllllllllllllllllllllllll..cstpllZZZbhb...................................g",
  "rewinds": 0,
- "game": "labs/speed-4-w",
+ "game": "labs/speed-4-t5",
  "how": [
-  "ukck: lance kill of a silver dragon on V1 at t3 (CL11, SP 8); kul walks over 700 gold onto a book, r at its prompt gives stp (t6); cstp fails, fails, works: Time Stop 22 at t8.",
-  "Under the stop ZZZ lands in town; walk to the DND store, burn the stop; at the boundary go in and buy a potion of confusion (350, free); the recast works (n=3 Zs chosen so it does): TS 36.",
-  "Z + jjjjj onto the town volcano shaft, burn the stop, c climbs down to V1 (37,13) at TS 0; qb quaffs confusion (the only paid turn, t9; an urchin hits, HP 3), hhh free confused bumps steer cstp: TS 40.",
-  "Steered Zs hZhhhhhhhhZhZ make V5 canned map 12; hhZllll to (18,4) above the cure room (6 walls, Lucifer 3 away, in his window); two boundaries there (steered recasts) lure the invisible Lucifer 2 steps off the cure.",
-  "kkkZZ lands in the cure room, hhh onto the cure, burn the stop, t takes it, cstp (TS 41, SP 0); steered Zs climb V5->V4->V3->V1->town (9,14), nluy onto home (13,13), burn the stop, g: won at gtime 9."
+  "kc..l: lance kill of a red dragon on V1 at t4 (CL12); j onto the book, r reads stp, cstp works: Time Stop at t5 (TS 30, SP 8).",
+  "Under the unconfused stop ZZ (V2) and a walk onto a floor potion of confusion (27,11); d at the boundary (0 turns) confuses you (HP 35); 2 free confused wall bumps + cstp work (TS 33, SP 7). V5 still unbuilt.",
+  "Steered Zs hZZhhhZ make V5 canned map 13; hhhhZ + hhhhl to (41,8) beside the cure pocket; lures 1-2 (stays + cstp) pull the invisible Lucifer off the cure (44,5) onto the door (42,7); a confused k-walk to (41,4), 4 bump offsets + stays, lure 3 (cstp, TS 41) moves him to (42,6).",
+  "Confused walk (exact DP: draws depend only on the key count) down x41, through the door (42,7) (passable under the stop), (43,7), (44,6) onto the cure (44,5); 26 stays, t takes it at the boundary, cstp works (TS 25, SP 3).",
+  "Climb ZjjjjjjjZjjjZlllZhhhhhhhhhhZjjjjjjjjZ to town (65,14, TS 13); 24 edge keys + stays, cstp in town (TS 42, SP 2); llZZZbhb onto home (31,12), 35 stays to the boundary, g: won at gtime 5."
  ],
  "verify": {
-  "actions": 10,
-  "keys": 293,
+  "actions": 11,
+  "keys": 352,
   "mismatch": null,
   "meta": {
    "rewinds": 0,
    "discarded_actions": 0,
-   "marks": {}
+   "marks": {
+    "confstop": 1,
+    "v5m13": 2,
+    "lure1": 4,
+    "lure2": 5,
+    "lure3": 7,
+    "cure": 8,
+    "town": 9,
+    "home": 10
+   }
   },
   "new_game": {
-   "seed": 1040499,
+   "seed": 16887484,
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 9,
+  "turns": 5,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 50325,
-   "seed": 1040499,
+   "score": 54169,
+   "seed": 16887484,
    "character_class": "Rambo",
    "difficulty": 0,
    "dungeon_level": "H",
@@ -44,15 +53,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 9,
+   "turns": 5,
    "mobuls_left": 399,
-   "character_level": 11,
-   "experience": 10000,
+   "character_level": 12,
+   "experience": 14000,
    "has_cure": false
   },
   "score": {
-   "now": 28146,
-   "if_won": 50325
+   "now": 32076,
+   "if_won": 54169
   }
  }
 }

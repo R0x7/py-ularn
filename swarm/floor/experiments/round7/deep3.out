@@ -1,0 +1,5 @@
+# deep3.py SEED KILLKEYS 3 (every KINDS combo up to c=3 from a t2 read with the book under you; TMAX 6 => turn <= 5)
+12021973 lcy: c0 tel; c1 ckl tel; c2 mkw ckl tel; c3 glo mkw ckl tel       (no monster adjacent: streams = cmle count)
+10672764 kch: c0 alt; c1 hld alt; c2 dry hld alt; c3 bal dry stp(i.i.ilr, t5, HP 39)  -> tree() to a stop by t5: None
+7783626  ncy: c0 vpr; c1 fgr (HP 7); c>=2 every line dies or leaves the book
+11074993 lck: no live read at c=0..3

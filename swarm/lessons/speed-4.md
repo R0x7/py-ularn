@@ -77,3 +77,130 @@ game labs/speed-4-w, swarm/records/speed-4.json (the old 17 is in labs/speed-4/o
   Confused walks and Z landings coalesce: search by draw count (long bump runs, prefixes) not by key choice.
 - HP 3 was enough: nothing adjacent at any boundary start; a monster arriving next to you does not hit before
   the recast.  SP was exact (5 after the first stop: store, V1, lure, lure, cure).
+
+## Leg 4
+
+Result: verified win in **8 turns** (record was 9), Rambo seed 1040499, 0 rewinds, 298 keys, score 50675, game
+labs/speed-4-n2, swarm/records/speed-4.json (the 9 is in labs/speed-4/out/record9.json).
+- **A spirit naga at a boundary is free confusion.**  Under the first (unconfused) stop, walk next to a spirit naga
+  and run the stop out: at the boundary the naga attacks before your recast; its special 11 confuses you for 0
+  turns.  On 1040499 the first try of ztree + naga probe (ztreen.py) found it on V1 (19,5) after the heroism
+  boundary: confused, HP 2, the plain recast worked.  No store, no pack potion, no quaff: the win is at t_stop.
+  FLOOR.md's family N assumed the naga blow before the stop; it works after the stop too, at any boundary.
+- The rest is the leg-3 chain: steered Zs to V5 map 12, two lure boundaries at (18,4), the cure, the climb.
+  SP was exact again (5 after the first stop: heroism boundary, naga boundary, lure, lure, cure).
+- Pick descents by the TS left at the lure square, not just by the map: the first map-12 descent left TS 13 and no
+  Z reached row 4 west of x=29.  desc12.py (descent + Z into the corridor) found `hZhhhhhZZ` + `Z` with TS 14 at
+  (24,4).  Confused walks coalesce (h, y, b give the same squares): a 2-key beam (move + wall bump) found the path.
+- Monster movement draws nothing; hits, swings, kills (level-up rolls), casts and Zs draw.  So the read and the
+  pre-stop casts are fixed per seed only when no monster fights you: on 22319 killing a green dragon first turned
+  the stp read into vpr.  On 1040499 every one-turn action before the cast (33 tried) leaves the stop at t8.
+- Book/lamp pools (near-bg3, near-bg, scan4, kills): only 7 CL>=9 kills with a book within reach by t7, all dead.
+  bookpipe.py (kill, BFS, read/rub, casts) is the scan; ~140-190 seeds/min per process, ~1 kill per 550 seeds.
+
+## Leg 5
+
+No new record (line and swarm stay at 8).  But the scan found the first t7 stop, and that stop has free confusion
+at t7: Rambo seed **10655512**, game `labs/speed-4-s7` (marks conf7, stop2; keys in labs/speed-4/NOTES.md).
+- `kch`: lance kill at t2, 5 steps to a book, read `stp` at t7, the first `cstp` works (TS 38).  Nine Zs
+  reach V4, a walk + stays put you on a floor potion at the boundary: `d` is confusion (family B, 0 turns), the
+  plain recast works.  At t7: TS 24, confused, HP 25, SP 10.  A 7-turn win needs only the 0-turn remainder now.
+- **Trap: the unconfused Z chain passed V5 at Z6, so V5 is built, and it is map 4** (cure in a sealed ring,
+  dragons).  Under the first stop only Zs draw, so every route that crosses V5 before its confusion inherits
+  that map.  Look for a confusion (boundary 2, or a naga) reached with fewer than 6 Zs: ztreen TMAX 7 (zt7b).
+- Faster scan (A2): fasttown.py rebuilds the start (makeplayer + town, level cells allocated once) in-process
+  and reads start + shaft from know[] (the town is all known at turn 0: the start screen).  0.7 ms a seed
+  instead of 0.24 s; the scan went from 250 to ~2,500 seeds/min per process (scan.one on the 9% with the shaft
+  <= 5 is the cost).  MAXD 4 drops the s1 = 5 seeds (kill at t7: nearly worthless) for a 1.5x rate.
+- N11 + cast tree over 1.3M seeds: 7 stp reads by t7, one stop by t7 (10655512, plain, no knob needed).
+  The others die to an adjacent dragon or fail every cast stream.
+- A failed `cstp` and an untargeted `cmle` draw the same count: Z landings after any order of them coincide.
+  So without a monster, the casts after the read are one stream and all cmle directions coalesce; only Z and
+  monster attacks make new streams.  N11 gives exactly one read per draw-making turn.
+- Don't pick seeds on V1 contents from the engine (README).  A sandbox count (deleted) said a dragon/naga/worm/
+  urchin is within 2 of the V1 arrival in 55% of shaft <= 5 seeds: such a filter would not have paid anyway.
+
+## Leg 6
+
+No new record (line and swarm stay at 8).  10655512 (the only t7 stop known) is settled: its first stop has no
+7-turn finish, in practice.  The next 7 needs a new t7 stop from the scans.
+- **Boundary streams coalesce by draw count.**  On a fixed (unconfused) stop the recast at a boundary depends only
+  on k (Zs so far) and d (draws made at the boundary).  zends.py tried every end for k <= 5 (plain, every prompt
+  answer on every potion, scroll and closed door in reach, every square next to a monster): ONE stream works,
+  k=5 + one draw, reached three ways that give the identical node (TS 25, same chain): poison `d`, spirit
+  protection `r`, any closed door `o`.  Water, gold detection, dizziness, identify, `t` and `i` fail like plain.
+- **Closed doors are free one-draw knobs at a boundary.**  Under the stop you can stand on a closed door (the
+  prompt waits); at TS 0 it runs: `o` draws rnd(11) (dungeon_obj.py:137); a failed open puts you back on your
+  last square.  Doors are common, so most boundaries have a d=1 end even with no item in reach.
+- **A child node's chain can build V5 at once.**  The k=5 node (game speed-4-p5) Zs to V5 at its Z1, map 14.
+  Map 14 is a trap like map 4: the cure (34,5) shares an 8-square room with 7 '.' squares, and every '.' of a
+  canned V5 map holds a monster (dungeon.py:348-364), so 5 monsters stand next to the cure.  Its boundary 2
+  with k=0 (22 ends): every recast fails.  So the whole tree under 10655512's stop leads to map 4 or map 14.
+- Map 4 leftover (A3): the cure's two monster neighbours (31,15), (33,15) were never seen; both slow (xvart) is
+  ~1/81.  Confused bumps in open rooms move you (ticks), so V5 landing hunts need wall-locked squares.
+- stopeval.py does the whole N12 settlement of a new stop (chain, first V5 index and map, every boundary end,
+  recursion on working recasts).  Run it on every t7 hit before playing anything.
+- Rough odds per t7 stop: ~8 distinct streams below the first V5 arrival, each ~16%; a child's V5 map is good
+  3/20, else it needs a confusion end before its V5.  So about 1 stop in 5-10 gives a 7: 5-20M seeds.
+- Cure neighbours by map (Umaps, '.' = a monster on V5): 0 monster squares next to the cure on maps 1, 5, 6,
+  12, 13; 5 on maps 11 and 14, 2-3 on most others.  Maps 1 (57,7) and 5 (3,3) have map 6's shape (a pocket
+  with one empty neighbour, guardians two squares off): under a stop chain those guardians step next to you at
+  the cure boundary but do not hit before the recast, so 1 and 5 should be good too (not yet played).
+- Scan: ~650k more seeds this leg (bookpipe2 a, b, c up to 12108000), no new t7 stop; one new stp read
+  (10672764, t5, dead).  Total since leg 5: ~2M seeds, one t7 stop.
+
+## Leg 7
+
+No new record (line 8, swarm 6).  Angle A1 (scan for t_stop <= 5, tuned): all three FLOOR changes are in
+labs/speed-4/leg7/bp3.py (MAXD 4 TMAX 6; n11 with every KINDS combo to c=2, c=3 for t2 reads, lamps 'r'+'rstp';
+kills below CL10 dropped).  No stop by t5 yet (seeds scanned and hits: see the end of this section).
+- **Maps 1 and 5 are not "good" like map 6** (curemaps.py, static from Umaps and the landing code).  A Z lands at
+  (rnd(65), rnd(15)) moved to the closest empty square.  Walk-in maps (no monster next to or 2 from the cure, big
+  cure region): 6, 12, 13, where a Z lands in the cure region 43%, 30%, 46% of the time.  Map 1's cure has one
+  open neighbour (57,8), walled in by 4 monster squares (P 0.8% a Z); map 5's is a 7-square room with 7
+  monsters (P 2.1% a Z).  Both need a steered landing hunt plus a 2-boundary Lucifer lure from outside the room.
+  Count good maps as 3/20 easy + 2/20 hard, not 5/20.
+- The scan's cost is the Local start + state() in scan.one (0.27 s on ~7% of seeds); patching skills.E's
+  import_module saves only ~10%.  ~2,500-2,800 seeds/min a process on a quiet box.
+- restart.sh now walks ranges c..h (12M-18M) and keeps <= 2 running; keep.sh reruns it every 2 min.
+- **bp4.py: the scan is ~6x faster (14k seeds/min a process).**  speed-5's opening gate (faststart.opening on the
+  cheap start, in a fork child of a never-played parent) between the fasttown prefilter (now in a helper process)
+  and bookpipe2.work; CL < 10 and late kills dropped in the child.  Rows identical to bp3 on 11k seeds.  A game
+  started in a fork child cannot be forked again (its game thread is gone: S.send hangs).
+- **First stops by t5: 16780459 (t4!) and 16887484 (t5)**, ~1.5M seeds after the speed-up.  16780459: kill t2,
+  book at t4, stop t4 TS 43, but its chain builds V5 at Z2 = map 0 and no boundary before that works (also with
+  fail+retry): cure guarded by a silver dragon, a spirit naga and an urchin.  16887484: kill t4, book t5, stop t5;
+  its chain reaches V5 only at Z7, and at k=2 a floor potion of confusion on V2 gives a free confusion; 2 free
+  wall bumps steer the recast: **a confused stop at t5 with V5 unbuilt** (game speed-4-t5).  Map 13 chosen,
+  Lucifer lured twice (sitting on the cure; t5, SP 5 at mark lure2).  Unfinished: a third lure off the door
+  and the cure/climb/home (labs/speed-4/NOTES.md has the exact plan).
+- **Stealth silences sleeping monsters for good** (sandbox labs/speed-4/leg7/sandbox/stealth.py, 30 seeds): with
+  STEALTH > 0 movemonst moves only STEALTH_AWAKE monsters (monster.py:1665-1680); AWAKE is set only by moving
+  (685), being hit (1329) or rothe/poltergeist/vampire creation.  A never-moved monster next to you over 20 turns:
+  0 damage with stealth, 300-4,500 without.  A floor scroll of stealth read at a boundary (0 turns) would make
+  "trap" V5 maps (monster squares next to the cure) safe, but also freezes Lucifer on the cure.
+- Green dragons did 0 damage in 3 of 3 sandbox trials (adjacent, 20 turns, no stealth).
+
+## Leg 8
+**SWARM RECORD 5** (verified, 0 rewinds, 11 actions, 352 keys, score 54169): Rambo seed 16887484, game
+labs/speed-4-t5, swarm/records/speed-4.json + speed-4.log.jsonl.  Finished from mark lure2 in ~45 tool calls.
+- **Under a confused stop a walk is an exact DP.**  Each confused move key draws rnd(30) and, if 12 < it, rund(9),
+  whatever the key's direction, so the state is (square, TS, key count) and nothing else.  hk.py's dedupe was right;
+  its beam was just shallow.  labs/speed-4/leg8/walk.py G MAP TX TY DEPTH (BFS distance on the Umaps map) finds
+  every arrival and tests each one's boundary (stays + ANS + cstp).  The cure boundary worked at 1 of 19 arrival
+  counts, so search deep (44 keys).
+- **Closed doors do not block you under the stop**: lookforobject returns at once while TIMESTOP is set, so you stand
+  on the door square with no prompt (object.py:286-288; moveplayer blocks doors only with enhance_interface).
+- **You can see where an invisible monster is.**  Under the stop a move into a monster does nothing and prints
+  nothing (hitmonster returns at monster.py:1223).  At (41,7), 7 of 7 'l' tries failed to enter (42,7), where a free
+  step gets in 47% of the time, so Lucifer was there.  It is legal: you only use what you see in forks.
+- **Confusion does not run down under the stop** (Confused 21 from the potion to the win), so steering lasts the
+  whole endgame.
+- **A town recast makes the trip home cost nothing.**  Town has no monsters, so every town boundary is safe.  Extra
+  keys while TS > 0 (offs.py, bump 'l' at the east edge) pick a working cstp: 8 of 41 offsets worked, best TS 42.
+  Then townbeam.py (beam over hjklyubnZ, keyed on (square, TS, Z count)) reaches home: `llZZZbhb` gets there with
+  TS 35.  So you do not need the climb's town landing near home, only SP >= 1 left when you reach town.
+  SP used: lure 3, cure, town = 3 casts (SP 5 -> 2).
+- Plain climb.py arrivals were all at (65,14) with TS <= 13 (34 squares from home): don't hunt landings with V1 bumps
+  (slow, ~100 s a depth); recast in town instead.
+- Scans restarted with TMAX 5 (only t_stop <= 4 can beat 5): restart.sh now runs `bp4.py FIRST LAST 4 5`.
