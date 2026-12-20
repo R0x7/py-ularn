@@ -1,14 +1,13 @@
 # FLOOR: the fewest game turns a SPEED win can take
 
 Synthesis of `bound-movement.md`, `bound-clock.md`, `bound-preamble.md` and the play lines, every step attacked.
-**Proven lower bound: 2 turns** (gtime at the win, any class, seed or roll, time warp forbidden). **Unchanged in
-rev 9 (after play round 8): not lowered, not raised.** No round-8 evidence breaks P1-P6 (§1); none raises it (§2).
-**Record: 5** (speed-4 leg 8, Rambo seed 16887484, family B at t5, swarm/records/speed-4.json): stop at t5, floor
-potion of confusion before the first V5 arrival, every later turn free. **To beat it: t_stop <= 4 plus a 0-turn
-remainder (L5).** Both known t4 stops are dead (16780459, 42411260); none is live.
+**Proven lower bound: 2 turns** (gtime at the win, any class, seed or roll, time warp forbidden). **Rev 12 (after
+play round 11): not lowered, not raised.** Round 11 broke two assumptions of the L5 *raise* argument (§2: confusion
+is not required; SP needs lures + 1), and this revision found L1 over-widened (§2: only red/platinum dragons drop a
+book). None of them touches P1-P6, the proof of 2 (§1). **Record: 4**, twice: 63884086 (speed-5, unconfused, heroism
+INT 14) and 77732926 (speed-4, family R, naga confusion). **To beat it: t_stop <= 3 plus a 0-turn remainder.**
 
 ## 1. The bound: gtime >= 2 at every win (survived every attack)
-
 | Step | Claim | Code | Experiment |
 |---|---|---|---|
 | P1 | `gtime` moves only in `regen`: +1, or +1 every 2nd call under haste, and nothing while TIMESTOP > 0. The only other writers are the start (0), school (+) and time warp (forbidden). | player.py:587, 1430-1454; store.py:569; scroll.py:216 | clock E: waits 1, hasted 0/1, stopped 0 |
@@ -18,133 +17,117 @@ remainder (L5).** Both known t4 stops are dead (16780459, 42411260); none is liv
 | P5 | The volcano is entered only by the town shaft, never the start square. So a1 exists, and nothing can stop or haste its regen: the only writers of HASTESELF/TIMESTOP are the drug, `has`, `stp`, CL98, extension and `per`. | object.py:598-626, 760-769; spell.py:1014-1016, 1098-1100; player.py:718 | E1: shaft distance >= 1 |
 | P6 | After a1 you have CL <= 2, no cure, and stand on an empty arrival square. So a2 exists. Its regen is free only under stop (CL9), `has` (CL6) or the drug (pad, buy, drop, stay). None is possible yet. **gtime >= 2.** | player.py:830-861; spell.py:852; dungeon.py:646-650 | preamble `kits 15` |
 
-**Round-8 evidence vs P1-P6.** The shaft prompt at a TOWN boundary (0 turns, town -> random V1 square) is P2/N7, a
-loop-top prompt paid by the tick before it; the first volcano entry still needs a1 (P5). Town recasts, doors under
-the stop (object.py:286-288), undecaying confusion, map 0's demon prince: all after the stop, no clock writes.
+**Round-11 evidence vs P1-P6 (rev 12, checked).** Heroism, lures, unconfused recasts, the town walk: all after the
+stop, no clock write. **Haste note confirmed** (clock.py haste, rerun): `HasteStep` is a global that starts at 0 and
+changes only while hasted (player.py:257, 1447-1454): a `has` cast from rest costs 0, the next action 1, then 0/1.
+That is P1's "every 2nd call"; P6 still holds (`has` needs a book and CL6, impossible by a2). Z rock death is
+**2/151** (`rnd(151) < 3`, rnd = 1..x: header.py:43, dungeon_obj.py:497), not 3/151 as a play line said.
 
-## 2. Why 2 cannot be raised (rev 9: no new wall; two more walls tried and refuted)
-
+## 2. Why 2 cannot be raised (rev 12: L1 narrowed, L5 rewritten, t <= 3 enumerated)
 **Search cannot raise it.** `header.set_seed` passes any Python int to `random.Random.seed` (header.py:29-35):
-the seed space is unbounded, so only an event of probability exactly 0 would. The t2 chain, link by link:
-- **L1-L3 the t2 kill with the book under you** (5108723 `kck`; 12021973 `lcy`, 10672764 `kch`, 7783626 `ncy`,
-  11074993 `lck`, 42411260 `hch`: ~1 per 1M seeds). CL 12-13 from a red/platinum dragon (>= 10: Z works, N13).
-  **Anatomy (rev 9):** the shaft drops you by `positionplayer` on a square with NO item and no monster
-  (object.py:619-623, player.py:830-861), so at t2 the book is the dragon's own drop (`dropsomething` ->
-  `something` -> `createitem`, monster.py:314-318, dungeon.py:1151-1177: a random start direction around the
-  DRAGON, first square with no item; yours qualifies). L1-L3 at t2 = one swing: hit 4/71, kill, drop = book (~4/37
-  of V-level objects), drop lands on you (>= 1/8). All nonzero; seen.
-- **L3' the read is 1/29 for `stp`** (scroll.py:310-328: `i = rnd(splev[arg]-9)+9` for arg > 3). At t2 c = 0 is
-  forced (a burner is a paid turn), so it is one fixed draw per seed. Seen at c=0: 8254860, 8351989 (t5).
-- **L4 the cast at the read's own turn** (`rnd(23)!=7`, `rnd(18)<=INT`, `3CL+2 >= 29`, spell.py:846-852; 16% at
-  INT 3): seen (16780459 t4, 42411260 t4, 10655512 t7, 7570577 t6, 16887484 t5).
-- **L5 the 0-turn remainder, seen end to end twice** (7570577 t6, 16887484 t5). Rev 9 decomposition: (a) the fixed
-  Z1 from V1 does not land in town (`rnd(4)+level-2`: town 1/4; 42411260 died there, N15); (b) a confusion before
-  the first V5 arrival in some node of the stop tree, or a walk-in fixed map (N5); (c) SP >= lures + 2. The home
-  leg needs NO lucky town landing (N15). Doors and confusion decay are no obstacle. Seen 1 of 3 t<=5 stops.
-**What would raise it:** a code fact making L3'-L5 jointly impossible at t2 (none in nine revisions), or a rule
-change. Families P, S, B', D, R cannot reach 2 (§4); U, B, N, N' can. Per seed: ~1e-6 x 1/29 x 0.16 x L5 (~1/3).
-**Walls tried, all refuted:** (i, rev 8) the read-cast window is 3-4 CONSECUTIVE MT19937 outputs (one
-`getrandbits(31)` a draw, header.py:39-53); MT is 623-distributed: no pattern is impossible. (ii, rev 9) free
-confused bumps loop inside `while nomove` (ularn.py:715-717), after the loop-top `lookforobject` (ularn.py:694):
-they never re-run a read, but they DO steer the cast after them (N6): that helps, it removes no route. (iii, rev 9)
-the item-free arrival forces the drop route above: a probability factor, not a zero.
+the seed space is unbounded, so only an event of probability exactly 0 would.
+**Every stop by t3 (rev 12, from P1/P2).** t_stop = s + v: s >= 1 paid town steps, v >= 1 paid V1 actions before
+the working `cstp` (swing, step, burner, failed cast, wait for a step-in). Town walks draw nothing (P3), so V1 and
+the arrival square are FIXED per seed; s only shifts parity and `rmst` (shift lemma). Cases: **t2** = s1 v1: K (the
+first V1 action kills, the drop is a book under you, c=0 read stp, c=0 cast). **t3** = s2 v1: K; s1 v2: K+d (a step
+to the drop), K+c, K+f, wait-or-miss then K, R, R', lamp-R (step onto a lamp, rub at the free prompt: genie 18% at
+CL1, upset 10% = death at HP 1, object.py:359-371; then K). H (`has` read first) adds nothing: its cast is free but
+the next action ticks, so stp must still come from a second source, and the `has` book needs the same early kill.
+- **L1 (rev 12, narrowed; code + sandbox).** On death a V kind leaves an item only via `dropsomething`, which makes
+  one for **red and platinum dragons only** (monster.py:314-328); others leave gold (dragons, worm) or nothing, and only
+  leprechauns carry items (monster.py:705-715, 1366-1386). `round11/dropkinds.py` (400 lance kills per kind): books
+  45 red, 55 platinum, 0 for the other 7. So **K needs a red (14000 -> CL12) or platinum (25000 -> CL13) victim**;
+  R/R'/lamp-R (book already on the floor) take any of the 7 kinds with CL >= 10 (player.py:211). The "worm drop"
+  in 76488987 was a floor book. Hit = 4/71 at CL1 (monster.py:1235-1239). K at t2 seen ~1 per 1M seeds
+  (5108723, 12021973, 10672764, 7783626, 11074993, 42411260); L2 lands on you >= 1/8 (dungeon.py:1151-1177).
+- **L3-L4** read `stp` 1/29 (scroll.py:310-328; c = 0 forced at t2), cast `rnd(23)!=7` and `rnd(18)<=INT`
+  (spell.py:848): Rambo INT 3 = 16%, one fixed roll (no free draw exists outside the stop: N6).
+- **Shift lemma.** The segment from the shaft `c` to the cast sees gtime only by PARITY (troll regen monster.py:719,
+  slow monsters monster.py:1088); `rmst` counts actions. **55404287** is K two town steps later (t4); 63884086 a
+  t3 kill. A t2 stop ~ 1e-6 x 1/29 x 0.16 ~ 5e-9 a seed before L5: rare, not zero.
+- **L5 the 0-turn remainder (rev 12), seen end to end four times** (7570577 t6, 16887484 t5, 77732926 t4,
+  63884086 t4). (a) Z1 from V1 lands in town 1/4 (`rnd(4)+level-2`); a town boundary's shaft `c` gives fresh V1
+  nodes (hub.py). (b) **Confusion is NOT required** (rev 11 said it was; 63884086 won at 4 without it): under an
+  unconfused stop the Z count k = 0..TS before each boundary is free, each a new landing and a fresh cast roll;
+  a floor potion of heroism at a boundary (0 turns) lifts a recast from 16% to 74%; confusion adds free count lines
+  and does not tick under the stop (regen returns first, player.py:1433-1438). Rev 11's "a fixed finite tree" is
+  true but a finite tree can hold a win. (c) The pocket: every monster in the window moves when you are not
+  stealthed, asleep or not (monster.py:1665-1678), so a monster on the cure is lured off by recasts from squares at
+  distance >= 2 (77732926: 2 lures; 63884086: Lucifer, 2 lures); only immovable ones (closed door, canned in a
+  sealed map 1) block. (d) SP >= lures + cure + climb recasts; the town recast is optional when the cure's TS covers
+  climb + town walk (63884086: SP 7 -> 2, 5 casts). HP above the next blow; a failed boundary cast costs a turn and
+  gives monsters a second move. Z rock 2/151 per Z. All factors are positive: **no wall**.
+**What would raise it:** a probability-0 link in the t2 K chain (none: all six links seen, K at t2 six times, L3-L5
+seen after a t4 K), or a rule change. Every other family (§4) has floor >= 3.
+**Walls refuted:** MT read-cast window; bumps steer casts, never reads (ularn.py:715-717); item-free arrival;
+adjacent-at-arrival (step-in seen at t2); unlurable pockets; "Z1 in town = dead" (town line); "L5 needs confusion"
+(63884086); "SP >= lures + 2" (63884086).
 
 ## 3. Rules (code, play lines, sandbox)
+- **N1 CL1 Rambo dies to any blow** (HP 1, AC 0; player.py:413-420). **N2 Confusion before the kill is death**;
+  CONFUSE comes from a potion of confusion (potion.py:254; floor 1/41; DND store 2), pad drugs, naga special 11.
+  Two monsters next to you at a CL1 kill: the survivor hits next.
+- **N3 Lamp:** genie gives any spell code (`rnd(100)+CL/2 > 80`, object.py:359-371); one lamp per game, 5.8% a level.
+- **N4 Haste parity** (monster.py:1597). **N5 V5 map** drawn (`rund(20)`, dungeon.py:319) at the FIRST V5 arrival and
+  kept. Walk-in: 6, 12, 13 (all three have won); sealed: 1, 5; map 0 closed (a3lure.py); 0/12 and 6/14 differ only
+  near the cures (v5id.py). Check the pocket by a Z landing (zland.py). Map 13: Lucifer (invisible) on the cure,
+  2 lures from (41,5). **N5b** Stealth freezes never-moved guardians and Lucifer (monster.py:1665-1680).
+- **N6 What draws.** Prompt answers (read, rub, drink, door `o`), confused move keys (`rnd(30)`, maybe `rund(9)`,
+  player.py:605-607), casts at TS 0, Zs, your swings and kills, monster attacks. No draw: monster movement, walks,
+  stays, UI keys, unconfused bumps, swings/casts/attacks/doors/quaff/read under the stop (monster.py:1223,
+  spell.py:843). Under a stop the only levers are the Z count and (if confused) the confused-key count.
+- **N7 Floor prompts never run under the stop** (object.py:288-290). At a boundary the prompt runs, then
+  `movemonst`: a floor potion or gold costs 0 turns, a pack potion 1, a pad 2. At a TOWN boundary the shaft `c`
+  re-enters V1 on a random square for 0 turns. The home prompt `g` needs no recast after it.
+- **N8 Pad** 25% a level of index >= 4 (dungeon.py:647-650). **N9 stp:** book, genie, CL100, wizard.
+- **N10 Monster window** x+-5, y+-3 (monster.py:1617-1620); Lucifer walks through walls. A monster that STEPS next
+  to you does not hit in that move. Spirit naga: the only volcano confuser (one blow at HP 37 leaves you alive 8.3%).
+- **N11 Read knob:** with a monster adjacent, c burners give a fresh 1/29 read each; with nobody adjacent waits draw
+  nothing: the read is one fixed draw per (seed, book). **N12** A boundary's recast and child chain depend only on
+  (k, confused count). **N13** Z needs CL >= 10 (player.py:36): a green-dragon kill (CL9) stops but cannot climb.
+- **N14 Before the kill** nothing draws from the V1 arrival to the first swing. A monster next to the arrival, or
+  next to a book square you step on, hits: DEATH. **R** = onto a book with nobody adjacent, read, a monster steps in,
+  swing on the shifted stream (SP-poor: CL10 SP 7). **R'** = onto the book, `i`, swing, the book re-prompts.
+- **N15 Town** is safe under the stop; townbeam.py / hw.py reach home. Never drop a Z1-in-town stop before hub.py.
+- `stp` = `rnd(20)+2CL` TS, 1 SP; heroism adds 11 to INT, 3 -> 14 (potion.py:47, 257-261); Z from V1 lands in town 1/4.
 
-- **N1 CL1 Rambo dies to any blow** (HP 1, AC 0; player.py:413-420); the swing hits a red/platinum dragon 4/71
-  (monster.py:1236-1239). **N2 Every confusion before the kill is a death**; after it CONFUSE comes from a potion
-  of confusion (potion.py:254; floor 1/41; DND store 2), pad LSD/shrooms (object.py:795,816), naga special 11.
-- **N3 Lamp:** `rnd(120) < 8` a level; genie `rnd(100)+CL/2 > 80` NAMES stp (no 1/29), angry `> 90`
-  (object.py:360-404); floor prompt only; lamp-first ~1e-7 a seed. **N4 Haste parity** (monster.py:1597-1600).
-- **N5 The V5 map.** Drawn (`rund(20)`, dungeon.py:319) at the FIRST V5 arrival and kept. A choice only if
-  confusion comes before that arrival, in ANY node of the stop tree (a child's chain can build V5 at its Z1).
-  Every '.' of a canned V5 map holds a monster (dungeon.py:348-364). Easy: 6, 12, 13 (walk-in; 12 and 13 won);
-  hard: 1, 5 (sealed pocket); traps (monster squares next to the cure): 0, 4, 11, 14 and most others.
-- **N5b Stealth.** With STEALTH > 0 `movemonst` moves only STEALTH_AWAKE monsters (monster.py:1665-1680); a floor
-  stealth scroll read at a boundary freezes never-moved guardians (labs/speed-4/leg7/sandbox/stealth.py) but also
-  Lucifer on the cure. **Map 0 is closed (rev 9):** its cure (64,9) has FOUR neighbours, urchin (63,8), naga
-  (64,8), silver dragon (63,9) and a demon prince (65,9) that walks through walls; a lure BFS (depth 3, 402
-  states, labs/speed-5/scripts/a3lure.py) finds no sequence that moves Lucifer and leaves all four unmoved.
-- **N6 What draws.** Prompt answers (read, rub, drink, door `o`), confused move keys (`rnd(30)` each, maybe
-  `rund(9)`, player.py:605-607), casts at TS 0, Zs (landing + new level), your swings and kills (level-ups,
-  drops), monster attacks. No draw: monster movement, walks, stays, UI keys, unconfused bumps, swings and casts
-  under the stop (monster.py:1223, spell.py:843); a failed `cstp` = an untargeted `cmle`. **Under a confused stop
-  the draw state depends only on the COUNT of confused move keys**: every recast and every confused walk is an exact
-  DP over (square, TS, key count) (labs/speed-4/leg8/walk.py; the record's cure boundary worked at 1 of 19 counts).
-- **N7 Floor prompts never run under the stop** (object.py:288-290); drop/quaff/read are refused there
-  (ularn.py:392-438). At a boundary the prompt runs, then `movemonst`: a floor potion or gold costs 0 turns, a
-  pack potion 1, a pad 2. Shaft prompts are floor prompts: under the stop only Zs change level, but **at a town
-  boundary the shaft `c` re-enters V1 on a random square for 0 turns** (object.py:619-623; 42411260).
-- **N8 Pad** 25% a new level of index >= 4 (dungeon.py:647-650). **N9 stp sources:** book, genie, CL100, wizard.
-- **N10 Monster window** x+-5, y+-3 (monster.py:1617-1620); Lucifer walks through walls. V-levels use
-  makemonst(12), ids 47-56: the spirit naga is the only volcano confuser; one attack at HP 37 confuses and leaves
-  you alive 8.3%. A naga next to you at any boundary attacks before the recast: 0-turn confusion (record 6).
-  The blow depends on your square. Under the stop a move into a monster is silent: it locates invisible Lucifer.
-- **N11 Read knob:** ignore the book, burn c turns: a fresh 1/29 read per count of draw-making burners (2-5 kinds
-  with a monster adjacent). **N12** Unconfused, the Z chain is fixed; a boundary's recast and child chain depend
-  only on (k, d), d = draws there (door `o` d=1): stopeval.py settles a stop. **N13** Z needs CL >= 10 (player.py:36).
-- **N14 Before the kill (rev 9 correction).** CL1 Rambo has 0 SP and dies to any blow: with no item prompt on the
-  way nothing draws from the V1 arrival to the swing (walkkill.py). But a draw-making prompt on the approach (a
-  book read: rnd(29)+rnd(10)) re-rolls the swing AND teaches the spell before the kill: **family R (read-first),
-  t_stop = t_kill** (the cast right after the kill is free). Sandbox (experiments/round8/bookfirst2.py, 50k V1
-  arrivals): dragon-only next to the arrival 3.5%; book 1 step away with a dragon-only next to the BOOK and nothing
-  next to the arrival 1.2e-4, 2 steps 3.4e-4; same dragon next to both 1.4e-4 / 1.8e-4. vs plain kill + book
-  within a step ~1.4e-3: R adds ~10-30% to the t<=4 yield. Not in any scanner (scan.one waits, walkkill ignores).
-- **N15 Town (rev 9).** Town has no monsters, items or gold under the stop: every town boundary is safe, a town
-  recast (SP 1, offs.py bump offsets) + a Z beam (townbeam.py) reaches home from ANY town arrival. But a stop
-  whose fixed Z1 goes to town lives on ONE draw line (k Zs + recasts merge, ~16 units before rock death); its only
-  exits are shaft `c` re-entries to random V1 squares (42411260: all died or failed). Doors: walk through.
-- Kept: confusion does not wear off under the stop; `stp` lasts `rnd(20)+2CL`, 1 SP; a cast under the stop is
-  refused but costs the SP; failed casts at TS 0 cost SP and a turn. Volcano Z: `rnd(4)+level-2`, below V1 =
-  town (dungeon_obj.py:518-525); 2/151 death in rock per Z. Dragons (special 3) breathe >= 26 at AC 0: a dragon
-  next to the cure kills at the cure boundary unless lured off (records 6, 5).
+## 4. Floors by route family (s = town steps >= 1; d = steps; c = burners; f = failed casts before the stop)
+| Family | Pre-stop chain | Stop turn | Floor | Seen |
+|---|---|---|---|---|
+| K: kill drops the book under you (red/platinum only) | s + 1 swing + c + f | t_stop | 2 | t2 kill x6 (no stp read); stop t4 55404287 |
+| K+d: the drop is a step away | s + 1 + d | t_stop | 3 | 16887484 (t5, record 5) |
+| R / R': read-first / ignore-then-kill on a floor book | s + 1 + 1 + f | t_stop | 3 | 77732926 (t4, record 4) |
+| lamp-R: rub a lamp a step away (genie stp 18%) | s + 1 + 1 | t_stop | 3 | none |
+| H: `has` first, then stp from a 2nd source | t2 K for `has` | t_stop | 3 | 63884086 (`has` at t3, stp t4) |
+| pad / store / potion before the stop | + 1-8 | | >= 3 | records 36, 17 |
+Remainders (U unconfused, N/N' naga, B floor confusion, heroism) all cost 0 turns: they add no turns, only odds.
+**Seeds:** 63884086 = 4 (U + heroism); 77732926 = 4 (R + naga N'); 16887484 = 5; 7570577 = 6. **t3 near misses, all
+dead fixed rolls:** 51830632, 55170482, 55632340, 54757155, 59720233 (t2 read, swing misses). **Rate:** ~1 t4 stop per
+10-20M seeds; trees of 3-50 nodes; 2 of ~8 t4 trees finished at 4. No t3 stop yet in any scan.
 
-## 4. Floors by route family (t_kill >= 2; d = paid steps; c = N11 burners; f = failed casts before the stop)
+## 5. Attacks for play round 12, ranked (self-contained briefs)
+**A1. Scan for a stop by t3 and work up every hit (the only way to beat 4).** bp6 (labs/speed-5/scripts, TMAX 4,
+MAXD 2: K, K+d, K+c, K+f, s <= 2) and bpr (R/R', shaft <= 2) on unclaimed ranges (speed-5 had 80M-90M; speed-4
+10M-40M). Cheap prefilter (code fact, §2 L1): a K row needs a RED or PLATINUM dragon that is next to the arrival
+after its monster phase (monster moves draw nothing, so the opening is exact); an R row needs a floor book within 1
+step with nobody adjacent and any CL >= 10 kind (not xvart/green dragon) in the window. On a hit: zalone, hub.py
+(never drop a Z1-in-town stop), stopeval2 TMAX 3, potscan for confusion AND heroism/increase ability, endg.py lures,
+climb.py, hw.py, `g`. Expect ~1 t3 stop per 100M+ seeds and ~1 tree in 3-4 that finishes: a multi-round grind.
+**A2. lamp-R at t3 (new family, untested).** labs/speed-5/scripts/lampplay.py with TMAX 4 on lampscan rows whose lamp
+is 1 step from an arrival at t1-t2 (shaft <= 2): step onto it (t2-t3), rub (free; genie 18% gives `stp` by name vs a
+book's 1/29; upset 10% kills at HP 1), then a CL >= 10 kind steps in and one swing (4/71, bronze 10.4%) at t3, `cstp`
+(16%). Lamp on V1 ~5.8%; gate: an arrival with a lamp one step away and a mover in the window. Rare but ~6x the read.
+**A3. Re-check the five t3 near misses with the narrowed L1.** For each of 51830632, 55170482, 55632340, 54757155,
+59720233: is there a different first action (wait, other swing target, R' instead of R) whose kill is by a CL >= 10
+kind at t3 with a fresh read or cast roll? Each fork is a different stream; look.py / probe.py, ~20 forks a seed.
+Low odds; a working cast at t3 there is an instant t3 stop.
+**A4. Spend no more on t4 trees** (77732926, 55404287, 76488987 and kin): a t4 stop can only tie the record.
 
-| Family | Confusion from | Win turn | Floor |
-|---|---|---|---|
-| U: unconfused, fixed chain | none | t_stop = t_kill + d(book) + c + f | 2 (a lottery; V5 map fixed, N5) |
-| N: naga blow before the stop | blow, 0 turns | t_stop | 2 (~1/400 a seed) |
-| N': naga blow at a boundary (record 6) | blow, 0 turns (N10) | t_stop | 2 (before first V5, N5) |
-| **B: floor confusion potion at a boundary (record 5)** | potion, 0 turns (N7) | t_stop | 2 (before first V5, N5) |
-| R: read-first, then any of U/N/N'/B | as that family | t_stop = t_kill + f | 3 (arrival is item-free) |
-| P: floor confusion potion before the stop | potion at its prompt | t_kill + d(potion) + d(book) | 3 |
-| S: store potion bought at a boundary | pack potion, 1 turn | t_stop + 1 | 3 |
-| B': pad at a boundary | LSD, drop + stay | t_stop + 2 | 4 |
-| D: the pad recipe (records 17, 36) | LSD | t_kill + gold + pad + off + drop + stay + book | 8 |
-
-**Beating 5 needs U/N/N'/B/R with t_stop <= 4 (S: <= 3).** **Seeds:** 16887484 = 5 (met). **16780459 >= 6** (t4
-stop, map 0 closed). **42411260 >= 5** (t4 stop, Z1 in town). 7570577 = 6. 23665472 >= 5 (t5 stop). **>= 5 (stp by t4,
-casts fail):** 24718720, 25296963, 46584508, 20832850, 51066113 (genie). **Rate:** t_stop <= 4: 2 in ~35M seeds, dead.
-
-## 5. Attacks for play round 9, ranked (self-contained briefs)
-
-**A1. Keep the t_stop <= 4 scans running, all on bp5, with an early L5 gate.** speed-5's bp5 (labs/speed-5/scripts/
-bp5.py FIRST LAST 3 5, keeper bp4keep.sh; 53M-60M in progress) is ~2x speed-4's bp4 (two bp4 processes still on
-36M-38M via labs/speed-4/leg7/keep.sh): move those to bp5 on fresh ranges (claim 60M+ in the NOTES first; 4 cores,
-keep <= 4 scan processes). On a hit, in order: zalone.py SEED KEYS 14 (Z1 in town = N15, near dead: one
-hub2.py check, then drop); stopeval.py SEED KEYS OUT 4 60 4 (need confusion before the first V5 or map 6/12/13);
-then the record's endgame (labs/speed-4/NOTES.md: v5id, lure.py + offs.py lures, walk.py DP to the cure, offs ANS=t
-cure boundary, climb.py, town recast, townbeam.py, stays, g). Gate: ~1 finishable t4 stop per ~40-60M seeds.
-
-**A2. Read-first (family R) in the scanner: +10-30% t<=4 stops for little cost.** In bp5's opening, when a
-'book' is visible within 1-2 steps of the V1 arrival and a red/platinum dragon is the ONLY monster next to the
-book square (or next to both you and the book), fork: walk there, answer `r` (the read is free and shows the
-spell), then swing. A stp read + kill gives t_stop = t_kill (cast at once: free). The read also re-rolls the swing
-(new 4/71) and may add INT (rnd(10)==4: cast 4/18 not 3/18). Cost: one fork per visible book on close seeds.
-Verify first on any seed whose arrival shows a book next to a dragon (in-game forks only, no sandbox state).
-
-**A3. Re-mine near misses for a 0-turn confusion BEFORE the first cast (N6 + N10).** On 24718720, 25296963,
-46584508, 20832850 (stp read by t4, casts fail): if a spirit naga can stand next to you at the read square's
-boundary (blow = confusion, 8.3% survive at HP 37), free confused wall bumps before `cstp` steer the cast (as at
-every recast). Check with look.py / probe.py forks: monsters within reach at the read turn, a wall next to you.
-Cheap (4 seeds, ~10 forks each); low odds; any success is a t4 stop with confusion before V5 = A1's endgame.
-
-## 6. Open: L5 yield per t_stop <= 5 stop (1 of 3: 16887484 yes; 16780459, 42411260 no).
-## History of bound changes
-- Round 0: bound 2, proven three ways (`bound-*.md`). Rounds 1-5: 2 kept; unbounded seed space (header.py:35);
-  records 36 -> 17 -> 9 -> 8; t2 opening seen (5108723). Rev 6-7: 2 kept; record 6 (7570577); N5, N6, N11-N13.
-- Rev 8: 2 kept. Stealth (N5b); L1-L4 at t4 (16780459); B before V5 at t5 (16887484); N14; read-cast window.
-- Rev 9 (after play round 8, this file): **2 kept, neither lowered nor raised.** Record 6 -> 5 (16887484, B at
-  t5). Town-boundary shaft = P2/N7. t2 anatomy (arrival item-free: the book is the dragon's drop); bumps steer
-  casts, never reads. New: N15 (town line, free home leg), map 0 closed, family R (floor 3, +yield), L5 split.
+## 6. Open: a probability-0 link for t2 (none known); the t3 rate. History of the bound:
+- Round 0: bound 2 (`bound-*.md`). Rev 1-9: 2 kept; records 36 -> 17 -> 9 -> 8 -> 6 -> 5; N5-N15; family R.
+- Rev 10 (round 9): 2 kept. Shift lemma (55404287 = L1-L4 two town steps from t2); N14 corrected; family R'; L5(c).
+- Rev 11 (round 10): 2 kept. L5(b) claimed confusion REQUIRED; L1 widened to 7 of 9 kinds; `rmst` in the lemma.
+- Rev 12 (round 11, this file): **2 kept, neither lowered nor raised.** Record 4 twice. Broken and fixed: L5(b)
+  (confusion not required, 63884086), L5(d) (SP >= lures + 1), L1 (rev 11's widening wrong for K: only red and
+  platinum dragons drop; dropkinds.py), Z rock 2/151 not 3/151. Added: the t <= 3 enumeration, lamp-R, H, haste
+  note confirmed. None of these touches P1-P6.

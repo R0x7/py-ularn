@@ -542,37 +542,41 @@ played for real. Every record below replays from its seed to the same win.
 
 | Goal | Record | Class, seed |
 |---|---|---|
-| Speed | **5 turns** | Rambo, 16887484 |
+| Speed | **4 turns** | Rambo, 63884086 |
 | Score | **115,183,302,559** | Rogue, 14 |
 
-### Speed: 5 turns
+### Speed: 4 turns
 
 The clock only moves at the end of an action, and not at all while Time
 Stop runs. So the route spends its few turns getting Time Stop, then plays
-everything else with the clock stopped.
+everything else with the clock stopped. Two lines found 4-turn wins on
+different seeds in the same round; this is seed 63884086.
 
-1. **One swing for level 12** (turns 1-4). Rambo's lance of death kills any
-   non-demon in one hit. Seed 16887484 puts the volcano shaft a few steps
-   from the start and a red dragon in reach on volcano level V1. It dies at
-   turn 4. Level 12 unlocks the innate teleport (`Z`) and is high enough
-   to cast Time Stop.
-2. **Read the dropped book** (turn 5). The dragon drops a spell book one
-   step away: step on, read Time Stop, cast it. The clock never moves again.
-3. **Recast at the edge.** Each time the stop is about to run out, cast it
-   again. At that moment a floor prompt costs nothing, so the route drinks a
-   potion of confusion lying on V2.
-4. **Steered teleports.** A confused walk into a wall costs no turn but uses
-   up a random number, so wall bumps re-roll where the next `Z` lands. The
-   route steers its way to a known V5 map, lures the invisible Lucifer off
-   the cure three times, walks onto it, and teleports back to town.
-5. **Home.** Walk home with the cure: won at turn 5.
+1. **Two swings, one book** (turns 1-4). Rambo's lance of death kills any
+   non-demon in one hit. The volcano shaft is a few steps from the start.
+   On volcano level V1 a red dragon dies at turn 3, on top of a spell
+   book, and a purple worm next. That is level 13 (the innate teleport
+   `Z`). Read the book: Time Stop. Cast it at turn 4. The clock never moves
+   again.
+2. **Recast at the edge.** Each time the stop is about to run out, cast it
+   again. At that moment a floor prompt costs nothing. On V2 the route
+   drinks a potion of heroism lying there, which lifts intelligence, so
+   each recast works 74% of the time instead of 16%.
+3. **Steer by counting teleports.** How many `Z`s come before each recast
+   decides where the route lands and what the next rolls are. A search
+   over those counts builds V5 as a known map with an empty pocket by the
+   cure.
+4. **Lure Lucifer off the cure.** Two waits and recasts next to the pocket
+   pull the invisible Lucifer two squares away. Walk onto the cure and pick
+   it up at the next edge.
+5. **Back up and home.** A fixed chain of `Z`s climbs to town, two more
+   land near home, and a short walk ends the game: won at turn 4.
 
 The record went 178, 70, 56, 52, 36 (haste from a drug dealer), 17, 9 (Time
-Stop), 8, 6 and 5. Most gains came from scanning millions of seeds for one
-with an early kill and a book in reach. A proof in
+Stop), 8, 6, 5 and 4. Most gains came from scanning tens of millions of seeds
+for one with an early kill and a book in reach. A proof in
 [swarm/floor/FLOOR.md](swarm/floor/FLOOR.md) shows that no win can take
-fewer than **2 turns**. Beating 5 needs Time Stop by turn 4, and the scans
-find such a seed about once in 20 million.
+fewer than **2 turns**. Beating 4 needs Time Stop by turn 3.
 
 ### Score: 115 billion
 

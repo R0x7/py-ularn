@@ -191,3 +191,96 @@ No new record (line and swarm stay at 6).  Angle A2 (zero-turn knobs before the 
 - More near misses at MAXD 3 TMAX 5: 46584508 (stp at t3, casts fail by t4), 51066113 (a brass lamp at t4: the
   genie names stp, cast fails).  Scanned in leg 8: 22M-30M and 40M-52.9M (~19M seeds incl. ~2M at TMAX 6): one t4
   stop (42411260, dead), no other stop by t4.  Yield now ~1 t4 stop per ~20M seeds, and that one was dead.
+
+## Leg 9 (angle A2: read-first, family R, in the scanner)
+- **Loop order kills the sandbox's R condition.** ularn.py:690-701 runs lookforobject (the floor prompt), THEN
+  movemonst, then your key.  Step onto a book: the read runs, then every monster next to you hits (CL1 Rambo, 1 HP:
+  death).  So "a dragon is the only monster next to the book square" (FLOOR N14, bookfirst2.py) is a DEATH, seen in
+  play 13 times (e.g. 56078910: platinum dragon at (12,4) next to the book (13,5), dead after the read).  The live R
+  case is a dragon 2 squares off that steps next to you in the movemonst after the read (or while you wait on the
+  book).  Same for K: a monster next to the arrival after positionplayer hits at the arrival's movemonst.
+- **Waits with nobody next to you draw nothing**, so a book's read is one fixed draw per (seed, book) whatever path
+  or wait count reaches it (60007576 bal at w=0,1,2; 60109198 stp from 4 paths).
+- **New family R' (kill ON the book):** step onto the book, ignore it ('i', again at each re-prompt), swing with the
+  plain stream; the dragon's drop cannot land on the book square (createitem wants a square with no item), so the
+  book is still under you and re-prompts at the next loop top: 'r' and cstp are both free, t_stop = t_kill.  This is
+  K with a certain book under you (K: drop is a book under you ~1.35%).  Seen: 56023465 `kih` CL12 t4, 56028324
+  `lik` CL13 t4, 56048246 `kiy` CL10 t4 (reads lit/cld/cre, no stop).  R and R' are independent tries per book.
+- **Forks of forks do not work** with the lab session: the game runs on a thread and os.fork copies only the caller,
+  and the child's engine is already played.  Every branch must fork from the never-played parent and replay its
+  path (bpr.at).  My first bpr version branched inside children: its swing results were silently empty.
+- Scripts (labs/speed-5/scripts): bpr.py (R + R' alone), bp6.py (bp5 rows + R rows; `bp6.py same` = bp5 rows on
+  53.00M-53.02M), rhits.py (summary), rrestart.sh/rkeep.sh (bpr rescan of 22M-56M at MAXD 2), bp4restart.sh now
+  1 bp6 (55.6M on, then 56-59, 70-79: claimed 70M-80M).  bp6 costs ~+15% user time over bp5.
+- Rates (~0.5M seeds): ~150 book reads, 17 R swings (2 kills, CL < 10), 12 R' swings (3 kills on 56.0-56.08M),
+  13 deaths on the read, 3 stp reads at t3 with no monster by t4 (55170482, 55632340: dead, the cast needs CL >= 9).
+  R + R' look like +20-40% on K's t4-stop yield (~1/20M seeds): not a game changer.  No record this leg.
+- R' is correlated with K, not independent: nothing draws between the V1 arrival and the first swing, so the R'
+  swing hits iff a K swing at the same monster kind would.  R' turns some K kills into kills with a certain book
+  under you (+1 step); R's swing (after the read's draws) is the only fresh roll.  Later data (r_55, ~0.4M seeds):
+  R 17 swings / 5 kills (CL < 10), R' 17 swings / 0 kills.
+- The bp5 scan (speed-5's range 55M) found **55404287, a t4 stop** (`nulcb`, red dragon at t4, drop = book under
+  you, c=0 read stp, cstp TS 41; Z1 V1, Z2 town).  speed-4 took it over at once; speed-5 did not duplicate it.
+
+## Leg 10 (angle A2: keep the t_stop <= 4 scans running, act on hits)
+No new record (5 stands).  bp6 scanned 59.2M-77.0M, the bpr rescan 51M-28M.
+- **New t4 stop 76488987 (bp6, speed-5's 76M range), near dead.**  `ykch`: a PURPLE WORM dies on V1 at t3 (15000
+  exp: CL12, but HP 5), its drop is a book one step away, `l` + c=0 read = stp at t4, cstp: TS 36, SP 12.  stopeval2
+  closed the tree at 14 nodes (no FOUND, nothing queued); first-V5 builds 3, 1, 10/18, 11/19, 17; no town landing.
+  potscan + drink over 72 node landings: one potion of CONFUSION (V5 (55,13)), but only inside a map-1 build.
+- **Map 1 is dead even with confusion**: the cure (57,7) has one open neighbour, (57,8), which holds an item; the
+  square after it, (57,9), holds a canned monster.  A Z landing needs a square with no item and no monster, so you
+  never land inside, and under the stop you cannot pass the monster.  Check the pocket's squares, not only the walls.
+- **The kill need not be a dragon**: purple worm (15000), green urchin (5000), gnome king (3000), bronze dragon (4000)
+  all give CL >= 10 from CL1.  Green dragon (2500) gives CL9: stp casts (needs CL*3+2 >= 29) but Z needs CL 10.
+- **Two adjacent monsters at a CL1 kill are death**: the survivor hits at the next monster phase (70258233: two
+  xvarts, kill one -> CL8, the other hits 25 > HP 24; 51830632: a 2nd green urchin steps in during the read's
+  monster phase and kills you after the failed cast).
+- **INT 3 is the hidden tax**: Rambo's stp cast works 22/23 x 3/18 = 16%; an R' kill at t3 with an stp read
+  (51830632) still died on the cast.  A CL1 stp reader has no burner (0 SP: cast() returns before any draw; the
+  door 'o' command is NULL without the enhanced interface), so an R swing is one fixed roll.
+- Ops: the leg-9 watcher matched R rows by the R' "ignore" kills (false hits); fixed.  The 2-process limit means
+  pausing the bpr rescan while stopeval2 runs and pausing bp6 for potscan/drink.  The whole hit workup took ~1.5 h:
+  zalone (1 min), stopeval2 (~45 min, 14 nodes), potscan (~10 min), drink (~10 min a potion).
+- **Second t4 stop 77937153 (bp6, 77M), dead.**  `bhhch`: a red dragon dies at t4 on a book (K with the book under
+  you), c=0 read stp, cstp TS 25 (short), SP 12, HP 35.  Z2 builds V5 = map 11/19; stopeval2 closes the tree at 3
+  nodes (builds 11/19, 14), no potion at any landing.  Two t4 stops in ~19M bp6 seeds (76M, 77M), both dead in
+  ~1 h each: the yield matches ~1 stop per 10-20M, and small trees (3-14 nodes) are the common case, unlike
+  55404287's rich one.  A stop's tree size is the second filter after zalone; most die there.
+- **FIRST FAMILY-R STOP: 77732926 (t4).**  `hh` + shaft + `l` onto a book at t3, read at CL1 = stp, a monster steps
+  next to you in the read's monster phase, `l` swing kills it at t4 (CL10), cstp works at once: TS 33, SP 6.  So
+  read-first is real in play (stp learned at CL1, cast right after the level-up kill).  But every Z lands in town;
+  hub.py's town-shaft re-entries give 3 V1 nodes (SP 5): stopeval2 on them was running at leg end.  Note that R's
+  kill came with SP 7 (CL10) vs 12-13 for a dragon kill: R stops are SP-poor.
+- Watcher bug: I piped it through `head -1`, which hid a second hit line (77732926 sat behind 77937153 for 20 min).
+  Read the whole output.
+- **77732926 has CONFUSED STOPS BEFORE V5 (leg-10 end):** from the town-shaft V1 node (28,7), Z1 lands on V3 and a
+  boundary next to a spirit naga confuses you: confused stop at t4, TS 25, SP 4, HP 1 (V3 (49,15)).  From the V1
+  node (3,4), a floor potion of confusion on V2 (16,8) drunk at a boundary: confused, HP 6, SP 4 (that cstp failed;
+  the free-bump count line should fix it).  V5 is unbuilt in both, so the build is steerable.  The town line
+  (hub.py) turned an "all Zs land in town" stop into live V1 nodes: never drop a Z1-in-town stop before hub.py.
+  The SP budget (4) and HP (1-6) are now the binding constraints, not the map.
+
+## Leg 11 (angle A2: judge 63884086's walk-in builds) -- NEW SWARM RECORD 4
+**Verified 4-turn win** (Rambo seed 63884086, game labs/speed-5-w4, swarm/records/speed-5.json): no confusion anywhere.
+- se_638b (speed-4's stopeval2 continuation) only re-did se_638's nodes (same chains, same order: a restarted
+  stopeval2 has no cross-run dedupe); stopped per the angle.  Its nodes 25 (map 12), 14 (map 6), 22 ([5,13]) =
+  se_638 nodes 39, 23, 36.  potscan over them and their 17 post-build children: no confusion potion.
+- peek on node 22: its Z7 lands on V5 (30,6), TS 28, and a 24-step walk reaches (44,6) beside the cure (44,5): map 13,
+  pocket empty except the invisible Lucifer ON the cure (a step onto it is blocked, its boundary kills: HP -195).
+- **The unlock: node 22 had drunk a potion of heroism (V2 (4,11), at a boundary, 0 turns): INT 3 -> 14, so every
+  recast works 22/23 x 14/18 = 74%.**  Then the plain endgame worked first try (labs/speed-5/h11/endg.py, climb.py):
+  ZZZZZZZ + walk to (41,5), boundary + cstp = lure 1; stay, boundary + cstp = lure 2 (Lucifer (44,5)->(43,5)->(42,5));
+  walk j n l u k through the door (42,7) onto the cure, stays, `t`, cstp (TS 40, SP 4, HP 1); ZZZZZ -> V2 (18,9)
+  boundary + cstp; ZZZZ -> town (17,13) boundary + cstp (SP 2); ZZ taxi -> (48,5), walk uullllll onto home (56,3),
+  28 stays, `g`: won at gtime 4 (5 recasts in a row, all worked).
+- **FLOOR L5(b) is wrong in practice: confusion is not required.**  Under an unconfused stop nothing draws on walks,
+  stays or monster moves, so the cast roll at a boundary depends only on the Z count before it (and prompts/attacks)
+  -- but the Z count IS a free choice (k = 0..TS at every boundary, each landing a different square), and the climb's
+  plain Z chain from V5 often reaches V2/V1/town (rnd(4)+level-2; town from V1 1/4).  Best-first on level with
+  boundaries only at landings with no monster within 1: town reached with SP 2 to spare (80 town landings with home
+  within TS).  At INT 3 (16%) the same search needs ~5x more tries per boundary: harder, not impossible.
+- An INT boost (potion of heroism: only INT counts for the cast roll) is worth as much as a
+  confusion source: potscan rows for heroism matter.  HP 1 does not matter if no boundary is next to an awake monster.
+- Z kills: oteleport(err) puts you in solid rock 3/151 per Z (seen from (41,5) on V5): check every Z landing.
+- To beat 4: a working stop at t <= 3.  bp6 now runs TMAX 4 MAXD 2 (t_stop <= 3 only).  No t3 stop exists yet.

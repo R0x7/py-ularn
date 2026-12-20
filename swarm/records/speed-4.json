@@ -2,50 +2,45 @@
  "line": "speed-4",
  "goal": "speed",
  "class": "Rambo",
- "seed": 16887484,
- "turns": 5,
- "score": 54169,
- "keys": "kc..ljrcstpZZuuulllllllllllllllllll......dhhcstphZZhhhZhhhhZhhhhl.....................cstpj...................................cstpkkkkkkkhhhh.......................cstphhhhhhhhhhhhhhhhhhhhhjhhhjhhjjhhhnhhlhhjuh..........................tcstpZjjjjjjjZjjjZlllZhhhhhhhhhhZjjjjjjjjZllllllllllllllllllllllll..cstpllZZZbhb...................................g",
+ "seed": 77732926,
+ "turns": 4,
+ "score": 43975,
+ "keys": "hhclrlcstpZZZnlllll........................ccstpZnlllnbjjbyhhbhhhhhh...cstphhhZhZZhhhhhhhhhhhhhhhhhhhhhhhhhhhZjjjjjjjjjj......cstpbbbbbbbbbbbbbbbb................cstphkyhhhhkkkkk..............................tcstphhZZhZjZllZjZZhhZZZZhhhhhkhhjhhhhbn.....g",
  "rewinds": 0,
- "game": "labs/speed-4-t5",
+ "game": "labs/speed-4-r777",
  "how": [
-  "kc..l: lance kill of a red dragon on V1 at t4 (CL12); j onto the book, r reads stp, cstp works: Time Stop at t5 (TS 30, SP 8).",
-  "Under the unconfused stop ZZ (V2) and a walk onto a floor potion of confusion (27,11); d at the boundary (0 turns) confuses you (HP 35); 2 free confused wall bumps + cstp work (TS 33, SP 7). V5 still unbuilt.",
-  "Steered Zs hZZhhhZ make V5 canned map 13; hhhhZ + hhhhl to (41,8) beside the cure pocket; lures 1-2 (stays + cstp) pull the invisible Lucifer off the cure (44,5) onto the door (42,7); a confused k-walk to (41,4), 4 bump offsets + stays, lure 3 (cstp, TS 41) moves him to (42,6).",
-  "Confused walk (exact DP: draws depend only on the key count) down x41, through the door (42,7) (passable under the stop), (43,7), (44,6) onto the cure (44,5); 26 stays, t takes it at the boundary, cstp works (TS 25, SP 3).",
-  "Climb ZjjjjjjjZjjjZlllZhhhhhhhhhhZjjjjjjjjZ to town (65,14, TS 13); 24 edge keys + stays, cstp in town (TS 42, SP 2); llZZZbhb onto home (31,12), 35 stays to the boundary, g: won at gtime 5."
+  "hhclrlc: lance kill on V1 at t4 (CL10) with a book; r reads stp; cstp: Time Stop at t4 (speed-5 h10 family R tree, FOUND row 1 of labs/speed-5/h10/found_777.jsonl).",
+  "Under the stop ZZZ + walks and recasts (stopeval2 node) to V3 (49,15): at a boundary a spirit naga's blow CONFUSES you (HP 1, 0 turns); cstp works (TS 25, SP 4). V5 still unbuilt.",
+  "Confused hhhZhZZ builds V5 = canned map 6 (v5id.py); Z to (23,9). A random monster sat ON the cure (24,7) (dead-end pocket, one open neighbour (24,8)); two lures from (22,10) (bump offsets j*10, b*16 steer each cstp) move it (24,7)->(24,8)->(23,9).",
+  "Confused walk hkyhhhhk onto the cure (24,7) (TS 31); kkkk offset + stays; t takes it at the boundary (the monster steps next to you, no hit); cstp works (TS 32, SP 1).",
+  "Climb hhZZhZjZllZ (V5..V1 -> town (8,14), TS 25); jZZhhZZZZ + confused walk to home (52,3) (beam labs/speed-4/leg11/hw.py) with TS 5 left; 5 stays to the boundary, g: won at gtime 4 without a town recast."
  ],
  "verify": {
-  "actions": 11,
-  "keys": 352,
+  "actions": 4,
+  "keys": 254,
   "mismatch": null,
   "meta": {
    "rewinds": 0,
    "discarded_actions": 0,
    "marks": {
-    "confstop": 1,
-    "v5m13": 2,
-    "lure1": 4,
-    "lure2": 5,
-    "lure3": 7,
-    "cure": 8,
-    "town": 9,
-    "home": 10
+    "cstop": 2,
+    "cure": 3,
+    "precl": 3
    }
   },
   "new_game": {
-   "seed": 16887484,
+   "seed": 77732926,
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 5,
+  "turns": 4,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 54169,
-   "seed": 16887484,
+   "score": 43975,
+   "seed": 77732926,
    "character_class": "Rambo",
    "difficulty": 0,
    "dungeon_level": "H",
@@ -53,15 +48,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 5,
+   "turns": 4,
    "mobuls_left": 399,
-   "character_level": 12,
-   "experience": 14000,
+   "character_level": 10,
+   "experience": 4000,
    "has_cure": false
   },
   "score": {
-   "now": 32076,
-   "if_won": 54169
+   "now": 21989,
+   "if_won": 43975
   }
  }
 }

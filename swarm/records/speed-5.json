@@ -2,48 +2,47 @@
  "line": "speed-5",
  "goal": "speed",
  "class": "Rambo",
- "seed": 7570577,
- "turns": 6,
- "score": 65173,
- "keys": "yyyychicmlehrcstpZZZZZZZZjjnlllu.............jhhcstphhhhhhhhZhhhhhhhhhhhhhhZhhhZhZhhhhhhhhhhhZlllllllllllkkkkkk..................cstpkkkkk.............................................cstpkkkZZjjjjj........................................cstpjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjZykkkkkk.............................tcstphZhhhZjZkZZlZjjjjjjjjjjjjjjjjZhhb..................g",
+ "seed": 63884086,
+ "turns": 4,
+ "score": 68975,
+ "keys": "jjcuikrcstpjjnbhhbbbbbhhhhhhyyyyykyyyhyy...........icstpZZZnllllnjjjbhyhbhhhhhhhhhhybhhhyuy..cstpZZhhh..............................icstpZhhhhhhhhhhbhhhhhhykkk..................dcstpZZZZyyhhyyhyhhy....................cstpZZZZZZZkkyyulllllllllllnjjj........cstp....................................cstpjnluk...............................tcstpZZZZZ...................................cstpZZZZ.....................................cstpZZuullllll............................g",
  "rewinds": 0,
- "game": "labs/speed-5-m12 (forked from speed-5-c, itself forked from speed-5-w at action 3)",
+ "game": "labs/speed-5-w4",
  "how": [
-  "yyyy c h: lance kill of a platinum dragon on V1 at t5 (CL13) with a book under you; i (ignore the prompt), cmleh (one burner turn), r reads stp at t6 (FLOOR N11); cstp works at once: Time Stop at t6 (TS 28, SP 11, HP 35).",
-  "Under that unconfused stop: 8 Zs (V1 V1 V1 V2 V2 V1 V3 V4; the fixed chain first meets V5 at Z9), jjnlllu + stays next to a spirit naga (59,10) on V4: at the boundary its blow confuses you (HP 9, 0 turns, family N'), V5 still unbuilt.",
-  "Confused wall bumps at TS 0 (jhh, free, each draws) steer the recast: cstp works, TS 44, t6.  Bump/Z descent hhhhhhhhZhhhhhhhhhhhhhhZhhhZ makes V5 canned map 12 (identified by unioning walls seen on probe Zs: v5id.py).",
-  "Map 12: Z to the corridor (13,4), walk to (18,4); lures 1-2 there (bump offsets before the stays pick a working recast) move Lucifer off the cure; a third lure at (16,9) pulls a red dragon from (16,7) (next to the cure) to (16,8); Z to (16,7), y onto the cure (15,6), 6 bumps + 29 stays, t takes it at the boundary, cstp works (TS 37, SP 6).",
-  "Climb hZhhhZjZkZZlZ (V5..V1, town (12,13)), Z to (41,10), hhb onto home (40,10), 18 stays to the boundary, g: won at gtime 6."
+  "jjc + u: lance kill of a red dragon on V1 (53,5) at t3 (CL12) on a book; i ignores it, k kills a purple worm (CL13), r reads stp at t4, cstp works: Time Stop at t4 (TS 40, SP 12, INT 3). (Seed from speed-4's bp5 scan; tree from its stopeval2 run, node 36 = se_638b node 22.)",
+  "Unconfused stop tree, every boundary + cstp free: ignore boundaries on V1/V4/V3, then a floor potion of HEROISM on V2 (4,11) drunk at a boundary (INT 3 -> 14: each recast now 22/23 x 14/18 = 74%), a boundary next to a green dragon leaves HP 1 (SP 7, TS 35); the next Z chain builds V5 at Z7 = canned map 13 with an empty cure pocket.",
+  "ZZZZZZZ to V5 (30,6), walk to (41,5); two plain lures there (stays + cstp) pull the invisible Lucifer off the cure (44,5) two squares west; walk j n l u k through the door (42,7) onto the cure; 31 stays, t takes it at the boundary, cstp works (TS 40, SP 4).",
+  "Climb with no confusion: the cure position's fixed Z chain reaches V2 (18,9) at Z5: boundary + cstp (TS 41, SP 3); ZZZZ lands in town (17,13): boundary + cstp (TS 38, SP 2). Under an unconfused stop each recast is one fixed roll; choices are only the Z count before each boundary (h11/climb.py, best-first).",
+  "Town: ZZ taxi to (48,5), walk uullllll onto home (56,3), 28 stays to the boundary, g: won at gtime 4 (verify: 4 turns, 6 actions, 0 rewinds)."
  ],
  "verify": {
-  "actions": 14,
-  "keys": 366,
+  "actions": 6,
+  "keys": 469,
   "mismatch": null,
   "meta": {
    "rewinds": 0,
    "discarded_actions": 0,
    "marks": {
-    "stop6": 1,
-    "cstop": 3,
-    "lure1": 6,
-    "lure2": 7,
-    "lure3": 9,
-    "cure6": 11
+    "stop4": 1,
+    "node22": 2,
+    "lure1": 3,
+    "lure2": 4,
+    "cure": 5
    }
   },
   "new_game": {
-   "seed": 7570577,
+   "seed": 63884086,
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 6,
+  "turns": 4,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 65173,
-   "seed": 7570577,
+   "score": 68975,
+   "seed": 63884086,
    "character_class": "Rambo",
    "difficulty": 0,
    "dungeon_level": "H",
@@ -51,15 +50,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 6,
+   "turns": 4,
    "mobuls_left": 399,
    "character_level": 13,
-   "experience": 25000,
+   "experience": 29000,
    "has_cure": false
   },
   "score": {
-   "now": 43078,
-   "if_won": 65173
+   "now": 46989,
+   "if_won": 68975
   }
  }
 }

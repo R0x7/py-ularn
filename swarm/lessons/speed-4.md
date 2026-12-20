@@ -204,3 +204,86 @@ labs/speed-4-t5, swarm/records/speed-4.json + speed-4.log.jsonl.  Finished from 
 - Plain climb.py arrivals were all at (65,14) with TS <= 13 (34 squares from home): don't hunt landings with V1 bumps
   (slow, ~100 s a depth); recast in town instead.
 - Scans restarted with TMAX 5 (only t_stop <= 4 can beat 5): restart.sh now runs `bp4.py FIRST LAST 4 5`.
+
+## Leg 9
+No new record (5 stands).  Scans moved to bp5 (speed-4 owns 60M-70M; 60M-63M done, no stop by t4).
+- **Hit 55404287 (speed-5's 55M range): a t4 stop** (`nulcbrcstp`: shaft at 3, a red dragon dies on V1 at t4 on a
+  book, read = stp, cast works; TS 41 SP 11 HP 33).  Z1 stays on V1, Z2 goes to town, so the root chain never
+  reaches V5, but the stop tree is rich: V1 boundaries with door `o` and scroll `r` answers, and the town line's shaft
+  `c` (hub.py) give new V1 nodes.  First-V5 maps over distinct nodes: 10, 10, 8/16, 3, 4, 3, 17, 13, 12, 6.
+- **A good map is not enough: look inside the cure pocket first.**  The map-13 build here had a potion of confusion
+  on V5 (15,15), and tree13.py reached a confused stop at t4 (TS 42, SP 6, HP 5) and two lures.  But random monsters
+  sat in the cure pocket (one door): a spirit naga (43,4) and a platinum dragon (44,6) next to the cure, a naga at
+  (43,7).  **Smart monsters (intelligence > 10: nagas, dragons) do not move when a closed door cuts every path**
+  (smart_move finds no path and returns; valid_monst_move blocks closed doors), so no lure moves them, and every
+  pocket square is next to one of them.  The cure boundary died at all 12 arrival counts.  curemaps.py only knows
+  the canned '.' squares; a fork's Z landing in the pocket shows the real occupants (cheap: zland.py).
+- **Lucifer on map 13 needs only 2 lures**: from any (41,3..7) he steps (44,5)->(43,5); from (41,4..6) then ->(42,5),
+  two squares from the cure and off the door path.  (Under the stop he moves once per boundary, not per turn:
+  lure.py's per-turn plans do not apply.)
+- **Fast subtree search once V5 is built** (leg9/tree13.py): children = plain boundary + cstp after k = 0..14 Zs;
+  walk to a known floor potion by BFS on the canned map; drink at TS 0; then the free-bump count line + cstp.
+  ~10x faster than stopeval (which walks every square by forks and re-evaluates nodes with the same Z chain).
+- With HP 5 every boundary next to an awake monster is death; a naga hit (26-40 dmg) leaves 33-HP Rambo at 0-7.
+- `python3 -m pyularn.lab keys` stops at the first HP loss (stop_when_hurt): send the rest of the string after it.
+- Leg 9 ended with stopeval2 on the map-12 and map-6 nodes of 55404287 (labs/speed-4/leg9/se_m12m6.out).
+
+## Leg 10
+
+No new record (swarm 5).  Angle A1 (finish 55404287; new t4 stop found).
+- **55404287 map-12/6 subtrees are near dead.**  Every potion seen at a Z landing of the map-12 tree (leg10/potscan.py
+  lists them; leg10/drink.py walks there by BFS on the shown map and drinks at the boundary, forks only) is not
+  confusion: V5 (5,11) (34,13) (46,5) (55,13) (47,13) (35,10) strength, (4,15) gold detection, (14,7) giant
+  strength; V2 x4, V3 x2.  V5 (64,9) and V4 (42,8) kill at every boundary tried; V3 (60,4) has no walk.  Many of its
+  nodes are at HP 3 (a purple worm hit) with INT 4 (cstp works 4/18).  Map-6 node: Z6 lands IN the cure region
+  (23,5), nothing seen next to the cure, but a failed recast there kills (HP -212).  stopeval2 on it: 7 nodes in 2 h,
+  no FOUND; stopped to free the slot.
+- **Without confusion the climb is impossible in practice**: Z from V5 goes level-1 only 1/4 (5 ups needed); stairs
+  are floor prompts (one boundary = one SP + a 3/18-4/18 cast each).  Unconfused, nothing under the stop draws for
+  free: attacks (hitmonster returns under TIMESTOP), door opening ("Nothing can be moved"), quaff/read/drop all
+  refuse; only Z (moves you) and casts (SP) draw.  So L5 needs confusion (or a burner item), as FLOOR says.
+- **NEW t4 stop 63884086** (bp5, speed-4's 63M range): `jjcu` kills a red dragon at t3 (CL12) on V1 (53,5) on a
+  book; c=0 read gives `has`; `ikr` (ignore, kill the purple worm: CL13, HP 18, read at t4) gives stp; cstp: TS 40,
+  SP 12, INT 3.  Zalone: Z1 V3, Z2 V5 = map 0 (canned monsters at the cure: bad).  stopeval2 (leg10/se_638.*):
+  builds seen 0, 17, [0/12], 10, 19, **[6/14]** (nodes 13-18, V5 at Z1 (46,7); walking next to (34,5) shows no
+  potion there, so map 6, not 14).  The map-6 world: V5 potion (42,7) = dizziness, a book (41,6); bronze/silver
+  dragons and a naga around (44-47, 7-9).  A potion of CONFUSION lies on V5 (58,12) in a map-10 build (node 50,
+  k 9): drinking at the boundary kills (HP 18 -> -12).
+- Map 0 and map 12 differ only near the cures (0: (64,9) with canned monsters; 12: (15,6)), so the fit says [0, 12]
+  until you see one of the two cure rooms; 6 and 14 likewise (cure (24,7) vs (34,5)).
+- 63884086's first stopeval2 (40 nodes, ~6 h) ended with 0 FOUND and 447 queued children; builds include map 6
+  twice (nodes 13-18 at Z1; node 23 at Z7) and map 12 once (node 39 at Z2, no Z landing in the cure region), none
+  with a confusion source found.  A continuation runs (leg10/se_638b, roots = leg10/cont638.txt).
+- **66889443** (bp5_66, t4 stop `njc.hrcstp`, SP 6, Z2.. town): dead, none of 48 boundaries recasts.
+- Yield update: 3 t4 stops in the 60M-67M bp5 band so far (63884086, 66889443 here; 55404287 elsewhere); the
+  bottleneck is not the stop but L5(b): a free confusion before (or after a walk-in) build.  0 of ~60 evaluated
+  nodes over three t4 trees had one, against 1 of ~20 for 16887484 (the record).  The swarm should weigh trees by
+  their number of distinct pre-build levels and potions (potscan.py lists them in minutes) before a 6-hour stopeval2.
+
+## Leg 11
+
+**NEW RECORD 4** (verified: labs/speed-4/verify4.json; swarm/records/speed-4.json + speed-4.log.jsonl(.gz); game
+labs/speed-4-r777; old 5-turn record kept in labs/speed-4/record5_backup.*).  Seed 77732926 (Rambo, family R t4
+stop, speed-5's h10 tree), FOUND row 1 of labs/speed-5/h10/found_777.jsonl: V3 (49,15), a spirit naga's blow at a
+boundary confused us (HP 1, TS 25, SP 4).  speed-5 reached 4 the same evening on 63884086 (heroism, unconfused).
+- **Confusion does not tick down under the stop** (Confused 18 all the way from V3 to home).
+- v5id (DEP 3 K 16) from the confused stop found map 12 at `hZ` and map 6 at `hhhZhZZ` in 2 minutes.
+- **Map 6's cure (24,7) is a dead end** (only open neighbour (24,8), pocket x22-24 y8-11, door (21,9)); Lucifer
+  (34,5) is outside the x+-5 window, so no Lucifer lure.  But a RANDOM monster sat on the cure: a confused key into
+  it costs a tick and never moves you (hitmonster returns under the stop), and no string reaches (24,7).
+- **Any monster can be lured, asleep or not**: movemonst moves EVERY monster in the window when you are not
+  stealthed (monster.py:1665-1678; sleep only matters under stealth).  Two lures from (22,10) (distance >= 2 from
+  it each time) moved it (24,7)->(24,8)->(23,9); then walk past it under the stop onto the cure; at the cure
+  boundary it steps next to you (distance 2 -> 1): a monster that STEPS next to you does not hit in that move.
+- **A failed boundary cast costs a turn and gives every monster a second move**: the "boundary deaths" at (22,9),
+  (23,9) were the step-adjacent at the boundary followed by the blow after the failed cast.  With HP 1 only the
+  squares where some offset gives a working cast matter; offs.py (bump offsets before the stays) found one each time.
+- SP 4 was enough: lure, lure, cure = 3 casts; **no town recast**: the cure cast gave TS 32, the climb
+  `hhZZhZjZllZ` reached town (8,14) at TS 25, and a beam (leg11/hw.py, keys hjklyubnZ, one state per square, best
+  TS, W 60) found home (52,3) with TS 5 left after 24 keys; stays to the boundary, `g`.
+- Town beams: townbeam.py prunes every state with distance > TS, which kills all states before the first Z; walk.py
+  (one state per square, no width cap) is slow in town (2 min a depth); hw.py with Z in the keys found home in ~10 min.
+- Tools (labs/speed-4/leg11): look.py, cline.py (free count line + a probe key), lure6.py (short strings to target
+  squares + the boundary test), zland.py (MAPN env), hw.py (town beam to home), tz.py (slower beam).
+- Scans: leg11/keep.sh runs bp6 (family R too) at MAXD 3 **TMAX 4** (only a stop by t3 beats 4) on 38M-40M, then 30M-36M and 10M-20M after
+  the bp4 leftovers 36.905M-37M, 37.628M-38M.  60M-70M were scanned at TMAX 5: no stop by t3 there.

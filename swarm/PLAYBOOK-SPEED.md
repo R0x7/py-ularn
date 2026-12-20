@@ -1,14 +1,16 @@
 # SPEED playbook: win in the fewest game turns
 
-Record: **5 turns** (Rambo, seed 16887484; `records/speed-4.json`, route in
-its `how` field). Runner-up 6 (seed 7570577, `records/speed-5.json`). Proven
-floor: **2 turns** (`floor/FLOOR.md`). Everything since 17 turns comes from
-**Time Stop**: gtime does not move while TIMESTOP > 0, so get `stp` as early
-as possible (lance kill for CL9+, a dropped book read at once) and recast it
-at each boundary. Floor prompts at a boundary are free (drink confusion, pick
-up the cure); confused wall bumps re-roll `Z`. To beat 5 you need a stop by
-turn 4: scan seeds with `labs/speed-5/scripts/bp5.py` (about one t4 stop per
-20M seeds; the next steps are in `floor/FLOOR.md` and `lessons/speed-5.md`).
+Record: **4 turns** (Rambo, seed 63884086; `records/speed-5.json`, route in
+its `how` field; no confusion used). Runner-up 5 (seed 16887484,
+`records/speed-4.json`). Proven floor: **2 turns** (`floor/FLOOR.md`).
+Everything since 17 turns comes from **Time Stop**: gtime does not move while
+TIMESTOP > 0, so get `stp` as early as possible (lance kill for CL9+, a
+dropped book read at once) and recast it at each boundary. Floor prompts at a
+boundary are free (drink confusion or heroism, pick up the cure); confused wall
+bumps re-roll `Z`; without confusion the Z count before each boundary is the
+lever (a potion of heroism makes Rambo's recasts 74%, not 16%). To beat 4 you
+need a stop by turn 3: scan seeds with `labs/speed-5/scripts/bp6.py` (TMAX 4,
+MAXD 2; the next steps are in `floor/FLOOR.md` and `lessons/speed-5.md`).
 
 The haste route below (36 turns) is how the record stood before Time Stop.
 
