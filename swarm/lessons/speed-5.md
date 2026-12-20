@@ -162,3 +162,32 @@ No new record (line and swarm stay at 6).  Angle A2 (zero-turn knobs before the 
   writes (the last cell through mvwaddch for the cursor).  Start 21-23 -> 14-15 ms; whole fastpipe 43.5 -> 29.6 s
   per 1000 seeds; rows identical to bookpipe's on 7000001-7001000; `fastpipe.py same` 0 bad on 800 seeds.  Still
   plays keys and reads the screen (only the drawing is batched).
+
+## Leg 8 (angle: restart the scans; record went 6 -> 5 by speed-4 during the leg)
+- fastpipe C (20M-21M) and D (21M-22M) finished: no stop by t5.  speed-4's own scans were left alone (its files,
+  and it was playing A1 live); speed-5 scanned its 22M-30M and the unclaimed 40M-60M instead.
+- **bp5.py (labs/speed-5/scripts) = speed-4's bp4 rows ~2x faster (3.5x at MAXD 3).**  Profile of bp4 per 10k
+  seeds: town prefilter 3 s, cheap opening of ~700 close seeds 19 s, bookpipe2.work 22 s on ~35 seeds, ~26 of them
+  wasted: the opening ends with SEVERAL monsters adjacent and every scan.one swing dies or kills a CL<10 kind.
+  bp5 plays each adjacent swing on the cheap opening (one fork each, ~20 ms) and calls work only if one leaves
+  you alive at CL >= 10 by TMAX-1.  The gate child also skips dungeon.savelevel (copy + checksum, no draws) and
+  caches the skills.E module lookups.  Same rows as bp4 (`bp5.py same`, 28 = 28 on 30k seeds).
+- When the record became 5 the scan moved to MAXD 3 TMAX 5 (a kill by t4 needs the shaft <= 3 steps): ~50k seeds
+  a minute a process.  Kills at TMAX-1 can still read a book lying under the kill square ('r' reads at t5 exist
+  in 35 logged rows), so the probe on them is not wasted.
+- **A t4 stop whose fixed Z1 lands in town is (nearly) dead: 42411260** (red dragon at t2 on a book, n11 c=2
+  `ijicmlehr` reads stp at t4, cstp works: TS 35, SP 16).  From V1 a Z is rnd(4)+level-2, and below V1 is town,
+  where Z only teleports inside town.  Every V1 boundary end failed (stopeval TMAX 4).  In town under the stop only
+  Z draws (no items, monsters or gold), so all town nodes lie on ONE draw line (k Zs + recasts = units; nodes
+  reached by different k merge), ~16 units before a Z kills in rock.  At a town boundary on the shaft the prompt
+  `c` re-enters V1 at a random square for 0 turns (new fact: the shaft is a free level change at a boundary), but
+  each arrival there either died to dragons or lived with a failing recast.  Scripts labs/speed-5/h4/hub2.py.
+- Near misses: stp reads at t3 that fail every cast by t4 (24718720, 25296963); a t5 stop 23665472 (useless at 5).
+  Rambo starts with the lance only and knows mle, so fastpipe.X1 already holds every distinct 1-turn draw stream.
+- A3 (sandbox, labs/speed-5/scripts/a3lure.py) on 16780459's map 0: the cure's neighbours are a green urchin, a
+  spirit naga, a silver dragon AND a demon prince (65,9) (not in the canned map; it walks through walls like
+  Lucifer).  No lure sequence (depth <= 3, no monster next to you) moves Lucifer off the cure while all four stay
+  unmoved and asleep; the one square that keeps them asleep, (64,7), is next to the urchin and the naga.
+- More near misses at MAXD 3 TMAX 5: 46584508 (stp at t3, casts fail by t4), 51066113 (a brass lamp at t4: the
+  genie names stp, cast fails).  Scanned in leg 8: 22M-30M and 40M-52.9M (~19M seeds incl. ~2M at TMAX 6): one t4
+  stop (42411260, dead), no other stop by t4.  Yield now ~1 t4 stop per ~20M seeds, and that one was dead.

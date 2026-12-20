@@ -542,33 +542,37 @@ played for real. Every record below replays from its seed to the same win.
 
 | Goal | Record | Class, seed |
 |---|---|---|
-| Speed | **36 turns** | Rambo, 21053 |
+| Speed | **5 turns** | Rambo, 16887484 |
 | Score | **115,183,302,559** | Rogue, 14 |
 
-### Speed: 36 turns
+### Speed: 5 turns
 
-1. **One swing for level 13.** Rambo's lance of death kills any non-demon
-   in one hit. Seed 21053 puts a platinum dragon in reach on volcano level
-   V1, and it dies at turn 8. Level 13 unlocks the innate teleport (`Z`),
-   and the dragon drops a spell book one step away.
-2. **Haste from a drug dealer.** The same V1 has Dealer McDope's pad two
-   squares away, with a pile of 1,500 gold on the way. Buy the drug
-   *speed* for 100 gold, drop it, and snort it at turn 15. For the next 213
-   actions the clock moves only every second action, so everything after
-   this costs half.
-3. **One trip to town** (back on V1 at turn 25). Sell the book for about
-   106,000 gold. Buy a hold monster scroll, remove curse and two potions of
-   confusion. Drop the gold before the shaft: Rambo is too weak to carry it.
-4. **Steered teleports down** (cure at turn 30). Drink confusion. A confused
-   walk into a wall costs no turn but uses up a random number, so wall
-   bumps re-roll where the next `Z` lands. A beam search over bump-and-`Z`
-   strings lands on V5 next to the cure. Hold Lucifer and pick it up.
-5. **Steered teleports up** (town at turn 34), then two steps home: won at
-   turn 36.
+The clock only moves at the end of an action, and not at all while Time
+Stop runs. So the route spends its few turns getting Time Stop, then plays
+everything else with the clock stopped.
 
-Before haste, most of the gains came from new seeds rather than deeper
-searches (about one seed in 15,000-20,000 gets an early kill with the book
-in reach). Haste took the record from 52 to 36.
+1. **One swing for level 12** (turns 1-4). Rambo's lance of death kills any
+   non-demon in one hit. Seed 16887484 puts the volcano shaft a few steps
+   from the start and a red dragon in reach on volcano level V1. It dies at
+   turn 4. Level 12 unlocks the innate teleport (`Z`) and is high enough
+   to cast Time Stop.
+2. **Read the dropped book** (turn 5). The dragon drops a spell book one
+   step away: step on, read Time Stop, cast it. The clock never moves again.
+3. **Recast at the edge.** Each time the stop is about to run out, cast it
+   again. At that moment a floor prompt costs nothing, so the route drinks a
+   potion of confusion lying on V2.
+4. **Steered teleports.** A confused walk into a wall costs no turn but uses
+   up a random number, so wall bumps re-roll where the next `Z` lands. The
+   route steers its way to a known V5 map, lures the invisible Lucifer off
+   the cure three times, walks onto it, and teleports back to town.
+5. **Home.** Walk home with the cure: won at turn 5.
+
+The record went 178, 70, 56, 52, 36 (haste from a drug dealer), 17, 9 (Time
+Stop), 8, 6 and 5. Most gains came from scanning millions of seeds for one
+with an early kill and a book in reach. A proof in
+[swarm/floor/FLOOR.md](swarm/floor/FLOOR.md) shows that no win can take
+fewer than **2 turns**. Beating 5 needs Time Stop by turn 4, and the scans
+find such a seed about once in 20 million.
 
 ### Score: 115 billion
 
