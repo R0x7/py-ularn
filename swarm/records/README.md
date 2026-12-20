@@ -11,8 +11,8 @@ USER=agent PYULARN_LAB=/tmp/rec python3 -m pyularn.lab verify NAME
 
 | Record | Goal | Class, seed | Turns | Score | Keys | Replays |
 |---|---|---|---|---|---|---|
-| speed-4 | SPEED | Rambo, 16887484 | **5** | 54,169 | kc..ljrcstpZZuuulllllllllllllllllll......dhhcstphZZhhhZhhhhZhhhhl.....................cstpj...................................cstpkkkkkkkhhhh.......................cstphhhhhhhhhhhhhhhhhhhhhjhhhjhhjjhhhnhhlhhjuh..........................tcstpZjjjjjjjZjjjZlllZhhhhhhhhhhZjjjjjjjjZllllllllllllllllllllllll..cstpllZZZbhb...................................g | yes |
-| speed-5 | SPEED | Rambo, 7570577 | 6 | 65,173 | yyyychicmlehrcstpZZZZZZZZjjnlllu.............jhhcstphhhhhhhhZhhhhhhhhhhhhhhZhhhZhZhhhhhhhhhhhZlllllllllllkkkkkk..................cstpkkkkk.............................................cstpkkkZZjjjjj........................................cstpjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjZykkkkkk.............................tcstphZhhhZjZkZZlZjjjjjjjjjjjjjjjjZhhb..................g | yes |
+| speed-4 | SPEED | Rambo, 16887484 | **5** | 54,169 | 352 | yes |
+| speed-5 | SPEED | Rambo, 7570577 | 6 | 65,173 | 366 | yes |
 | speed-2 | SPEED | Rambo, 21053 | 36 | 71,891 | 142 | yes |
 | speed-3 | SPEED | Rambo, 21053 | 36 | 70,932 | 140 | yes |
 | speed-teleport | SPEED | Rambo, 178 | 70 | 176,169 | 132 | yes |
