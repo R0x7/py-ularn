@@ -1,48 +1,26 @@
 {
- "line": "speed-5",
- "goal": "speed",
- "class": "Rambo",
- "seed": 63884086,
- "turns": 4,
- "score": 68975,
- "keys": "jjcuikrcstpjjnbhhbbbbbhhhhhhyyyyykyyyhyy...........icstpZZZnllllnjjjbhyhbhhhhhhhhhhybhhhyuy..cstpZZhhh..............................icstpZhhhhhhhhhhbhhhhhhykkk..................dcstpZZZZyyhhyyhyhhy....................cstpZZZZZZZkkyyulllllllllllnjjj........cstp....................................cstpjnluk...............................tcstpZZZZZ...................................cstpZZZZ.....................................cstpZZuullllll............................g",
- "rewinds": 0,
- "game": "labs/speed-5-w4",
- "how": [
-  "jjc + u: lance kill of a red dragon on V1 (53,5) at t3 (CL12) on a book; i ignores it, k kills a purple worm (CL13), r reads stp at t4, cstp works: Time Stop at t4 (TS 40, SP 12, INT 3). (Seed from speed-4's bp5 scan; tree from its stopeval2 run, node 36 = se_638b node 22.)",
-  "Unconfused stop tree, every boundary + cstp free: ignore boundaries on V1/V4/V3, then a floor potion of HEROISM on V2 (4,11) drunk at a boundary (INT 3 -> 14: each recast now 22/23 x 14/18 = 74%), a boundary next to a green dragon leaves HP 1 (SP 7, TS 35); the next Z chain builds V5 at Z7 = canned map 13 with an empty cure pocket.",
-  "ZZZZZZZ to V5 (30,6), walk to (41,5); two plain lures there (stays + cstp) pull the invisible Lucifer off the cure (44,5) two squares west; walk j n l u k through the door (42,7) onto the cure; 31 stays, t takes it at the boundary, cstp works (TS 40, SP 4).",
-  "Climb with no confusion: the cure position's fixed Z chain reaches V2 (18,9) at Z5: boundary + cstp (TS 41, SP 3); ZZZZ lands in town (17,13): boundary + cstp (TS 38, SP 2). Under an unconfused stop each recast is one fixed roll; choices are only the Z count before each boundary (h11/climb.py, best-first).",
-  "Town: ZZ taxi to (48,5), walk uullllll onto home (56,3), 28 stays to the boundary, g: won at gtime 4 (verify: 4 turns, 6 actions, 0 rewinds)."
- ],
  "verify": {
-  "actions": 6,
-  "keys": 469,
+  "actions": 1,
+  "keys": 656,
   "mismatch": null,
   "meta": {
    "rewinds": 0,
    "discarded_actions": 0,
-   "marks": {
-    "stop4": 1,
-    "node22": 2,
-    "lure1": 3,
-    "lure2": 4,
-    "cure": 5
-   }
+   "marks": {}
   },
   "new_game": {
-   "seed": 63884086,
+   "seed": 155597545,
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 4,
+  "turns": 2,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 68975,
-   "seed": 63884086,
+   "score": 64975,
+   "seed": 155597545,
    "character_class": "Rambo",
    "difficulty": 0,
    "dungeon_level": "H",
@@ -50,15 +28,31 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 4,
+   "turns": 2,
    "mobuls_left": 399,
    "character_level": 13,
-   "experience": 29000,
+   "experience": 25000,
    "has_cure": false
   },
   "score": {
-   "now": 46989,
-   "if_won": 68975
+   "now": 42989,
+   "if_won": 64975
   }
- }
+ },
+ "line": "speed-5",
+ "goal": "speed",
+ "class": "Rambo",
+ "seed": 155597545,
+ "turns": 2,
+ "score": 64975,
+ "keys": "lcjrcstpZZlllllllllllllukkkkkulllllllllln..........ocstpZZZ............................cstpZZnnllllllllllllll...................dcstpZZZZ.................................cstpZZZZZZZZZ...............................cstpZZZZZZ......................................cstpZ...............................cstpZZZZZZZ...........................cstpZZZZZZZhhbjjjjjnukkkullllllllll..........lllcstplllllllklllllkkkkkkkkkkkkkkkkkkkkkkklllllllllllllllllllllllllZlllhkkhkkhhkkkhhh..........cstph............................................cstphhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhZyhkh......thhhhhcstpZkZhhhZZjjukkhhhllZhnnnnhhnhjhhnhnhn..g",
+ "rewinds": 0,
+ "game": "labs/speed-5-t2",
+ "how": [
+  "lcjrcstp: CL1 Rambo steps to the shaft, c to V1, a platinum dragon walks in, r = lance kill (CL13), the dropped book read at once gives stp; cstp = Time Stop at gtime 2. Then Z chains + working recasts at t2, V2 (17,4) floor healing drunk at a boundary (HP 35).",
+  "Spirit naga boundary on V5 (35,6), outside the cure-room window: the naga confuses (Confused 15, HP 8); the cstp at that TS-0 boundary first failed, but CONFUSED wall bumps at TS 0 are free (blocked move: nomove, no regen, no movemonst) and re-roll it: 'lll' then cstp works at t2 (h16/cs0.py).",
+  "Confused steering under the stop (h16/cs16.py): wall-bump burns before Z steer each landing; lure 1 = land in the west arm (16,9), walk to (13,9), cast; lure 2 = cast again at (13,9) (Lucifer model (15,6)->(15,7)->(14,8)).",
+  "Cure: Z into the east pocket (18,7), multi-state confused walk onto (15,6), stays, t takes the potion at the boundary prompt, free TS-0 bumps + cstp works (t2, TS 35, SP 3).",
+  "Climb with no further cast: steered Zs V5 -> V4 -> V3 -> V2 -> V1 -> town (24,4) (burn fallback into unseen squares off V5), beam walk of confused moves to home (32,11) at TS 2, stays, g: won at gtime 2 (= FLOOR bound)."
+ ]
 }

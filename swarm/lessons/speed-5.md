@@ -390,3 +390,20 @@ No new record (5 stands).  bp6 scanned 59.2M-77.0M, the bpr rescan 51M-28M.
   to (16,8) only while the green dragon holds (16,7); all leave him 2 from the cure.  (13,9) stays the only one out
   of the east-room dragons' window.  V-level xvarts are not weak (dam 14, monster.py:223): one adjacent at a
   boundary killed HP 6 on every one of 29 steered rolls.
+
+## Leg 16 (angle: FLOOR A2 on 155597545, confusion route) -- WON AT GTIME 2 = THE FLOOR (record speed-5.json, game labs/speed-5-t2)
+- **Confused wall bumps are free at TS 0 too**, not only under the stop (player.py:605-623 + ularn.py:711-716: the
+  rnd(30) [+rund(9)] is drawn before the wall test, a blocked move sets nomove, so no regen and no movemonst).  So at a
+  confused boundary a failed cstp is NOT forced: bump, try cstp, bump, try cstp ... (h16/cs0.py, cs16.py cast0).  This
+  rescued confused naga boundaries whose first cast failed, and steered the cure-take cast (stays, t, bumps, cstp).
+- A bump chain is ONE deterministic chain per state: every wall key draws the same (1 or 2 draws, decided by the
+  stream).  Distinct rolls come only from different pre-boundary paths/squares/Z counts.  Six walk arrivals x ~20
+  rolls on (15,6) all failed (they shared ~15 draw offsets); a second pocket landing worked at once.
+- nagascan2 (every square next to each naga is a try): ~2400 tries on 68 HP-35 t2 nodes, 3.5% confused, 0.5%
+  confused+alive (naga dam 26-40 vs HP 35), 0 working first casts -- the TS-0 re-roll is what made it work.
+- Confused walking: keep several RNG states per square (walkb CAP); CAP 1 falsely showed squares as blocked.  In
+  town (no walls) use a goal-directed beam over move keys.  A stay '.' draws nothing: burns need a wall or an unseen
+  square to bump into (the V1 chain was stuck on one Z landing until the fallback).
+- Climb V5 -> town needed NO recast: steered Zs V5->V4->V3->V2->V1->town (TS 35 -> 19), beam to home at TS 2, `..g`.
+- Lucifer (>= DEMONPRINCE) walks through walls and is never shown without the Eye (gfx.py:69, monster.py:863): his
+  square is known only by the smart_move model (luc.py); the model held (cure boundary survived).

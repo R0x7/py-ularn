@@ -407,3 +407,21 @@ No new record (swarm 4).  Angle A1 (scan for a stop by t3).  0 stops by t3 in ~4
   movemonst and the cast).  Short Z chains (rock death 2/151 per Z) killed two HP-35 cure nodes at once (9, 6 Zs).
 - Untested lever for t2: HASTEMONST (floor haste-monster scroll read at a boundary prompt, mushrooms; ularn.py:698
   runs movemonst twice) would make one working lure cast give lure 2.
+
+## Leg 16 (angle A1: steer the first V5 build of 155597545 to map 6/13) -- WON AT GTIME 2, record 3 -> 2 = FLOOR
+- **Verified win at gtime 2** (swarm/records/speed-4.json, game labs/speed-4-t2win, 334 keys, 0 rewinds, score
+  85274; replays from the record log in a fresh lab).  8 working casts at t2 (stop, 1 pre-V5 recast, lure 1, lure 2,
+  cure, 3 climb recasts), SP 15 -> 8, HP 8 the whole way.  Keys: labs/speed-4/leg16/win2.txt; trace in NOTES.md.
+- **The lever that opened A1: floor prompts reached by LONG walks under the stop.**  The seen map at a landing shows
+  only the next squares, so item/door targets must come from a trial BFS of the level (walks draw nothing; the
+  prompt answer at the boundary draws).  Without it every pre-V5 t2 node (root, node 4/22 = map 12, node 44 = map
+  16) had only dead or failing boundaries (~120 rolls: k, steps, monster-adjacent squares, far squares, seen items).
+  With it the root gave 4 working children; the k=0 child `jjnllllnjjjjnlll...t` (item at V1 (22,13)) builds map 6.
+- **Map 6 has Lucifer on the cure (24,7), invisible** (the step onto it is refused, no monster listed).  Two lures
+  from inside the cure pocket: (22,9) -> SW (23,8); (20,11) -> SW (22,9) (two from the cure, off the path
+  door (21,9) -> (22,10) -> (23,9) -> (24,8)).  The pocket's other monsters (silver dragon (20,7)) never moved: closed
+  doors cut smart monsters' paths, and (20,11) is out of its window.  Walking through closed doors is free under
+  the stop and leaves them closed.
+- Map-6 world on this seed: 3 lure-1 GOALs in 3 stage nodes; lure 2 at k=0 worked; cure k=0 failed (Lucifer kills
+  after the failed cast), Z1 + `kk` back onto the cure worked; the climb tree (NEARHP 20, STEPAWAY) won at node 8.
+- Node 44's build is map 16 (cure (14,13) at the end of a 1-wide corridor with a random monster in front): worse.

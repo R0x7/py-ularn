@@ -3,21 +3,21 @@
  "goal": "speed",
  "class": "Rambo",
  "seed": 155597545,
- "turns": 3,
- "score": 64975,
- "keys": "lcjrcstpZZlllllllllllllukkkkkulllllllllln..........ocstpZZZ............................cstpZZnnllllllllllllll...................dcstpZZZZZhhyyyyyyyy......................ccstpZZZZZZZZZZZkuuuuuuuuu.....................ccstpZZZZZZZZZZZZZZZZZ................cstpZZZZZZhh........................cstpcstpZZZZZ..................................cstpZZZZZZZ.....................................cstpZZZZZZZZZZZZZZZZZZZZZZZZykyhh............tcstpZZZZZZZZZZZZZZZZj.......................cstpZZZZZZZZZ.............................cstpZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ.......cstpZZZZlllnnnnn..................g",
+ "turns": 2,
+ "score": 85274,
+ "keys": "lcjrcstpjjnllllnjjjjnlll...........................tcstpZZZZZZZZZZykkkkyhhbbbnl....................cstpjbh..........................................cstpZkk.......................tcstpZZZZZZZZZZZZu....................cstpZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZh..cstpZ...........................cstpZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZjjjjjjjg",
  "rewinds": 0,
- "game": "labs/speed-4-t3w",
+ "game": "labs/speed-4-t2win",
  "how": [
-  "lcjrcstp: CL1 Rambo steps to the shaft (l), c down to V1, j: a platinum dragon walks in, r: lance kill (CL13), its book read at once gives stp; cstp: Time Stop at gtime 2 (TS 43, SP 15, HP 8).",
-  "Under the stop: Z chains + recasts at boundaries (each cast must work, 16%); a floor potion of healing walked to and drunk at the free prompt of a boundary (HP 35); town shaft boundaries (c = free V1 re-entry) for fresh rolls; V5 = canned map 12.",
-  "Lure from (13,9) in the west arm: a FAILED cast there (t2 -> t3) lets Lucifer step twice, (15,6)->(15,7)->(14,8) (lure 1 + lure 2); a working second cstp at t3 (GOAL3 row, TS 39).",
-  "Z chains to a landing in the east pocket, exact walk ykyhh onto the cure (15,6), stays, t takes it at the boundary, cstp works (t3, TS 40, SP 4, HP 8; labs/speed-4/leg15 cure97 node 9).",
-  "Climb (labs/speed-4/leg15/stage.py, best-first, upper levels first): V5 -> V3 (13,6) -> V3 (59,8) -> V2 (31,13) with three working recasts, then ZZZZ lands in town; walk lllnnnnn to home (32,11), stays to TS 0, g: won at gtime 3 with no town recast."
+  "lcjrcstp: CL1 Rambo, shaft, a platinum dragon walks in on V1, lance kill (CL13), its book read gives stp; cstp: Time Stop at gtime 2 (TS 43, SP 15, HP 8).",
+  "First V5 build steered to canned map 6: from the stop, walk jjnllllnjjjjnlll onto a floor item on V1 (22,13), stays, t at the free boundary prompt, cstp works (t2, TS 43); this node's Z7 lands on V5 first and builds map 6 (every earlier line went through node 4 = map 12).",
+  "Map 6, Lucifer invisible on the cure (24,7) (only open neighbour (24,8)): Z10 lands (27,11), walk ykkkkyhhbbbnl through doors to (22,9), boundary: Lucifer steps SW to (23,8) (lure 1, cast works); walk jbh to (20,11), boundary: he steps SW to (22,9) (lure 2, k=0, cast works).",
+  "Z1 lands (24,9), kk onto the cure (24,7), stays, t takes it at the boundary prompt (Lucifer steps next to you without a blow), cstp works (t2, TS 33, SP 11, HP 8).",
+  "Climb with labs/speed-4/leg15/stage.py (H goal, NEARHP 20, STEPAWAY, upper levels first): from the cure Z chains + working recasts at V4 (54,5), V3 (58,9), V2 (19,9); then a Z chain lands in town, walk jjjjjjj to home (32,11), g: won at gtime 2 = the FLOOR bound (8 working casts of 16% each, SP 15 -> 8, HP 8 throughout)."
  ],
  "verify": {
   "actions": 2,
-  "keys": 594,
+  "keys": 334,
   "mismatch": null,
   "meta": {
    "rewinds": 0,
@@ -31,13 +31,13 @@
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 3,
+  "turns": 2,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 64975,
+   "score": 85274,
    "seed": 155597545,
    "character_class": "Rambo",
    "difficulty": 0,
@@ -46,15 +46,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 3,
+   "turns": 2,
    "mobuls_left": 399,
    "character_level": 13,
    "experience": 25000,
    "has_cure": false
   },
   "score": {
-   "now": 42989,
-   "if_won": 64975
+   "now": 52123,
+   "if_won": 85274
   }
  }
 }

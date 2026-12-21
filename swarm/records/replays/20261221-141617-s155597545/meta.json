@@ -1,0 +1,44 @@
+{
+ "seed": 155597545,
+ "game": 1,
+ "character_class": "Rambo",
+ "difficulty": 0,
+ "requested_difficulty": 0,
+ "strategy": "swarm record speed-4",
+ "hypotheses": [],
+ "notes": {
+  "synopsis": "speed-4 record: 2 turns, score 85274. lcjrcstp: CL1 Rambo, shaft, a platinum dragon walks in on V1, lance kill (CL13), its book read gives stp; cstp: Time Stop at gtime 2 (TS 43, SP 15, HP 8). First V5 build steered to canned map 6: from the stop, walk jjnllllnjjjjnlll onto a floor item on V1 (22,13), stays, t at the free boundary prompt, cstp works (t2, TS 43); this node's Z7 lands on V5 first and builds map 6 (every earlier line went through node 4 = map 12). Map 6, Lucifer invisible on the cure (24,7) (only open neighbour (24,8)): Z10 lands (27,11), walk ykkkkyhhbbbnl through doors to (22,9"
+ },
+ "version": "0.1.0",
+ "skills_version": 8,
+ "run_id": "20261221-141617-s155597545",
+ "started": "2026-12-21T14:16:17+0000",
+ "started_ms": 1797862577221,
+ "ended": "2026-12-21T14:16:17+0000",
+ "actions": 2,
+ "outcome": {
+  "result": "won",
+  "won": true,
+  "reason": "a winner",
+  "killer": null,
+  "score": 85274,
+  "seed": 155597545,
+  "character_class": "Rambo",
+  "difficulty": 0,
+  "dungeon_level": "H",
+  "deepest": {
+   "dungeon": 0,
+   "volcano": 5
+  },
+  "turns": 2,
+  "mobuls_left": 399,
+  "character_level": 13,
+  "experience": 25000,
+  "has_cure": false
+ },
+ "errors": 0,
+ "progress": {
+  "score": 50.325,
+  "milestone": "won"
+ }
+}
