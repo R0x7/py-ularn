@@ -284,3 +284,82 @@ No new record (5 stands).  bp6 scanned 59.2M-77.0M, the bpr rescan 51M-28M.
   confusion source: potscan rows for heroism matter.  HP 1 does not matter if no boundary is next to an awake monster.
 - Z kills: oteleport(err) puts you in solid rock 3/151 per Z (seen from (41,5) on V5): check every Z landing.
 - To beat 4: a working stop at t <= 3.  bp6 now runs TMAX 4 MAXD 2 (t_stop <= 3 only).  No t3 stop exists yet.
+
+## Leg 12 (angle A2: lamp-R at t3) -- no new record (4 stands); the family is real but ~1 stop per 600M seeds
+- **lamp-R at t3 needs s = 1 exactly**: the shaft one step from the start (arrival t1, ~1% of seeds).  A t2 arrival
+  puts the lamp step at t3 and the swing at t4; the arrival square is always empty (P6), so no lamp under you.
+  So "lamp 1 step from an arrival at t1-t2" in FLOOR A2 is really "at t1".
+- New scanner labs/speed-5/scripts/bpl.py (bpr's in-process harness, forks only, known map only; ~12M seeds/h with
+  speed-4's fasttown2 prefilter, read-only): lamp next to the t1 arrival -> R ('r', genie -> stp, swing; after a
+  CL >= 10 kill a free re-rub at CL >= 10 ~22%) and R' ('i', swing, then the free rub) -> cstp.  It also runs bpr's
+  try_book for books next to the t1 arrival (R/R' at t3), now including arrivals WITH a monster next to you (step
+  away onto the book/lamp, it follows without a blow; bpr skipped these).
+- **Measured over 52M seeds** (20M-29M, 40M-59M, 70M-89M, 7M-8M): lamp gates 130 (1 per 400k); first rub: genie 23%;
+  a CL >= 10 kind next to you by t2 in 9% of gates; both streams dead on the rub/step 13%.  **Genie stp at CL1 + a
+  CL >= 10 step-in by t2: 22006183 (platinum), 40280069 and 52607956 (spirit naga)** -- every non-roll link of
+  lamp-R seen in play; the t3 swing missed on both streams each time (4/71).  Book gates 2970 (1 per 17.5k): stp
+  read 2.6%, step-in 15%, 39 kills at t3 with CL >= 10, 2 of them with stp (known dead 51830632, 70258233).
+- **Per seed lamp-R is ~0.4x the R family, not 6x**: the genie names stp 1 in 5 vs a book's 1 in 29, but a lamp
+  next to a t1 arrival is ~23x rarer than a book.  Estimates: lamp-R ~1 t3 stop per 600M seeds, R ~1 per 250M.
+- CL9 casts stp (sandbox h12/cl9cast.py: CL9 TS 28-34; CL8 "inexperienced"); a green dragon kill gives exactly CL9,
+  but N13 (Z needs CL10) leaves a CL9 stop no 0-turn remainder.  The scripts' CL >= 10 gate is right.
+- bp6 (t <= 3) finished all of speed-5's 22M-29M, 40M-59M, 70M-89M: no t3 stop.  New claim **110M-150M**: bp6f.py
+  (= bp6 + fasttown2, rows identical on a 20k check) at ~5M/h, plus bpl lamps-only there.  bp6f 110M-128.6M: no hit.
+- **t3 near miss 132369780 (bp6f, R', dead):** shaft 1, `y` onto a floor book, 'i', a green urchin steps in, `j` kills
+  at t3 (CL10, SP 5), the free re-prompt read gives stp, but the single cstp roll fails (84%) with a platinum dragon
+  next to you -> killed.  R' reached "stp known at CL10 at t3" in play; only the cast roll stood between it and a t3 stop.
+- **136447890 (bp6f, R, dead):** `h` onto a book, read stp at t2 (CL1), a monster steps in, `h` kills at t3 (CL11,
+  SP 8), cstp fails (t4, alive: a tie at best).  Two R/R' rows in ~27M bp6f seeds reached "stp + CL >= 10 at t3";
+  both lost the single 16% cast.  So t3 stops are ~1 per 100M+ seeds across R + R' + K, as FLOOR estimated.
+- Background at leg end: bp6fkeep.sh (bp6f at 136.9M of 110M-150M) and blkeep.sh (bpl lamps-only at 131M); restart
+  both after a container restart (commands in labs/speed-5/NOTES.md).
+
+## Leg 13 (angle A2: throughput) -- no new record (4 stands); scanner ~4.5x faster per process, all bp7 families
+- **Profile (bp6f, 20k seeds):** towns helper 10%, the per-close-seed gate fork 72% (~18 ms: 8 ms session start,
+  4 ms 'c' + V1 + screen, 2 ms fork), bookpipe2.work 15%.  bp7/bpl have the same shape: the forks are the cost.
+- **labs/speed-5/h13/v1gate.py** builds V1 in a helper process (no fork): town (fasttown2's draws; makemaze(0) as a
+  slice fill and the shaft by column: 45 us/seed vs 75, 0 diffs on 40k), then newcavelevel(V1) and the arrival
+  **playerx/y = rnd(MAXX-2), rnd(MAXY-2) + positionplayer (object.py:621-623): the arrival is random per seed, not
+  next to where the shaft was.**  Clear mitem after each build or the next town differs (positionplayer reads it).
+- **'keep t3' gate** (necessary for any bp7 t3 row): shaft <= 2; not dead at arrival; a book/lamp next to the arrival
+  or a red/platinum dragon within an 8-way non-wall path of 4 (d=1, incl. A) / 2 (d=2).  Walls block every V kind
+  below the demon prince (monster.py:855-866).  It keeps 398 of 4663 close seeds per 200k (Chebyshev alone 1531).
+- **One movemonst runs between the shaft 'c' and your first V1 key** (ularn.py:691-701).  A non-slow monster next to
+  the arrival square at V1 creation hits you there: 6/6 dead in a test (dragon, urchin, demon prince).  Exception:
+  a spirit naga spends the blow on a spattack spell ~7% (8/110 survived; monster.py:1466); slow xvart skips odd
+  gtime.  Monsters you see next to you at your first key walked in (walking in never hits), so R-adj still works.
+- **Checks:** fast7 (bp7 + gate) vs plain bp7: ROWS SAME on 3 x 100k (bp7 57 s, fast7 16 s per 100k); fastl vs bpl
+  SAME on 100k (23 s -> 5 s).  histcheck.py: all 14644 t3-relevant seeds in the old bp6f / bpl / speed-4 bp7 files
+  (R 5400, A 5253, K 3704, L 287) pass the gate (a first death rule without the naga exception missed 40).
+- **h13/fast7.py** (speed-4's bp7 exec'd read-only + the gate, one helper call per 100k): ~26M seeds/h a process on a
+  quiet box (bp6f 5.7M/h); under full load (4 cores, speed-4's 2 bp8) less.  Runs 2 processes via h13/f7keep.sh on
+  138M-149M, then 200M-249M (claimed this leg), then 110M-137M (A, R-adj, lamp there).  speed-4 claimed 150M-199M
+  (leg13/bp8 = bp7 + its own Chebyshev fastv1 gate, ~1/3 kept): v1gate's t3 mode would cut its forks ~4x more.
+- Dead near miss: **138256788** (K, kill at t2, book step at t3, stp read, the single cast fails).
+- Dead lamp near miss **143258451** (fast7): `n` onto a lamp, rub = genie stp at t2, two movers next to you, both
+  swings missed.  Rates over ~80M scanned seeds (all lines' files): red/platinum kills at t2 ~15 per 1M seeds, a book
+  under you after 6.6% of them, so a t2 stop ~5e-9 a seed (FLOOR's figure holds); speed-4's 155597545 is that event.
+- Leg-13 end: my scan runs at 1 process (labs/speed-5/h13/maxp = 1) while speed-4 evaluates its t2 stop; rm the file
+  to go back to 2.
+
+## Leg 14 (angle: t2/t3 grind on fresh seeds) -- 200M-296M scanned with fast7, no t <= 3 stop; record stays 4
+- **Claims: speed-5 now 250M-450M** (plus 110-150M, 200-250M).  f7keep order 296..449, then 110..137.
+- Throughput: `apt-get install -y pypy3` (Ubuntu PyPy 7.3.15) and run ONLY the v1gate helper under it (fast7 HELPER):
+  43 -> 27 us/seed, same seeds and rows, fast7 +13%.  The forking parent under PyPy is 4.5x slower.  FP_LAZY gives
+  nothing here.  Forks are 70% of the time (arrive = town + 'c' 17.6 ms per fork); nested forks cannot work (the
+  session's game thread dies in a fork of a fork), so each branch replays the arrival.  f7keep polls every 20 s now
+  (120 s left a slot idle ~30%).  2 quiet processes ~48M seeds/h; 1 under speed-4's tree tools ~18M/h.
+- f7restart caps itself at 1 while speed-4's A1 tree tools run (pgrep stage|lure|endg|climb|stopeval|zalone|potscan).
+- Rate measured over f7's ~105M seeds: 9 stp reads alive at t <= 3 with a cast to try (7 K, 2 R), 0 casts worked
+  (0.84^9 = 21%): **expect ~1 t3 stop per ~70M seeds**, a little better than FLOOR's 100-200M.  Six more stp reads at
+  t <= 3 died to a neighbour right after the read (the read's movemonst; FLOOR §1 (b)).
+- Dead (fixed rolls, never replay): 209870078 217618645 285975335 294221824 (t3 K read, cast fails), 269107882 (K+d),
+  234063387 (t2 read sum, ignore + cmle stream reads stp at t3, cast fails), 245310043 290970241 (R stp t2, kill t3,
+  cast fails), 206532353 205692937 253122291 290547834 (neighbour kills after the read), 222756546 242606631 (lamp
+  genie stp t2, swing dies), 265668576 (read-first misses the kill, ignore-first kills but reads flo), 294737338.
+- **294737338** (t2 K `nch r` = stp, HP 36): a red dragon walked in during the read's movemonst; the t2 cast fails and
+  it kills.  Trick tried: step onto the adjacent floor scroll (`h`): its prompt runs before movemonst, so `r` is a
+  free draw and the dragon only follows; the t3 cast used the new stream but also failed.  A floor item next to you
+  is therefore a burner + escape for a t2 stp read with a walker beside you (not in any scanner yet).
+- Book prompt (t)ake + pack read gives the same spell as the floor read (no draw in between); with nobody adjacent
+  only `cmle` changes the stream on the book square (all 8 directions one stream); Z teleports you off it.

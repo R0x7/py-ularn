@@ -287,3 +287,106 @@ boundary confused us (HP 1, TS 25, SP 4).  speed-5 reached 4 the same evening on
   squares + the boundary test), zland.py (MAPN env), hw.py (town beam to home), tz.py (slower beam).
 - Scans: leg11/keep.sh runs bp6 (family R too) at MAXD 3 **TMAX 4** (only a stop by t3 beats 4) on 38M-40M, then 30M-36M and 10M-20M after
   the bp4 leftovers 36.905M-37M, 37.628M-38M.  60M-70M were scanned at TMAX 5: no stop by t3 there.
+
+## Leg 12
+
+No new record (swarm 4).  Angle A1 (scan for a stop by t3).  0 stops by t3 in ~40M scanned seed-passes.
+- **bp7.py** (labs/speed-4/leg12; wraps speed-5's bp6.py read-only): MAXD 2 TMAX 4 (shaft 3 cannot kill before t4:
+  leg 11's MAXD 3 was waste), the L1 prefilter (bookpipe2.work only when a red/platinum dragon is among the swing's
+  neighbours or a book is seen within 1 step; same rows otherwise), and three new families (below).
+- **Towns prefilter 5x faster: leg12/fasttown2.py** (makeplayer + makemaze(0) + makeobject(0) + positionplayer; skips
+  newcavelevel's no-draw loops, AnalyseWalls, sethp, checkgen).  0 diffs on 30k seeds and a 10k towns block.  bp7
+  runs ~100-125k seeds/min a process (bp6 MAXD 2: ~70k); the radj mode ~210k.  speed-5's bp6/bpr/bpl call bp4's
+  towns: swapping in fasttown2 (G4["towns"] = a towns2 that runs leg12/fasttown2.py towns A B MAXD) would speed them too.
+- **R-adj (new family, from speed-5's lamp rule): nothing has moved at the V1 arrival** (the shaft 'c' is a free
+  prompt), so a monster next to the t1 arrival does NOT hit if your first action steps away: it follows and a
+  monster that steps next to you does not hit (seen: 91038047 `lc`+`k`, a platinum dragon follows, HP 1 kept; one
+  more `.` and it kills).  bp6/bpr skipped every arrival with a monster next to you (~40% of shaft-1 arrivals).
+  R-adj = a book next to you on a square no monster touches: read at t2 with a mover in hand (every R-adj read got a
+  swing: 86 swings per 81 reads, vs 184 swings per 1066 plain R reads).  Rescan mode BP7_MODE=radj MAXD 1 (shaft 1
+  only) did 30M-40M and 10M-15M: 81 reads, 3 stp reads, 4+3 kills at CL >= 10 (R and R').
+- **Closest t3 miss so far: 37586282 (R-adj)**: `y` onto the book with a monster next to you, read = stp at t2, it
+  steps in at `n`; the swing on the read stream misses (dead); R' (ignore, swing) kills at t3 (CL10) but the
+  free read under you then gives fgr.  Both are fixed rolls (nothing free draws between).  Dead.
+- **Lamp-R (FLOOR A2) in the scan, and a rule: a rub that does nothing LEAVES the lamp, which re-prompts at every
+  loop top: each action on it is a fresh rub** (the rub's own draws move the stream).  Within t3 that is 2 tries
+  (on the step at t2, and free after the t3 kill).  Seen: 30704558 genie on the 2nd rub (t3, nobody near);
+  34008928 (green dragon, CL9 anyway), 35721640 (silver dragon), 13821968 (2 movers): genie stp at t2 with a mover
+  next to you, every swing missed.  88+8 lamp rows, 12 genie stp by t2, 24 swings, 1 CL >= 10 kill (no stp then).
+- **Family A (approach)**: shaft 1, a red/platinum dragon within 3 (seen at arrival or after the first wait in a
+  scouting fork): step instead of waiting, swing at t3.  Stepping INTO adjacency is death; steps draw nothing, so
+  the A swing rolls the same number as the plain swing at that victim.  185 kills at CL >= 10 over 24.6M, ~3% with
+  a book under you, no stp.
+- Rates over bp7's 24.6M seeds: K-type rows 1365, K reads 100 (no stp: unlucky, expected ~3.4), R reads 1066 (36
+  stp, 184 swings, 7 kills CL >= 10), A 185 kills, lamp 88 rows.  Estimate: ~1 stop by t3 per 100-200M seeds (the
+  FLOOR guess holds); a t3 win needs ~300M+ seeds: a multi-leg grind at ~15M/hour on 2 processes.
+- V1 makes only kinds 47-56 (makemonst clamps lev to 12; water lord skipped), so the gnome king (a dropsomething
+  kind) never appears there: FLOOR L1 (red/platinum only) holds.  hitplayer at AC 0 always lands except spattack's
+  steal (returns 1): N1 holds.
+- Dead for t3 (stp read, nobody next to you by t2): 38355911, 31055551, 30744423 (R).
+- Ops: the watcher (leg12/watch.sh) now ignores stp reads with no swing by t3 (always dead); stats: leg12/stats.py.
+  Two restart scripts started a 3rd process once (a race with dying processes after pkill): check pgrep after.
+
+## Leg 13 (angle: t3 grind on fresh seeds, all families) -- no new record yet, but A WORKING STOP AT gtime 2
+- **Rambo seed 155597545, keys `lcjrcstp`: Time Stop working at t2** (TS 43, SP 15, HP 8, CL13, INT 3).  `l` onto
+  the shaft (s=1), `c` V1 arrival (12,4) at t1, `j` lance kills a platinum dragon at t2, its book lands under you, `r`
+  reads stp (free), `cstp` works.  The FLOOR's t2 chain (s1 v1, family K) exists in play.  Game labs/speed-4-t2
+  (mark stop2); a win at gtime 3 beats 4, at gtime 2 it meets the floor.  Found by bp8 after ~4.5M fresh seeds
+  (150M-155M) -- lucky: leg 12 saw no t3 stop in 40M.
+- From it (stopeval2 labs/speed-4/leg13/se_155.jsonl, lure12 lure1.jsonl): node 4
+  `lcjrcstpZZlllllllllllllukkkkkulllllllllln..........ocstp` (t2, TS 31, SP 14) builds V5 as canned map 12 at its
+  Z1 (cure (15,6)); many working recasts at t2 (about 1 boundary in 3-5 works); Z chains from V1/V2 nodes reach
+  town (children in town with TS 28-43): the climb is not the hard part.  **Healing at a boundary**: node
+  `...ocstpZZZ............................cstpZZnnllllllllllllll...................dcstp` drinks a floor potion
+  of healing on V2 (17,4) at the boundary and the recast works: t2, HP 35, TS 37, SP 12.
+- The hard part is map 12's cure room: a red dragon sits at (19,8) inside it and xvarts/a spirit naga are in the
+  row-4 corridor; walks under the stop are blocked by unseen monsters (lure12 'walkfail'), and boundaries next to
+  the dragon kill at HP 8 (drink the healing first).  **Moving into a monster under the stop costs 1 TS and does
+  nothing** (8 `k`s at the red dragon: TS -8, no attack, it stays): you cannot clear monsters under the stop.
+- bp8 (labs/speed-4/leg13/bp8.py) = bp7 + fastv1.py: the shaft's V1 is built in-process right after fasttown2
+  (newcavelevel(V1) + the arrival rnds), keeping only seeds with a red/platinum dragon within 3 (s=2: 2) or a
+  book/lamp within 2 (s=2: 1) of the arrival.  2-3x faster (~175k seeds/min a process), same rows (0 of ~8k leg-12
+  row seeds dropped; rows identical on a 100k block).  Replica pitfalls: put the player on the shaft square before
+  newcavelevel (fillmonst avoids your square: 3 of 6 test seeds differed without it) and clear mitem between seeds.
+- V1 monsters move once in the arrival action (151020243: build squares -> one step toward you at the t2 state),
+  and after a kill swing the floor prompt comes before that turn's monster moves: an adjacent naga hits after `r`.
+- Dead t3 rows: 99857160 (first K stp read at t3: cstp fails), 151020243, 150606814 (lamp genie stp t2, swing dies).
+- Ranges: speed-4 claims **150M-199M** (bp8; 150M-154.99M done, 155M running; files labs/speed-4/leg13/bp7_NN.jsonl).
+- Map 12 lure square: (13,9) (west arm of the cure room, out of the x=19 dragons' window, Lucifer (15,6) in it)
+  survives boundaries at HP 35; 3 casts tried there all failed (t3).  A failed boundary cast followed by a second
+  cstp gives a t3 stop 1 time in 3 but lets Lucifer and the room's monsters take a second step (2 of 3 died to
+  Lucifer, HP -126).  Plain stays cannot steer a roll; a Z away + walk back can.  Next: lure12 with a double cast
+  and a second lure goal; or steer V5's map (built at the first V5 landing) to 6 or 13 from nodes before node 4.
+
+## Leg 14 (angle: finish 155597545 from its gtime-2 stop) -- no win yet; the cure was TAKEN at gtime 3
+- **The cure in the pack at gtime 3** (labs/speed-4/leg14/cure3.txt, t3, TS 43, SP 1, HP 2): dead end (SP 1: the
+  one recast gives two V4 nodes with SP 0 whose Z chains never reach town).  A win needs a cure node with SP >= 2.
+- **Map 12 cure pocket, mapped.**  Cure (15,6) has two neighbours (16,6),(16,7).  The west ARM (13,6..9),
+  (14..16,9),(16,8) is entered only by the door (13,5) from the row-4 corridor, which an xvart (15,4) and a spirit
+  naga (17,4) block (unseen in the dark).  The east POCKET (east room x18-20 y6-9 with platinum (19,6),(19,7), red
+  (19,8); gap (19,10); row-11 corridor x1-20; west rooms) joins the rest only through the cure.  So lures need a Z
+  landing IN the arm (18 of 975 landing cells, player.py:830 nearest-empty rule), the cure a landing in the pocket.
+- **Monster moves are predictable** (monster.py smart_move): window x+-5, y-3..+3; first neighbour in the order
+  S,E,N,W,NE,NW,SE,SW whose BFS distance is one less (Lucifer ignores walls).  Lure 1 at (13,9): Lucifer (15,6)->
+  (15,7), green dragon (17,6)->(16,7); lure 2 at (13,9): Lucifer ->(14,8), green ->(16,8).  Every pocket lure pulls
+  Lucifer next to the cure and the green dragon onto (17,6), which seals it: (13,9) is the only lure square.
+- **The t3 double lure (new):** a FAILED lure-1 cast at (13,9) gives the monsters a second move, which IS lure 2
+  (Lucifer (15,7)->(14,8), a step-in, no hit); a working second cstp then stands at the lure-2 state at gtime 3.
+  Seen 3 of 3 on the first tries, ~1 in 3 later.  At lure 2 a failure kills (Lucifer adjacent).
+- Under the stop wall bumps cost nothing, moves into monsters 1 TS; Z rock death 2/151 a Z (one family dies at Z7).
+- **The t2 tree is tiny** unless towns are used: with RNG dedupe the whole V-level tree under the stop (SP >= 4) is
+  ~76 distinct nodes (s1e).  Town boundaries on the volcano shaft (55,3) are free prompts (`c` = climb down) to a
+  random V1 arrival, and each Z count before the walk gives a new arrival and roll: stage.py adds them (s1g), which
+  makes the tree supercritical (26 children in the first 26 nodes).
+- Tools: labs/speed-4/leg14/stage.py (generic best-first stage search: goals, T3 second cast, exact trial walks in
+  a box TBOX, walkfail retry, AVOID box, RNG dedupe, town shaft children), driver.py (chains stages), probe.py,
+  walkpeek.py, win.sh (fork speed-4-t2, play, verify).
+- **Cure at t3 with SP 5** (labs/speed-4/leg14/cure3b.txt: t3, TS 40, SP 5, HP 8), found again from a second lure
+  family (driver b204, same k=16 cure family).  Its climb died: 17 safe rolls (with STEPAWAY: step off a landing
+  next to a monster; steps keep the roll) -> 1 child V4 (43,7) TS 38 SP 4, whose 37 boundaries gave 0 working
+  casts (36 deaths = cast fail + the second monster move).  On crowded V4/V5 at HP 8 the per-boundary success
+  is far below 16%: the climb, not the cure, is now the bottleneck.  Climb from V1-V3 nodes or with HP 35.
+- Pitfall: `os.system("pkill -STOP -f NAME")` stops its own `sh -c` (the pattern is in its command line): use
+  `pkill -f 'NAM[E]'`.  Lure-row families: many lure attempts from different nodes share one RNG state (same
+  first Z landings): dedupe by the landing chain, not by keys.
+- bp8 restarted at leg end (MAXP=2; 160M-162.99M scanned this leg, run watch.sh on 160-164).
