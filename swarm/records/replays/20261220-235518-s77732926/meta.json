@@ -1,0 +1,44 @@
+{
+ "seed": 77732926,
+ "game": 3,
+ "character_class": "Rambo",
+ "difficulty": 0,
+ "requested_difficulty": 0,
+ "strategy": "swarm record speed-4",
+ "hypotheses": [],
+ "notes": {
+  "synopsis": "speed-4 record: 4 turns, score 43975. hhclrlc: lance kill on V1 at t4 (CL10) with a book; r reads stp; cstp: Time Stop at t4 (speed-5 h10 family R tree, FOUND row 1 of labs/speed-5/h10/found_777.jsonl). Under the stop ZZZ + walks and recasts (stopeval2 node) to V3 (49,15): at a boundary a spirit naga's blow CONFUSES you (HP 1, 0 turns); cstp works (TS 25, SP 4). V5 still unbuilt. Confused hhhZhZZ builds V5 = canned map 6 (v5id.py); Z to (23,9). A random monster sat ON the cure (24,7) (dead-end pocket, one open neighbour (24,8)); two lures from (22,10) (bump offsets j*10, b*16 steer each cstp) "
+ },
+ "version": "0.1.0",
+ "skills_version": 8,
+ "run_id": "20261220-235518-s77732926",
+ "started": "2026-12-20T23:55:18+0000",
+ "started_ms": 1797810918960,
+ "ended": "2026-12-20T23:55:19+0000",
+ "actions": 4,
+ "outcome": {
+  "result": "won",
+  "won": true,
+  "reason": "a winner",
+  "killer": null,
+  "score": 43975,
+  "seed": 77732926,
+  "character_class": "Rambo",
+  "difficulty": 0,
+  "dungeon_level": "H",
+  "deepest": {
+   "dungeon": 0,
+   "volcano": 5
+  },
+  "turns": 4,
+  "mobuls_left": 399,
+  "character_level": 10,
+  "experience": 4000,
+  "has_cure": false
+ },
+ "errors": 0,
+ "progress": {
+  "score": 50.25,
+  "milestone": "won"
+ }
+}

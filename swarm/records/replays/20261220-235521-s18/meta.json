@@ -1,0 +1,44 @@
+{
+ "seed": 18,
+ "game": 7,
+ "character_class": "Rogue",
+ "difficulty": 0,
+ "requested_difficulty": 0,
+ "strategy": "swarm record score-free",
+ "hypotheses": [],
+ "notes": {
+  "synopsis": "score-free record: 20391 turns, score 14207115981. DL1 dead throne in a dead end (seed 18): pry, sell the emerald, 2 confusion potions; a time warp scroll found on DL1. Confused on the throne: time warp steered to -8 mobuls (confusion +800), then the throne ladder by fork trials: level 100 at clock turn 302. 42 free border bumps in town steer V1 so that Slayer and an altar lie 4 squares from the landing; per makes the level-94..99 perks last. Prince farm next to the altar (hld, vpr = 4 sleeping demon princes, 4 Slayer swings; 2M exp per 2.75 clock turns), every batch tried on a fork first: abo"
+ },
+ "version": "0.1.0",
+ "skills_version": 8,
+ "run_id": "20261220-235521-s18",
+ "started": "2026-12-20T23:55:21+0000",
+ "started_ms": 1797810921485,
+ "ended": "2026-12-20T23:56:54+0000",
+ "actions": 8425,
+ "outcome": {
+  "result": "won",
+  "won": true,
+  "reason": "a winner",
+  "killer": null,
+  "score": 14207115981,
+  "seed": 18,
+  "character_class": "Rogue",
+  "difficulty": 0,
+  "dungeon_level": "H",
+  "deepest": {
+   "dungeon": 1,
+   "volcano": 5
+  },
+  "turns": 20391,
+  "mobuls_left": 196,
+  "character_level": 100,
+  "experience": 14207105500,
+  "has_cure": false
+ },
+ "errors": 0,
+ "progress": {
+  "score": 51.5,
+  "milestone": "won"
+ }
+}

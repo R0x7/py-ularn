@@ -1,0 +1,44 @@
+{
+ "seed": 446,
+ "game": 6,
+ "character_class": "Rogue",
+ "difficulty": 0,
+ "requested_difficulty": 0,
+ "strategy": "swarm record speed-walk",
+ "hypotheses": [],
+ "notes": {
+  "synopsis": "speed-walk record: 178 turns, score 47376. Rogue, seed 446, never in DL1-15, no time warp. Read the stealth scroll, shaft 2 steps from the start, V1 book at (23,3), shaft up: town at turn 38. Trading post: book 137,727. Store: raise level, 2 teleport, 2 stealth, 2 hold, 3 remove curse, 2 confusion, 2 instant healing, aggravate. Dropped 70,000 gold (weight), shaft at turn 79. V1 stairs (turn 87), V2 stairs (turn 127), V3: floor scroll of pulverization at (16,3), one ray kills a sleeping purple worm at (21,7): level 12, innate Z, 8 spell points (turn 139). Z and missile casts as steering, chosen"
+ },
+ "version": "0.1.0",
+ "skills_version": 8,
+ "run_id": "20261220-235520-s446",
+ "started": "2026-12-20T23:55:20+0000",
+ "started_ms": 1797810920354,
+ "ended": "2026-12-20T23:55:21+0000",
+ "actions": 116,
+ "outcome": {
+  "result": "won",
+  "won": true,
+  "reason": "a winner",
+  "killer": null,
+  "score": 47376,
+  "seed": 446,
+  "character_class": "Rogue",
+  "difficulty": 0,
+  "dungeon_level": "H",
+  "deepest": {
+   "dungeon": 0,
+   "volcano": 5
+  },
+  "turns": 178,
+  "mobuls_left": 398,
+  "character_level": 12,
+  "experience": 15010,
+  "has_cure": false
+ },
+ "errors": 0,
+ "progress": {
+  "score": 50.3,
+  "milestone": "won"
+ }
+}

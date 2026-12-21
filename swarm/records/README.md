@@ -23,3 +23,21 @@ USER=agent PYULARN_LAB=/tmp/rec python3 -m pyularn.lab verify NAME
 
 All at difficulty 0. "Replays" was checked by the coordinator in a separate
 process, from the committed log.
+
+## Web replays
+
+`replays/` holds each record (but score-2 and score-volcano) as an MCP run
+folder: `meta.json`, `events.jsonl` and `summary.md`, as `pyularn-mcp
+--record` writes them. `pyularn.replay` turns them into web replays, and the
+nightly replay publisher picks up any run folder here whose id is not yet on
+https://r0x7.github.io/replays/. Each run's strategy is "swarm record NAME".
+After a new record, export it again (one new folder per export, so remove
+the old folder of that record first):
+
+```bash
+USER=agent python3 swarm/tools/export_runs.py swarm/records/replays NAME
+rm -f swarm/records/replays/INDEX.md swarm/records/replays/ITEMS.md swarm/records/replays/items.json
+```
+
+score-2 (289,000 actions) and score-volcano (80,000) are left out: their run
+folders would be about 90 MB and 25 MB.
