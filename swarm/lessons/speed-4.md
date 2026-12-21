@@ -390,3 +390,20 @@ No new record (swarm 4).  Angle A1 (scan for a stop by t3).  0 stops by t3 in ~4
   `pkill -f 'NAM[E]'`.  Lure-row families: many lure attempts from different nodes share one RNG state (same
   first Z landings): dedupe by the landing chain, not by keys.
 - bp8 restarted at leg end (MAXP=2; 160M-162.99M scanned this leg, run watch.sh on 160-164).
+
+## Leg 15 (angle: 155597545 at gtime 3 from the HP-35 line) -- WON AT GTIME 3, record 4 -> 3
+- **Verified win at gtime 3** (swarm/records/speed-4.json, game labs/speed-4-t3w, 594 keys, 0 rewinds, replays from
+  the record log in a fresh lab).  Route: t2 stop `lcjrcstp`; floor healing at a boundary (HP 35); double lure at
+  (13,9) (failed cast t2->t3 = Lucifer's second step, working second cstp: s1g GOAL3 node 97); cure stage
+  (TT 3) -> cure in the pack (TS 40, SP 4, HP 8); climb V5 -> V3 -> V3 -> V2 with three working recasts, ZZZZ to
+  town, walk home (32,11), stays, `g`.  The climb took 5 tree nodes once boundaries next to monsters were allowed.
+- **Why leg 14 missed it:** its driver deduped GOAL3 rows by the first Z landings, so HP-35 node 97 was skipped as
+  a twin of HP-8 node 83 (same RNG, different HP).  Dedupe on (landings, HP bucket), not landings alone.
+- **NEARHP** (stage.py): at HP >= 20 also try the boundary on a square next to a monster (a trial death costs
+  nothing).  The leg-14 rule "no visible monster within 1" was what starved the climb trees.
+- **labs/speed-4-t2's log holds only `lcjr`** (send_keys stop_when_hurt cut the cstp).  Playing a line on it needs
+  `call NAME send_keys keys=KEYS[4:] stop_when_hurt=false`; `lab keys` stops when hurt and lost a game.
+- No floor prompt while TIMESTOP > 0 (object.py:287): items are taken only at a boundary (after stays, before the
+  movemonst and the cast).  Short Z chains (rock death 2/151 per Z) killed two HP-35 cure nodes at once (9, 6 Zs).
+- Untested lever for t2: HASTEMONST (floor haste-monster scroll read at a boundary prompt, mushrooms; ularn.py:698
+  runs movemonst twice) would make one working lure cast give lure 2.

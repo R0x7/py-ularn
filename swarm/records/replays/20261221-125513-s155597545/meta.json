@@ -1,0 +1,44 @@
+{
+ "seed": 155597545,
+ "game": 1,
+ "character_class": "Rambo",
+ "difficulty": 0,
+ "requested_difficulty": 0,
+ "strategy": "swarm record speed-4",
+ "hypotheses": [],
+ "notes": {
+  "synopsis": "speed-4 record: 3 turns, score 64975. lcjrcstp: CL1 Rambo steps to the shaft (l), c down to V1, j: a platinum dragon walks in, r: lance kill (CL13), its book read at once gives stp; cstp: Time Stop at gtime 2 (TS 43, SP 15, HP 8). Under the stop: Z chains + recasts at boundaries (each cast must work, 16%); a floor potion of healing walked to and drunk at the free prompt of a boundary (HP 35); town shaft boundaries (c = free V1 re-entry) for fresh rolls; V5 = canned map 12. Lure from (13,9) in the west arm: a FAILED cast there (t2 -> t3) lets Lucifer step twice, (15,6)->(15,7)->(14,8) (lure 1 +"
+ },
+ "version": "0.1.0",
+ "skills_version": 8,
+ "run_id": "20261221-125513-s155597545",
+ "started": "2026-12-21T12:55:13+0000",
+ "started_ms": 1797857713088,
+ "ended": "2026-12-21T12:55:14+0000",
+ "actions": 2,
+ "outcome": {
+  "result": "won",
+  "won": true,
+  "reason": "a winner",
+  "killer": null,
+  "score": 64975,
+  "seed": 155597545,
+  "character_class": "Rambo",
+  "difficulty": 0,
+  "dungeon_level": "H",
+  "deepest": {
+   "dungeon": 0,
+   "volcano": 5
+  },
+  "turns": 3,
+  "mobuls_left": 399,
+  "character_level": 13,
+  "experience": 25000,
+  "has_cure": false
+ },
+ "errors": 0,
+ "progress": {
+  "score": 50.325,
+  "milestone": "won"
+ }
+}

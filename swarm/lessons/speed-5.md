@@ -363,3 +363,30 @@ No new record (5 stands).  bp6 scanned 59.2M-77.0M, the bpr rescan 51M-28M.
   is therefore a burner + escape for a t2 stp read with a walker beside you (not in any scanner yet).
 - Book prompt (t)ake + pack read gives the same spell as the floor read (no draw in between); with nobody adjacent
   only `cmle` changes the stream on the book square (all 8 directions one stream); Z teleports you off it.
+
+## Leg 15 (angle: FLOOR A2 = 155597545 at gtime 2, lure 2 at t2) -- no win; record stays 4
+- **Faster trees:** h15/stage2.py = speed-4's leg14/stage.py with every trial relative to the popped node (f.keys(node)
+  once, then suffix trials): identical rows on a test node, a 400-key trial 1.3 s -> 0.18 s, a node ~90 s -> ~21 s.
+  ForkLab trials replay the whole key string in the child, so long nodes dominate: always rebase.
+- **The k=0 lure 2** (stay on (13,9) after a working lure-1 cast, cstp) was never tried by leg 14's stage.py (k starts
+  at 1): 6 distinct lure-1 nodes, 6 failures.  Lure-2 trees from them die at ~14 nodes (branching ~0.6 at HP 7-8);
+  4 arm landings, 4 failed casts.  Unconfused, A2 needs ~1/0.16 more lure-1 nodes per lure 2, then the cure and climb.
+- **Potions on this seed's V1-V5** (13 identified by drinking at boundaries in forks): learning, increase ability x2,
+  strength, giant strength, charisma, treasure x2, poison x2, blindness, fire resistance, healing (V2 (17,4)).  No
+  heroism, no confusion; 10 more died at the drink boundary (HP 8), unknown.
+- **Spirit nagas are common on V2-V5 here** and a naga boundary is the only other confusion source: of ~1000 tries
+  (walk next to a naga, run the stop out) ~95% die at HP 6-8; one family survived confused with a working cast:
+  V5 (19,4) between nagas (18,4),(20,4) -> t2 Confused 12 HP 6 TS 42 SP 7 (h15/conf1.txt).  Lesson: get HP 35 first
+  (V2 healing) and keep the naga boundary out of the cure-room window (x9-22, y2-11).
+- **Confused steering works at t2 on V5** (h15/cs.py): wall-bump burns change each Z landing (an arm landing after
+  30 burns) and each boundary roll (the lure-1 cast at (13,9) worked after 12 burns), all at gtime 2.  But a boundary
+  inside the cure-room window moves Lucifer (model: to (16,6)) and wakes the room: after lure 1 a purple worm stood
+  on (13,8) and a xvart on (15,9), so every arm square had a neighbour: 74 steered lure-2 casts died; (16,9) took no
+  landing in 3400 steered Zs (no wall square maps to it).  Unseen monsters (the green dragon) show only as walks that
+  fail ((16,7) unreachable).
+- Background at leg end: h15/nagachain.sh and h15/healchain.sh (CONF rows in naga1/naga2/nagaH.jsonl); the fast7
+  grind is paused (h13/maxp = 0).  NOTES.md "Next" has the confused remainder recipe with cs.py.
+- Lure-2 squares (model, Lucifer on (15,7)): (14..16,9) send him S to (15,8), (13,9) SW to (14,8), the gap (19,10) SE
+  to (16,8) only while the green dragon holds (16,7); all leave him 2 from the cure.  (13,9) stays the only one out
+  of the east-room dragons' window.  V-level xvarts are not weak (dam 14, monster.py:223): one adjacent at a
+  boundary killed HP 6 on every one of 29 steered rolls.

@@ -2,45 +2,43 @@
  "line": "speed-4",
  "goal": "speed",
  "class": "Rambo",
- "seed": 77732926,
- "turns": 4,
- "score": 43975,
- "keys": "hhclrlcstpZZZnlllll........................ccstpZnlllnbjjbyhhbhhhhhh...cstphhhZhZZhhhhhhhhhhhhhhhhhhhhhhhhhhhZjjjjjjjjjj......cstpbbbbbbbbbbbbbbbb................cstphkyhhhhkkkkk..............................tcstphhZZhZjZllZjZZhhZZZZhhhhhkhhjhhhhbn.....g",
+ "seed": 155597545,
+ "turns": 3,
+ "score": 64975,
+ "keys": "lcjrcstpZZlllllllllllllukkkkkulllllllllln..........ocstpZZZ............................cstpZZnnllllllllllllll...................dcstpZZZZZhhyyyyyyyy......................ccstpZZZZZZZZZZZkuuuuuuuuu.....................ccstpZZZZZZZZZZZZZZZZZ................cstpZZZZZZhh........................cstpcstpZZZZZ..................................cstpZZZZZZZ.....................................cstpZZZZZZZZZZZZZZZZZZZZZZZZykyhh............tcstpZZZZZZZZZZZZZZZZj.......................cstpZZZZZZZZZ.............................cstpZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ.......cstpZZZZlllnnnnn..................g",
  "rewinds": 0,
- "game": "labs/speed-4-r777",
+ "game": "labs/speed-4-t3w",
  "how": [
-  "hhclrlc: lance kill on V1 at t4 (CL10) with a book; r reads stp; cstp: Time Stop at t4 (speed-5 h10 family R tree, FOUND row 1 of labs/speed-5/h10/found_777.jsonl).",
-  "Under the stop ZZZ + walks and recasts (stopeval2 node) to V3 (49,15): at a boundary a spirit naga's blow CONFUSES you (HP 1, 0 turns); cstp works (TS 25, SP 4). V5 still unbuilt.",
-  "Confused hhhZhZZ builds V5 = canned map 6 (v5id.py); Z to (23,9). A random monster sat ON the cure (24,7) (dead-end pocket, one open neighbour (24,8)); two lures from (22,10) (bump offsets j*10, b*16 steer each cstp) move it (24,7)->(24,8)->(23,9).",
-  "Confused walk hkyhhhhk onto the cure (24,7) (TS 31); kkkk offset + stays; t takes it at the boundary (the monster steps next to you, no hit); cstp works (TS 32, SP 1).",
-  "Climb hhZZhZjZllZ (V5..V1 -> town (8,14), TS 25); jZZhhZZZZ + confused walk to home (52,3) (beam labs/speed-4/leg11/hw.py) with TS 5 left; 5 stays to the boundary, g: won at gtime 4 without a town recast."
+  "lcjrcstp: CL1 Rambo steps to the shaft (l), c down to V1, j: a platinum dragon walks in, r: lance kill (CL13), its book read at once gives stp; cstp: Time Stop at gtime 2 (TS 43, SP 15, HP 8).",
+  "Under the stop: Z chains + recasts at boundaries (each cast must work, 16%); a floor potion of healing walked to and drunk at the free prompt of a boundary (HP 35); town shaft boundaries (c = free V1 re-entry) for fresh rolls; V5 = canned map 12.",
+  "Lure from (13,9) in the west arm: a FAILED cast there (t2 -> t3) lets Lucifer step twice, (15,6)->(15,7)->(14,8) (lure 1 + lure 2); a working second cstp at t3 (GOAL3 row, TS 39).",
+  "Z chains to a landing in the east pocket, exact walk ykyhh onto the cure (15,6), stays, t takes it at the boundary, cstp works (t3, TS 40, SP 4, HP 8; labs/speed-4/leg15 cure97 node 9).",
+  "Climb (labs/speed-4/leg15/stage.py, best-first, upper levels first): V5 -> V3 (13,6) -> V3 (59,8) -> V2 (31,13) with three working recasts, then ZZZZ lands in town; walk lllnnnnn to home (32,11), stays to TS 0, g: won at gtime 3 with no town recast."
  ],
  "verify": {
-  "actions": 4,
-  "keys": 254,
+  "actions": 2,
+  "keys": 594,
   "mismatch": null,
   "meta": {
    "rewinds": 0,
    "discarded_actions": 0,
    "marks": {
-    "cstop": 2,
-    "cure": 3,
-    "precl": 3
+    "stop2": 1
    }
   },
   "new_game": {
-   "seed": 77732926,
+   "seed": 155597545,
    "character_class": "rambo",
    "difficulty": 0
   },
-  "turns": 4,
+  "turns": 3,
   "outcome": {
    "result": "won",
    "won": true,
    "reason": "a winner",
    "killer": null,
-   "score": 43975,
-   "seed": 77732926,
+   "score": 64975,
+   "seed": 155597545,
    "character_class": "Rambo",
    "difficulty": 0,
    "dungeon_level": "H",
@@ -48,15 +46,15 @@
     "dungeon": 0,
     "volcano": 5
    },
-   "turns": 4,
+   "turns": 3,
    "mobuls_left": 399,
-   "character_level": 10,
-   "experience": 4000,
+   "character_level": 13,
+   "experience": 25000,
    "has_cure": false
   },
   "score": {
-   "now": 21989,
-   "if_won": 43975
+   "now": 42989,
+   "if_won": 64975
   }
  }
 }

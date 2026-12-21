@@ -1,16 +1,18 @@
 # SPEED playbook: win in the fewest game turns
 
-Record: **4 turns** (Rambo, seed 63884086; `records/speed-5.json`, route in
-its `how` field; no confusion used). Runner-up 5 (seed 16887484,
-`records/speed-4.json`). Proven floor: **2 turns** (`floor/FLOOR.md`).
+Record: **3 turns** (Rambo, seed 155597545; `records/speed-4.json`, route in
+its `how` field: Time Stop at turn 2, a deliberate failed cast at turn 2->3
+lures Lucifer off the cure). Runner-up 4 (seed 63884086, `records/speed-5.json`).
+Proven floor: **2 turns** (`floor/FLOOR.md`).
 Everything since 17 turns comes from **Time Stop**: gtime does not move while
 TIMESTOP > 0, so get `stp` as early as possible (lance kill for CL9+, a
 dropped book read at once) and recast it at each boundary. Floor prompts at a
 boundary are free (drink confusion or heroism, pick up the cure); confused wall
 bumps re-roll `Z`; without confusion the Z count before each boundary is the
-lever (a potion of heroism makes Rambo's recasts 74%, not 16%). To beat 4 you
-need a stop by turn 3: scan seeds with `labs/speed-5/scripts/bp6.py` (TMAX 4,
-MAXD 2; the next steps are in `floor/FLOOR.md` and `lessons/speed-5.md`).
+lever (a potion of heroism makes Rambo's recasts 74%, not 16%). To beat 3 you
+need a stop at turn 2 and no failed cast after it (scan with
+`labs/speed-5/h13/fast7.py`; the next steps are in `floor/FLOOR.md` and
+`lessons/speed-4.md`).
 
 The haste route below (36 turns) is how the record stood before Time Stop.
 
